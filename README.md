@@ -11,7 +11,7 @@ Designed in KiCad 10.
 > - **Removed:** the switching stage and its support parts: Q1, D2, L1, the sense resistor R5, the MPPT divider R3/R4, C2, C4, C5 and the old R2. Ten parts go, one comes back (the new R2).
 > - **Added:** R2 = 1.5k, which sets the charge current to 0.79A (1188V / R2). Also U3, an LDL1117S50R 5V regulator with its output capacitor C2, as an input voltage limiter.
 > - **Kept:** the four diode-isolated solar inputs, the INA3221 and its two shunts, both switch headers, the reverse-battery FET, the status LEDs behind JP1, and every connector and pinout.
-> - **Panel voltage:** every CN3163 pin has a 6.5V absolute maximum, and a panel floats to its open-circuit voltage once the battery is full. U3 sits between the panels and the charger and holds the charger's supply at 5.0V, so panels up to 18V open-circuit are safe. While charging, the CN3163 pulls the panels down to about 4.5V and U3 is simply fully on, costing about 0.3Ω: roughly 70mV at 0.25A and 0.25V at 0.8A. The board is still meant for 5–6V panels; anything higher only makes heat.
+> - **Panel voltage:** every CN3163 pin has a 6.5V absolute maximum, and a panel floats to its open-circuit voltage once the battery is full. U3 sits between the panels and the charger and holds the charger's supply at 5.0V. U3 itself is rated 18V in, so panels up to about 16V open-circuit are safe, allowing for cold; see [Higher-voltage panels](#higher-voltage-panels). While charging, the CN3163 pulls the panels down to about 4.5V and U3 is simply fully on, costing about 0.3Ω: roughly 70mV at 0.25A and 0.25V at 0.8A. The board is still meant for 5–6V panels; a higher-voltage panel loses power and heats U3, so it has to be a small one.
 > - **Solar tracking is built in and fixed.** The CN3163 cuts the charge current to keep its input at 4.4V or above, so there is no set point to tune.
 > - **It is a linear charger.** The difference between input and battery voltage is lost as heat in the chip, about 0.55W at 0.79A from panels, and up to about 1W when the supply holds 5V. It reduces the current by itself to stay near 130°C.
 
@@ -85,7 +85,7 @@ In Meshtastic, enable power metrics in the telemetry settings so the readings ar
 ## Features
 
 - **Solar input:** up to four 5V panels in parallel (Micro JST 1.25), each isolated by its own 1N5819W Schottky (SOD-123), good for 0.5A per input, so a shaded or unplugged panel doesn't drag the others down.
-- **Input limiter:** U3, an LDL1117S50R 5.0V regulator (ST), keeps the charger's supply at or below 5V, so panels up to 18V open-circuit can't damage the 6.5V-rated charger. While charging it is fully on and only adds its on-resistance.
+- **Input limiter:** U3, an LDL1117S50R 5.0V regulator (ST), keeps the charger's supply at or below 5V, so panels up to about 16V open-circuit can't damage the 6.5V-rated charger. While charging it is fully on and only adds its on-resistance.
 - **Charging:** [CN3163](https://kaspars.net/wp-content/uploads/2023/12/CN3163.pdf) linear charger for one cell. Charges at 0.79A to 4.2V (1%), CC/CV, with a 10% precharge for deeply discharged cells, termination at 10% of the charge current and automatic recharge. An on-chip loop reduces the charge current to keep its input at 4.4V or above, and thermal regulation reduces it to keep the chip near 130°C.
 - **Battery and load switching:** connectors for two panel-mount switches. **SW_BATT** disconnects the battery from everything. **SW_LOAD** cuts only the output, so the battery keeps charging.
 - **Output:** VOUT connector (Micro JST 1.25) that powers the module from the battery.
@@ -104,6 +104,33 @@ While charging, the CN3163 holds its input at 4.4V or above. Each input diode dr
 
 There is no setting to change for a different panel: the CN3163's 4.4V input threshold is fixed. `main`'s README models the CN3791 board, whose set point is about the same, for the two kinds of 5V panel; expect a little less here, because of U3's drop.
 
+### Higher-voltage panels
+
+A 9V or 12V panel works, but it's a poor match, and it has to be small. Two things limit it.
+
+**Voltage, in the cold.** U3 is rated 18V in (20V absolute maximum), and every other part on the input side is rated higher: the INA3221 26V, the input diodes 40V, C1 50V as fitted. A panel's open-circuit voltage rises about 0.34% per °C below 25°C, and on a cold, sunny morning with a full battery the panel sits unloaded at that voltage. So the rated (25°C) open-circuit voltage has to stay under:
+
+| Coldest sunny temperature | Rated open-circuit voltage, at most |
+|---|---|
+| 0°C | 16.6V |
+| −10°C | 16.1V |
+| −20°C | 15.6V |
+
+**Heat in U3.** When the panel can't supply what the charger asks for, the charger pulls it down to about 4.85V and U3 is fully on, so it barely warms. When the charger asks for less than the panel can give, the panel climbs up its curve and U3 burns everything above 5V. That happens as the current tapers near 4.2V, and for as long as it lasts when a load on VOUT runs from a full battery in sun. U3's worst case is about 0.9 × I<sub>sc</sub> × (V<sub>mp</sub> − 5.4V). The datasheet allows (125°C − T<sub>ambient</sub>) / 120°C/W, about 0.7W at 40°C, and that figure is for ST's test board; U3's tab here sits on only about 27mm² of copper, so the real limit is lower. Modelled for a panel at 25°C, with I<sub>sc</sub> the total short-circuit current of all connected panels:
+
+| Panel | U3 at I<sub>sc</sub> 0.12A | 0.25A | 0.5A | 0.79A | Largest total I<sub>sc</sub> within 0.7W |
+|---|---|---|---|---|---|
+| "6V", 12 cells, 7.2V open-circuit | 0.12W | 0.24W | 0.47W | 0.73W | About 0.75A, so no real limit |
+| "9V", 18 cells, 10.8V | 0.44W | 0.91W | 1.8W | 2.9W | About 0.19A (a panel of about 1.5W) |
+| "12V", 24 cells, 14.4V | 0.78W | 1.6W | 3.2W | 5.1W | About 0.11A (about 1.2W) |
+| 18V open-circuit, 30 cells | 1.1W | 2.3W | 4.6W | 7.3W | About 0.07A (about 1W); also over the voltage limit in the cold |
+
+Above that, U3 doesn't fail outright: it limits its current at about 2A and shuts down at 175°C, then restarts. But it cycles well above its 125°C operating limit, about 1cm from the charger and the battery wiring.
+
+**Power.** While charging, the panel is held at about 4.85V, far below a 9V or 12V panel's maximum-power voltage, so it gives about its short-circuit current at 4.85V. Modelled, a "9V" panel delivers 57–69% of its rated power (25–65°C), a "12V" panel 42–52%, and a "6V" panel 85–99%.
+
+Standard "12V" panels have 36 cells and about 21–22V open-circuit: don't connect them.
+
 ## Schematic
 
 [![Schematic](docs/images/schematic.svg)](docs/images/schematic.svg)
@@ -113,7 +140,7 @@ The schematic follows the CN3163 datasheet's typical application circuit (Figure
 | Item | Value | Why |
 |---|---|---|
 | Charge current | 0.79A (R2 = 1.5k) | I<sub>CH</sub> = 1188V / R2. Leaves margin on the 1.0A-rated connectors; use 2.4k for 0.5A with small cells. |
-| Input limiter U3 | LDL1117S50R, 5.0V, SOT-223 | Every CN3163 pin is rated 6.5V at most, and an unloaded panel sits at its open-circuit voltage. A shunt clamp would have to sink about half of each panel's short-circuit current to hold it down, and an overvoltage cut-off would switch off in bright sun, so a series regulator was used. U3 is rated for 18V in (20V absolute maximum). Its output capacitor C2 is 10µF. |
+| Input limiter U3 | LDL1117S50R, 5.0V, SOT-223 | Every CN3163 pin is rated 6.5V at most, and an unloaded panel sits at its open-circuit voltage. A shunt clamp would have to sink about half of each panel's short-circuit current to hold it down, and an overvoltage cut-off would switch off in bright sun, so a series regulator was used. U3 is rated for 18V in (20V absolute maximum); see [Higher-voltage panels](#higher-voltage-panels) for what that allows in the cold, and for U3's heat. Its output capacitor C2 is 10µF. |
 | Status LED supply | From U3's output | The LEDs' resistor R1 and JP1 take their supply after U3, because CHRG and DONE are 6.5V pins too. |
 | Battery capacitor C3 | 10µF | The datasheet asks for 1µF to 22µF on BAT. |
 | Temperature divider | R3 = 4.7k (VCHG to TEMP), R4 = 47k (TEMP to GND), NTC across R4 | The datasheet's Figure 7. Charging runs while TEMP is between 45% and 80% of the CN3163's supply, so the window doesn't depend on the panel voltage. Sized for a 10k B3950 NTC and 0–45°C, the exact values are 4.86k and 46.1k; 4.7k and 47k give about 1–46°C. |
@@ -248,12 +275,13 @@ This is an experimental design for charging a lithium-ion cell. It's provided as
 - Mounting it with nylon washers and standoffs. Metal hardware can reach copper near the holes, including the unfused battery rail.
 - Not using it where a failure could hurt someone or damage property.
 
-**Limits**, also printed on the back of the board:
+**Limits**, also printed on the back of the board. The v1.0 label says 18V max for the panels, which is U3's rating; the lower figure below allows for cold.
 
 | | Limit | Set by |
 |---|---|---|
 | Battery | One Li-ion or LiPo cell (1S), charged to 4.2V | The CN3163's fixed charge voltage |
-| Panel voltage | 18V open-circuit at most. The board is meant for 5–6V panels; a higher-voltage panel is safe but its extra voltage is only lost as heat | The input rating of U3, the 5V limiter in front of the charger |
+| Panel voltage | 16V open-circuit at most, as rated at 25°C (15.5V where it gets down to −20°C). The board is meant for 5–6V panels | The 18V input rating of U3, the 5V limiter in front of the charger, plus the rise in a panel's voltage in the cold |
+| Panel size above 6V | Total short-circuit current of about 0.2A for 9V panels, 0.1A for 12V panels | Heat in U3 (see [Higher-voltage panels](#higher-voltage-panels)) |
 | Panel current | 0.5A per input | Heat in each input's 1N5819W diode |
 | Load on VOUT | 1A | The connector contacts at J5 and J6 |
 

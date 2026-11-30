@@ -2,6 +2,13 @@
 
 Changes to the Solar Charge Module that matter to someone building or using the board. Versions match the release tags and the label on the back of the board.
 
+## Unreleased, branch `cn3163`
+
+Documentation only; the board and its files are unchanged from v1.0_cn3163.
+
+- The README's panel limit is now 16 V open-circuit (as rated at 25 °C), not 18 V. U3 is still rated 18 V in, but a panel's open-circuit voltage rises about 0.34 % per °C in the cold, so an 18 V panel would reach about 20.8 V at −20 °C, over U3's 20 V absolute maximum. The v1.0 back label still says 18 V.
+- New README section, Higher-voltage panels: U3 burns the difference between the panel and 5 V whenever the charger asks for less than the panel can give, so above 6 V a panel has to be small (about 0.2 A short-circuit total for 9 V panels, 0.1 A for 12 V), and it delivers only about 40–70 % of its rated power.
+
 ## v1.0_cn3163 (2026-11-20), branch `cn3163`
 
 The CN3163 variant of the board on `main`, and its first release. Not built or tested. ERC reports 0 violations; DRC reports 0 violations, 0 unconnected items and 0 schematic parity issues. Its files don't match the v1.1 release files, which are `main`'s CN3791 board.
