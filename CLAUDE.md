@@ -223,7 +223,7 @@ node tools/gen-schematic.js
 - `kicad-cli` is at `C:\Program Files\KiCad\10.0\bin\kicad-cli.exe` (not on PATH); `claude` CLI is not on PATH either; `pdftotext` is available for reading datasheets.
 
 ## Open items / reminders
-- v1.2 work happens on `dev_1.2` (from `main` at 0492c3f, 2026-11-27). Features under consideration are in `docs/v1.2-considerations.md` (first: a 5 V step-up output). The user is still deciding, so don't change the schematic or board for them until asked.
+- v1.2 work happens on `dev_1.2` (from `main` at 0492c3f, 2026-11-27). Features under consideration are in `docs/v1.2-considerations.md` (a 5 V step-up output; since 2026-12-01 a 4.0 V charge-limit jumper that pulls the CN3791's MPPT pin low; since 2026-12-04 a cold/hot charge cutoff on the same MPPT pull-down). The user is still deciding, so don't change the schematic or board for them until asked.
 - Manual layout review before fabrication: the C1 → Q1 → D2 switching loop currently returns through vias and the B.Cu plane (ideally tie C1's and D2's GND pads directly on F.Cu); two B.Cu bundles cut slots in the GND plane (unavoidable with U2 and J9 where they are; moving both to the empty left band would remove them); check the COM network (R2/C4) returns close to U1 GND (datasheet p.9–10). Kelvin sensing to R5/R6/R7 is already in place.
 - Before ordering: pick LCSC parts for the remaining BOM lines and check rotations/polarity in the assembler's preview; regenerate the fab package if the board changes. Attach the package to a release (`gh release create`) rather than committing it; bump the version in `BACK_TEXT`, the title-block revisions, `tools/fab-package.js` and `tools/make-diagram.py`.
 - Choose and buy the two panel-mount switches (≥1A).
