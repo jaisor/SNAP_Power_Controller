@@ -4,9 +4,9 @@ A small solar charger board for a single-cell (1S) Li-ion/LiPo battery, built fo
 
 Designed in KiCad 10.
 
-> **Status:** the schematic is complete and passes ERC. The PCB is a new, smaller layout (36.4 × 23.6 mm, 1mm corner chamfers, four M2 mounting holes, two layers), **placed by hand and routed**, with no DRC errors. It hasn't been built. A first v1.0 board has been wired up and tested with a XIAO + Wio-SX1262 on a custom Meshtastic build, and everything seems to work as expected so far, including the I2C sensor. A sunlight test in a real solar node is under way, with the expected voltage and charge current so far. See [Testing](#testing).
+> **Status:** the schematic is complete and passes ERC. The PCB is a new, smaller layout (36.4 × 23.6 mm, 1mm corner chamfers, four M2 mounting holes, two layers), **placed by hand and routed**, with no DRC errors. Boards made from the [v1.1 release](https://github.com/jaisor/SNAP_Power_Controller/releases/tag/v1.1) files have been built. They pass bench tests without sun (battery alone, battery and load, and battery, load and panels) and charge in sun, with up to 190–200mA from two 5V 200mA panels in a SNAP enclosure. A first v1.0 board has been wired up and tested with a XIAO + Wio-SX1262 on a custom Meshtastic build, and everything seems to work as expected so far, including the I2C sensor. A sunlight test in a real solar node is under way, with the expected voltage and charge current so far. See [Testing](#testing).
 >
-> **v1.1:** an INA3221 replaces v1.0's INA219 and its SOLAR/BATT switch, and reads the battery and the total solar input at the same time. The v1.1 release (Nov. 20, 2026) is the 36.4 × 23.6mm board in this repo. It replaces the first v1.1 files, a 52 × 29mm board that also read panel 1 on its own, which were withdrawn. v1.1 hasn't been built or tested yet; the test results below are from v1.0 boards with the INA219. See the [change log](CHANGELOG.md).
+> **v1.1:** an INA3221 replaces v1.0's INA219 and its SOLAR/BATT switch, and reads the battery and the total solar input at the same time. The v1.1 release (Nov. 20, 2026) is the 36.4 × 23.6mm board in this repo. It replaces the first v1.1 files, a 52 × 29mm board that also read panel 1 on its own, which were withdrawn. Boards from the [v1.1 release](https://github.com/jaisor/SNAP_Power_Controller/releases/tag/v1.1) have been built and tested, first without sun and then charging in sun, and everything worked as expected. The INA219 results below and the longer sunlight test are from v1.0 boards. See the [change log](CHANGELOG.md).
 
 <p align="center">
   <img src="docs/images/pcb-iso.png" alt="3D render of the routed board" width="720">
@@ -96,7 +96,7 @@ The board is tuned for "6V" panels: 12 cells, about 7.2V open-circuit and about 
 
 The temperatures are the panel cells', not the air's. All figures come from a single-diode panel model with the input diode's drop, not from measurements. For 6V panels, 309k is within a few percent of the best fixed set point from 25 to 65°C; 301k (4.83V) and 316k (5.01V) are close alternatives.
 
-**With 5V panels, solder JP2 closed.** At 4.93V a 5V panel stops charging on hot days. JP2, marked `BRIDGE FOR 5V SOLAR` in the top-left corner of the board, puts R11 (1.96M) across R3: 309k ∥ 1.96M = 266.9k, which sets 4.42V, below the CN3791's specified 4.5V minimum input: typical parts run down to their 3.8V undervoltage lockout, but the datasheet doesn't guarantee it. 4.93V is inside the specification on every part. The loss with 5V panels comes from the diode drop as much as the set point: a lower-drop input diode, or an ideal-diode circuit rated above the panel's open-circuit voltage, would recover most of it.
+**With 5V panels, solder JP2 closed.** At 4.93V a 5V panel stops charging on hot days. JP2, marked `BRIDGE FOR 5V SOLAR` in the top-left corner of the board, puts R11 (1.96M) across R3: 309k ∥ 1.96M = 266.9k, which sets 4.42V, below the CN3791's specified 4.5V minimum input: typical parts run down to their 3.8V undervoltage lockout, but the datasheet doesn't guarantee it. 4.93V is inside the specification on every part. The loss with 5V panels comes from the diode drop as much as the set point: a lower-drop input diode, or an ideal-diode circuit rated above the panel's open-circuit voltage, would recover most of it. In testing, two of the FellDen 5V panels in a SNAP enclosure gave a [v1.1](https://github.com/jaisor/SNAP_Power_Controller/releases/tag/v1.1) board about 110mA with JP2 open, and about 130mA with JP2 closed (and the LEDs cut), in separate runs, peaking at 190–200mA in winter afternoon sun (see [Testing](#testing)). So 5V panels do work without the jumper in mild conditions, but closing it gave more.
 
 ## Schematic
 
@@ -211,13 +211,39 @@ The first, withdrawn 52 × 29mm v1.1 board also had a shunt, R10, for panel 1 on
 
 ## Testing
 
-| Test | Setup | Status |
-|---|---|---|
-| First power-up | Board wired to a XIAO + Wio-SX1262, running Meshtastic built from `seeed_xiao_nrf52840_kit` with I2C on D6/D7 | Done. Everything seems to work as expected, including the INA219 over I2C |
-| INA219 battery current | Same setup, battery at about 4V | Done. Discharging: about −12 to −15mA. Charging from the XIAO's USB: +100mA |
-| Sunlight | Board wired into a real solar node with 4 × 60mA panels, with metrics tracked in Grafana dashboards | In progress. Voltage and charge current rose as expected when exposed to sunlight. One reading in the Meshtastic app: 4.56V, 110.5mA |
+| Board | Test | Setup | Status |
+|---|---|---|---|
+| [v1.1](https://github.com/jaisor/SNAP_Power_Controller/releases/tag/v1.1) | Smoke test | First power-up of an assembled board, without sun | Done. Worked as expected |
+| [v1.1](https://github.com/jaisor/SNAP_Power_Controller/releases/tag/v1.1) | Battery | Battery connected, no load, no panels | Done. Worked as expected |
+| [v1.1](https://github.com/jaisor/SNAP_Power_Controller/releases/tag/v1.1) | Battery and load | Battery and a load on VOUT | Done. Worked as expected |
+| [v1.1](https://github.com/jaisor/SNAP_Power_Controller/releases/tag/v1.1) | Battery, load and panels | Battery, load and panels connected, without sun | Done. Worked as expected |
+| [v1.1](https://github.com/jaisor/SNAP_Power_Controller/releases/tag/v1.1) | Sunlight | 2 × FellDen 5V 200mA panels in a SNAP 2x200mA enclosure, as supplied: JP2 open (4.93V set point) and the LED trace at JP1 not cut | Done. Worked as expected, about 110mA from the panels |
+| [v1.1](https://github.com/jaisor/SNAP_Power_Controller/releases/tag/v1.1) | Sunlight, 5V setting | Same panels and enclosure, with JP2 soldered closed (4.42V set point) and the LED trace at JP1 cut | Done. Worked as expected, about 130mA from the panels |
+| [v1.1](https://github.com/jaisor/SNAP_Power_Controller/releases/tag/v1.1) | Sunlight, peak | Same setup as the 5V setting, winter afternoon sun, enclosure standing upright; read from the INA3221 on a WiFi node | Done. 190–200mA from the panels at most; see the readings below |
+| v1.0 | First power-up | Board wired to a XIAO + Wio-SX1262, running Meshtastic built from `seeed_xiao_nrf52840_kit` with I2C on D6/D7 | Done. Everything seems to work as expected, including the INA219 over I2C |
+| v1.0 | INA219 battery current | Same setup, battery at about 4V | Done. Discharging: about −12 to −15mA. Charging from the XIAO's USB: +100mA |
+| v1.0 | Sunlight | Board wired into a real solar node with 4 × 60mA panels, with metrics tracked in Grafana dashboards | In progress. Voltage and charge current rose as expected when exposed to sunlight. One reading in the Meshtastic app: 4.56V, 110.5mA |
 
-The signs match the expected convention: positive while charging, negative while discharging. The USB reading comes from the XIAO's own charger, so it doesn't test the CN3791. The sunlight reading is from SW3's SOLAR position: 4.56V is above a Li-ion cell's 4.2V and close to the 4.58V MPPT set point of the board tested (v1.1 lowered it to 4.42V, and the board in this repo uses 4.93V for 6V panels). It's a single reading, and longer-term results are still to come. These tests used a board with Micro JST 1.25 connectors on J7 and J8, so the pin-header version hasn't been built yet. In the sunlight test build, J7 and J8 are bridged with wire on the back of the board, so neither switch is fitted.
+The v1.1 rows are boards made from the [v1.1 release](https://github.com/jaisor/SNAP_Power_Controller/releases/tag/v1.1) files, the board in this repo. The first four tests (Dec. 2026) ran without sun and cover power-up, the battery and load paths, and connecting panels. The sunlight tests cover the CN3791's charging, with 5V panels at both settings. The currents are what the panels deliver (INA3221 channel 2), not the battery's charge current; the node's own draw comes out of it first.
+
+- **JP2 open or closed:** with JP2 open, the setting meant for 6V panels, the board still charged, from about 110mA of panel current. With JP2 closed and the LEDs cut, the panels gave about 130mA, about 18% more. The LEDs account for only about 3mA of that, so most of the difference comes from the set point or from the sun during each run: the runs weren't at the same time, and the panel temperature wasn't recorded. The direction matches the model in [Choosing panels](#choosing-panels), which has JP2 closed ahead for 5V panels, by more as the panels get hotter.
+- **Peak:** in winter afternoon sun, with the enclosure standing upright so the low sun falls on its side panels, the panels gave 190–200mA at most. Two readings from the node's status page, about a minute apart:
+
+| Reading | Panels (channel 2) | Battery (channel 1) |
+|---|---|---|
+| First | 4.42V, 132.7mA, 586mW | 3.96V, +16.2mA, 64mW |
+| A minute later, near the peak | 4.42V, 190.4mA, 841mW | 3.98V, +71.6mA, 285mW |
+
+- **MPPT:** channel 2 reads the charger's input side of R7, and it sits at 4.42V in both readings: the set point with JP2 closed, so the MPPT loop holds the panels where it should.
+- **Efficiency and load:** if the node's draw is the same in both readings, the two give a charger efficiency of about 87% (from VIN to VBAT, not counting the input diodes) and a node draw of about 112mA, the same in both. The node was a WiFi board serving the status page, which explains the high draw: at the peak, about 72mA of the 190mA reached the battery. This is an estimate from two readings, not a measurement of the load.
+- **INA3221:** detected at 0x42 and reading both channels; channel 3 reads nothing, as expected on this board.
+
+<p align="center">
+  <img src="docs/images/testing/v1.1-sun-enclosure.jpg" alt="SNAP 2x200mA enclosure standing upright in winter afternoon sun, with its two side panels facing the sun" width="360">
+  <img src="docs/images/testing/v1.1-sun-ina3221.webp" alt="Node status page: INA3221 at 0x42; channel 1 (battery) 3.98V, 71.6mA, 285mW; channel 2 (panels) 4.42V, 190.4mA, 841mW; channel 3 not connected" width="420">
+</p>
+
+The v1.0 notes follow. The signs match the expected convention: positive while charging, negative while discharging. The USB reading comes from the XIAO's own charger, so it doesn't test the CN3791. The sunlight reading is from SW3's SOLAR position: 4.56V is above a Li-ion cell's 4.2V and close to the 4.58V MPPT set point of the board tested (v1.1 lowered it to 4.42V, and the board in this repo uses 4.93V for 6V panels). It's a single reading, and longer-term results are still to come. The v1.0 tests used a board with Micro JST 1.25 connectors on J7 and J8; v1.1 has the pin headers. In the sunlight test build, J7 and J8 are bridged with wire on the back of the board, so neither switch is fitted.
 
 <p align="center">
   <img src="docs/images/testing/solar-node-build.jpg" alt="Test build: the board, a XIAO and an 18650 on a build grid, wired to four panels through the enclosure lid" width="420">

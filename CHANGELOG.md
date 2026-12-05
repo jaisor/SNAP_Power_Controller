@@ -4,7 +4,7 @@ Changes to the Solar Charge Module that matter to someone building or using the 
 
 ## v1.1 (2026-11-20)
 
-Not built or tested yet. ERC reports 0 violations; DRC reports 0 violations, 0 unconnected items and 0 schematic parity issues. The test results in the README are from v1.0 boards.
+Boards made from the [v1.1 release](https://github.com/jaisor/SNAP_Power_Controller/releases/tag/v1.1) files were built and tested in Dec. 2026, and everything worked as expected. Without sun: smoke test, battery alone, battery and load, and battery, load and panels. In sun, from two 5 V 200 mA panels in a SNAP 2x200mA enclosure: about 110 mA from the panels with JP2 open and the LED trace intact, and about 130 mA with JP2 closed and the LED trace cut, peaking at 190–200 mA in winter afternoon sun. The INA3221 reads both channels, and the panel side holds at the 4.42 V set point. ERC reports 0 violations; DRC reports 0 violations, 0 unconnected items and 0 schematic parity issues.
 
 This release replaces the first v1.1 files, published on Nov. 9, 2026 for a 52 × 29 mm board and now withdrawn (see **v1.1, first layout** below). The whole board differs, so don't mix these files with the earlier Gerbers, BOM or placement file.
 
