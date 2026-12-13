@@ -431,7 +431,7 @@ TEXTS.push({
     "- MPPT setpoint: VMPPT = 1.205V x (1 + R3/R4) = 1.205 x (1 + 309k/100k) = 4.93V. Charging starts once MPPT > 1.23V (VIN > 5.03V).",
     "- L1: datasheet requires L > 5 x (VCC - VBAT) uH = 22uH at 6.9V (7.2V Voc less a diode) / 2.5V batt: 22uH just meets it. ~0.17A ripple at 4.93V in, 3.2V batt.",
     "- Datasheet blocking diode D1 omitted to save ~0.4V headroom: D5-D8 keep the battery out of the panels. In the dark the battery back-feeds VIN",
-    "  through L1 and Q1's body diode: ~21uA into the CN3801 (CN3791 figure) plus ~10uA through R3 + R4, which are 309k/100k for that reason. D1 is unused.",
+    "  through L1 and Q1's body diode: ~26uA into the CN3801 (datasheet p.9, at 3.6V) plus ~8uA through R3 + R4, which are 309k/100k for that reason. D1 is unused.",
     "- Status: D4 red ON = charging, D3 green ON = charge done. Both off = no input, VIN < VBAT, or JP1 cut.",
     "- Power connectors J1-J6 are 2-pin Micro JST 1.25 / PicoBlade-compatible (1.0A per contact); J9 I2C is the 4-pin version.",
     "  J7/J8 are 2.54mm pin headers for panel-mount SPST switches, or a jumper cap if unused. J1-J6 share one type, so check the silkscreen before plugging in.",
