@@ -2,7 +2,7 @@
 	(version 20251024)
 	(generator "kicad_symbol_editor")
 	(generator_version "10.0")
-	(symbol "CN3791"
+	(symbol "CN3801"
 		(pin_names
 			(offset 1.016)
 		)
@@ -18,7 +18,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "CN3791"
+		(property "Value" "CN3801"
 			(at 7.62 11.43 0)
 			(effects
 				(font
@@ -36,7 +36,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://naylampmechatronics.com/img/cms/001216/CN3791.PDF"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C840499.pdf"
 			(at 0 -19.05 0)
 			(hide yes)
 			(effects
@@ -45,7 +45,7 @@
 				)
 			)
 		)
-		(property "Description" "4A standalone Li-ion charger controller with photovoltaic MPPT, 4.2V, SSOP-10"
+		(property "Description" "4A standalone LiFePO4 charger controller with photovoltaic MPPT, 3.625V, SSOP-10"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -54,7 +54,7 @@
 				)
 			)
 		)
-		(property "ki_keywords" "solar MPPT lithium Li-ion charger buck PWM"
+		(property "ki_keywords" "solar MPPT lithium LiFePO4 charger buck PWM"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -72,7 +72,7 @@
 				)
 			)
 		)
-		(symbol "CN3791_0_1"
+		(symbol "CN3801_0_1"
 			(rectangle
 				(start -7.62 10.16)
 				(end 7.62 -10.16)
@@ -85,7 +85,7 @@
 				)
 			)
 		)
-		(symbol "CN3791_1_1"
+		(symbol "CN3801_1_1"
 			(pin power_in line
 				(at -10.16 7.62 0)
 				(length 2.54)

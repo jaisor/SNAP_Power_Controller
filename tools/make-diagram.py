@@ -36,7 +36,7 @@ d = ImageDraw.Draw(img)
 # Title, in the style of the SNAP component map
 d.text((70, 38), "SOLAR NODE  //  CHARGE MODULE", font=title_font, fill=INK)
 d.line((70, 112, 980, 112), fill=CYAN, width=4)
-d.text((70, 124), "v1.1 · CN3791 MPPT · INA3221 · 4 × Micro JST 1.25 solar in · 2.54mm switch headers · drop-in for SNAP v1.2",
+d.text((70, 124), "v1.1 LiFePO4 · CN3801 MPPT · INA3221 · 4 × Micro JST 1.25 solar in · 2.54mm switch headers · drop-in for SNAP v1.2",
        font=sub_font, fill=MAGENTA)
 
 # Board render: crop to the board itself (non-transparent, non-shadow pixels)
@@ -104,11 +104,11 @@ def jumper_cap(x, y):
 
 
 def cell18650(x, y):
-    """18650 Li-ion cell lying on its side."""
+    """18650 LiFePO4 cell lying on its side."""
     d.rounded_rectangle((x, y, x + 230, y + 66), radius=14, fill=(46, 160, 92), outline=(150, 230, 170), width=3)
     d.rectangle((x + 230, y + 18, x + 242, y + 48), fill=(190, 196, 206))
     d.text((x + 22, y + 10), "18650", font=box_title, fill=(10, 30, 18))
-    d.text((x + 22, y + 38), "Li-ion 1S · 3.0–4.2 V", font=box_sub, fill=(10, 30, 18))
+    d.text((x + 22, y + 38), "LiFePO4 1S · 2.5–3.6 V", font=box_sub, fill=(10, 30, 18))
 
 
 def node(x, y):

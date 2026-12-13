@@ -3225,7 +3225,7 @@
 				)
 			)
 		)
-		(property "Value" "LiPo_1S_4.2V"
+		(property "Value" "LiFePO4_1S_3.6V"
 			(at 0.62 2.35 0)
 			(layer "F.Fab")
 			(uuid "93482091-4517-43cf-a9c8-d8a895cefb97")
@@ -5485,7 +5485,7 @@
 				)
 			)
 		)
-		(property "Value" "CN3791"
+		(property "Value" "CN3801"
 			(at 0 3.5 0)
 			(layer "F.Fab")
 			(uuid "f54ae4f3-1e3b-473f-b53b-70d841f6b7ac")
@@ -5496,7 +5496,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://naylampmechatronics.com/img/cms/001216/CN3791.PDF"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C840499.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5509,7 +5509,7 @@
 				)
 			)
 		)
-		(property "Description" "4A standalone Li-ion charger controller with photovoltaic MPPT, 4.2V, SSOP-10"
+		(property "Description" "4A standalone LiFePO4 charger controller with photovoltaic MPPT, 3.625V, SSOP-10"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10331,7 +10331,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "BATTERY: 1S LI-ION 4.2V ONLY"
+	(gr_text "BATTERY: 1S LIFEPO4 3.6V ONLY"
 		(at 116 111.55 0)
 		(layer "B.SilkS")
 		(uuid "b9e7d935-d4b1-473e-a6f4-b5335e048ea2")

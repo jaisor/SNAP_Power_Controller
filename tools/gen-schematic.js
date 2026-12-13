@@ -59,7 +59,7 @@ function pinsOf(symText) {
   return out;
 }
 
-// ---------- CN3791 symbol (pinout from datasheet p.1/p.3) ----------
+// ---------- CN3801 symbol (LiFePO4 version; same pinout as the CN3791, datasheet p.1/p.3) ----------
 const fx = (s) => `(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t)\n\t\t\t)`;
 function libProp(name, value, x, y, hide, justify) {
   return `\t\t(property "${name}" "${value}"
@@ -83,7 +83,7 @@ function libPin(type, x, y, ang, name, num) {
 				)
 			)`;
 }
-const CN3791 = `\t(symbol "CN3791"
+const CN3791 = `\t(symbol "CN3801"
 		(pin_names
 			(offset 1.016)
 		)
@@ -91,13 +91,13 @@ const CN3791 = `\t(symbol "CN3791"
 		(in_bom yes)
 		(on_board yes)
 ${libProp("Reference", "U", -7.62, 11.43, false, "left")}
-${libProp("Value", "CN3791", 7.62, 11.43, false, "right")}
+${libProp("Value", "CN3801", 7.62, 11.43, false, "right")}
 ${libProp("Footprint", "Package_SO:SSOP-10_3.9x4.9mm_P1.00mm", 0, -16.51, true)}
-${libProp("Datasheet", "https://naylampmechatronics.com/img/cms/001216/CN3791.PDF", 0, -19.05, true)}
-${libProp("Description", "4A standalone Li-ion charger controller with photovoltaic MPPT, 4.2V, SSOP-10", 0, 0, true)}
-${libProp("ki_keywords", "solar MPPT lithium Li-ion charger buck PWM", 0, 0, true)}
+${libProp("Datasheet", "https://www.lcsc.com/datasheet/C840499.pdf", 0, -19.05, true)}
+${libProp("Description", "4A standalone LiFePO4 charger controller with photovoltaic MPPT, 3.625V, SSOP-10", 0, 0, true)}
+${libProp("ki_keywords", "solar MPPT lithium LiFePO4 charger buck PWM", 0, 0, true)}
 ${libProp("ki_fp_filters", "SSOP*3.9x4.9mm*P1.00mm*", 0, 0, true)}
-		(symbol "CN3791_0_1"
+		(symbol "CN3801_0_1"
 			(rectangle
 				(start -7.62 10.16)
 				(end 7.62 -10.16)
@@ -110,7 +110,7 @@ ${libProp("ki_fp_filters", "SSOP*3.9x4.9mm*P1.00mm*", 0, 0, true)}
 				)
 			)
 		)
-		(symbol "CN3791_1_1"
+		(symbol "CN3801_1_1"
 ${[
   libPin("power_in", -10.16, 7.62, 0, "VCC", "9"),
   libPin("input", -10.16, 2.54, 0, "MPPT", "6"),
@@ -132,7 +132,7 @@ const SYMS = {};
 function useSym(libId) {
   if (SYMS[libId]) return SYMS[libId];
   const [lib, name] = libId.split(":");
-  const text = lib === "SolarNode" ? CN3791.replace('(symbol "CN3791"', '(symbol "SolarNode:CN3791"') : libSymbol(lib, name);
+  const text = lib === "SolarNode" ? CN3791.replace('(symbol "CN3801"', '(symbol "SolarNode:CN3801"') : libSymbol(lib, name);
   return (SYMS[libId] = { text, pins: pinsOf(text) });
 }
 
@@ -309,7 +309,7 @@ const cell = P(210.82, 68.58);
 wire(R6.pin("2"), cell);
 stub(cell, "up", "BAT_CELL", 5.08);
 junction(cell);
-const J5 = placeByPin("J5", "Connector_Generic:Conn_01x02", "1", P(220.98, 68.58), { value: "LiPo_1S_4.2V", fp: FP.pico2 });
+const J5 = placeByPin("J5", "Connector_Generic:Conn_01x02", "1", P(220.98, 68.58), { value: "LiFePO4_1S_3.6V", fp: FP.pico2 });
 const j5Gnd = wire(J5.pin("2"), P(218.44, J5.pin("2").y), P(218.44, 76.2));
 gnd(j5Gnd);
 // Q2: reverse-battery protection. Drain to the cell, source to BAT_CELL, gate to GND. With the cell
@@ -381,7 +381,7 @@ flag(P(375.92, 83.82));
 LABELS.push({ name: "VCC_MCU", at: P(375.92, 86.36), ang: 0 });
 
 // Controller
-const U1 = place("U1", "SolarNode:CN3791", 114.3, 93.98, { value: "CN3791" });
+const U1 = place("U1", "SolarNode:CN3801", 114.3, 93.98, { value: "CN3801" });
 stub(U1.pin("9"), "left", "VIN", 5.08);
 stub(U1.pin("6"), "left", "MPPT", 5.08);
 stub(U1.pin("3"), "left", "~{CHRG}", 5.08);
@@ -422,23 +422,23 @@ stub(D3.pin("1"), "down", "~{DONE}");
 TEXTS.push({
   at: P(33.782, 167.894),
   text: [
-    "Design notes (CN3791 datasheet, Figure 1):",
+    "Design notes (CN3801 LiFePO4 version of the CN3791 circuit, same pinout):",
     "- Solar inputs J1-J4: up to four 6V panels (12 cells, ~7.2V open-circuit) in parallel, each isolated by a 1N5819W (SOD-123, 40V/1A).",
     "  MPPT senses VIN after these diodes, so each panel sits ~0.3-0.45V above the 4.93V setpoint (~5.2-5.4V: under a cool panel's ~6V Vmp,",
     "  near a hot one's ~5V). Up to 0.5A per input. For 5V panels (10 cells, ~6V open-circuit) solder JP2 closed: R11 1.96M then sits across",
     "  R3 (309k || 1.96M = 266.9k), for a 4.42V setpoint. JP2 is open as supplied; it sits on R11's VIN side so the MPPT node stays small.",
     "- Charge current: ICH = 120mV / R5 = 120mV / 0.15R = 0.8A, leaving margin on the 1.0A connector contacts (R5 = 0.24R for 0.5A).",
     "- MPPT setpoint: VMPPT = 1.205V x (1 + R3/R4) = 1.205 x (1 + 309k/100k) = 4.93V. Charging starts once MPPT > 1.23V (VIN > 5.03V).",
-    "- L1: datasheet requires L > 5 x (VCC - VBAT) uH = 20uH at 6.9V (7.2V Voc less a diode) / 2.8V batt. 22uH: ~0.15A ripple at 4.93V in, 3.7V batt.",
+    "- L1: datasheet requires L > 5 x (VCC - VBAT) uH = 22uH at 6.9V (7.2V Voc less a diode) / 2.5V batt: 22uH just meets it. ~0.17A ripple at 4.93V in, 3.2V batt.",
     "- Datasheet blocking diode D1 omitted to save ~0.4V headroom: D5-D8 keep the battery out of the panels. In the dark the battery back-feeds VIN",
-    "  through L1 and Q1's body diode: ~21uA into the CN3791 (datasheet p.9) plus ~10uA through R3 + R4, which are 309k/100k for that reason. D1 is unused.",
+    "  through L1 and Q1's body diode: ~21uA into the CN3801 (CN3791 figure) plus ~10uA through R3 + R4, which are 309k/100k for that reason. D1 is unused.",
     "- Status: D4 red ON = charging, D3 green ON = charge done. Both off = no input, VIN < VBAT, or JP1 cut.",
     "- Power connectors J1-J6 are 2-pin Micro JST 1.25 / PicoBlade-compatible (1.0A per contact); J9 I2C is the 4-pin version.",
     "  J7/J8 are 2.54mm pin headers for panel-mount SPST switches, or a jumper cap if unused. J1-J6 share one type, so check the silkscreen before plugging in.",
     "  Polarity: J1-J6 pin 1 = +, pin 2 = GND. The board marks + and - at each of these connectors. Q2 blocks a reversed cell on J5.",
     "  J7 SW_BATT isolates the cell from charger and load. J8 SW_LOAD switches only VOUT (J6), so the cell keeps charging with it off.",
     "  Rate both switches >= 1A or the module's peak current, whichever is higher (battery current is charge OR load, not the sum).",
-    "  With SW_BATT off in sun the CN3791 sees no battery and VBAT pulses near 4.2V: keep SW_LOAD off then.",
+    "  With SW_BATT off in sun the CN3801 sees no battery and VBAT pulses near 3.6V: keep SW_LOAD off then.",
     "- INA3221 (U2, I2C 0x42: A0 = SDA, the Meshtastic and MeshCore default). CH1 = R6 battery (BATT+ -> cell), + charging / - discharging;",
     "  CH2 = R7 solar total (PV -> VIN); CH3 = R10 panel 1 alone (J1 -> D5). Bus voltage is read at each IN- pin: cell, VIN, panel 1.",
     "  All shunts 0.1R, as both firmwares assume: +/-163.8mV full scale = +/-1.64A, 0.4mA steps. Alert outputs unused; VPU tied to VS.",
@@ -483,7 +483,7 @@ function emitPart(p) {
     // A GND symbol rotated 270 points left; its value goes beyond the tip.
     refAt = [x, y]; valAt = p.rot === 270 ? [x - 4.83, y] : [x, y + 3.81];
     hideVal = p.libId === "power:PWR_FLAG";
-  } else if (p.libId === "SolarNode:CN3791") {
+  } else if (p.libId === "SolarNode:CN3801") {
     refAt = [x - 7.62, y - 11.43]; valAt = [x + 7.62, y - 11.43];
   } else if (p.libId.startsWith("Connector")) {
     // Value beside the body, on the side away from the pins.
@@ -504,7 +504,7 @@ function emitPart(p) {
   } else {
     refAt = [x, y - 3.81]; valAt = [x, y + 3.81];
   }
-  const cn = p.libId === "SolarNode:CN3791";
+  const cn = p.libId === "SolarNode:CN3801";
   const props = [
     prop("Reference", p.ref, ...refAt, { hide: o.power, justify: cn ? "left" : just, ang }),
     prop("Value", o.value, ...valAt, { hide: hideVal, justify: cn ? "right" : just, ang }),
@@ -546,7 +546,7 @@ const out = [
 		(title "SNAP Power Controller")
 		(date "2026-10-28")
 		(rev "1.1")
-		(comment 1 "CN3791 MPPT Li-ion charger: up to 4x 6V solar panels (diode OR) -> 1S LiPo (4.2V)")
+		(comment 1 "CN3801 MPPT LiFePO4 charger: up to 4x 6V solar panels (diode OR) -> 1S LiFePO4 (3.6V)")
 		(comment 2 "INA3221 I2C power monitor (0x42): battery, total solar and panel 1")
 	)
 	(lib_symbols

@@ -2,6 +2,16 @@
 
 Changes to the Solar Charge Module that matter to someone building or using the board. Versions match the release tags and the label on the back of the board.
 
+## LiFePO4 variant (branch `LiFePO4`, not released, not built)
+
+The v1.1 board for one LiFePO4 cell (3.2V nominal, 3.6V charge, 2.5V cut-off). Same outline, placement and copper as v1.1.
+
+- U1 is a CN3801 (LiFePO4, fixed 3.625V ±40mV) in place of the CN3791 (Li-ion, fixed 4.2V). Same maker, SSOP-10 pinout and 4.5–28V input range, so no other part or track changes.
+- J5's value is `LiFePO4_1S_3.6V`, and the back label reads "BATTERY: 1S LIFEPO4 3.6V ONLY".
+- Q2 (AO3401A) is specified at V<sub>GS</sub> = −2.5V (85mΩ max), so reverse-battery protection works down to the 2.5V cut-off.
+- **Don't mix cells and boards:** a Li-ion cell on this board charges to about half; a LiFePO4 cell on a v1.1 board is overcharged.
+- Still open: check the CN3801's thresholds and sense voltage in the Consonance datasheet; re-run ERC/DRC and refresh the renders, the schematic SVG and the wiring diagram in KiCad; no cold-charge cut-off.
+
 ## v1.1 (2026-11-20)
 
 Boards made from the [v1.1 release](https://github.com/jaisor/SNAP_Power_Controller/releases/tag/v1.1) files were built and tested in Dec. 2026, and everything worked as expected. Without sun: smoke test, battery alone, battery and load, and battery, load and panels. In sun, from two 5 V 200 mA panels in a SNAP 2x200mA enclosure: about 110 mA from the panels with JP2 open and the LED trace intact, and about 130 mA with JP2 closed and the LED trace cut, peaking at 190–200 mA in winter afternoon sun. The INA3221 reads both channels, and the panel side holds at the 4.42 V set point. ERC reports 0 violations; DRC reports 0 violations, 0 unconnected items and 0 schematic parity issues.

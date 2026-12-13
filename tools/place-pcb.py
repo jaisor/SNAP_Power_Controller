@@ -99,7 +99,7 @@ BACK_TEXT = [
     ("by JaisorGadgets - Nov. 14, 2026", 1.0),
     None,
     ("CHECK POLARITY BEFORE USE", 1.0),
-    ("BATTERY: 1S LI-ION 4.2V ONLY", 1.0),
+    ("BATTERY: 1S LIFEPO4 3.6V ONLY", 1.0),
     ("SOLAR: 5-6V PANELS, 20V MAX,", 1.0),
     ("0.5A MAX PER INPUT", 1.0),
     ("LOAD (VOUT): 1A MAX", 1.0),

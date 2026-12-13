@@ -1,8 +1,10 @@
 # SNAP Power Controller
 
-A small solar charger board for a single-cell (1S) Li-ion/LiPo battery, built for solar-powered LoRa mesh nodes such as [SNAP v1.2](https://makerworld.com/en/models/3360988-snap-v1-2-solar-node-adaptable-platform-2x200ma). Up to four 6V panels feed a CN3791 MPPT buck charger. A switched output powers the node, and an INA3221 reports the battery's and the panels' voltage and current over I2C.
+A small solar charger board for a single-cell (1S) LiFePO4 battery, built for solar-powered LoRa mesh nodes such as [SNAP v1.2](https://makerworld.com/en/models/3360988-snap-v1-2-solar-node-adaptable-platform-2x200ma). Up to four 6V panels feed a CN3801 MPPT buck charger. A switched output powers the node, and an INA3221 reports the battery's and the panels' voltage and current over I2C.
 
 Designed in KiCad 10.
+
+> **`LiFePO4` branch (work in progress, not built):** this branch adapts the v1.1 board to one LiFePO4 cell: 3.2V nominal, charged to 3.6V, cut off at 2.5V. The board outline, placement and copper are the same as v1.1. U1 changes from the CN3791 (fixed 4.2V) to the [CN3801](https://www.lcsc.com/product-detail/C840499.html) (fixed 3.625V ±40mV), a LiFePO4 version from the same maker with the same SSOP-10 pinout (VG, GND, CHRG, DONE, COM, MPPT, BAT, CSP, VCC, DRV) and a 4.5–28V input range. Every other part stays. The test results below are from Li-ion v1.1 boards. See [LiFePO4 notes](#lifepo4-notes).
 
 > **Status:** the schematic is complete and passes ERC. The PCB is a new, smaller layout (36.4 × 23.6 mm, 1mm corner chamfers, four M2 mounting holes, two layers), **placed by hand and routed**, with no DRC errors. Boards made from the [v1.1 release](https://github.com/jaisor/SNAP_Power_Controller/releases/tag/v1.1) files have been built. They pass bench tests without sun (battery alone, battery and load, and battery, load and panels) and charge in sun, with up to 190–200mA from two 5V 200mA panels in a SNAP enclosure. Two v1.1 boards have been in a field test since Dec. 6, 2026, one on 5V panels and one on 6V panels, each powering a sensor node that sends telemetry every 5 minutes; see the [testing whitepaper](https://jaisorgadgets.com/support/whitepapers/snap-power-controller-cn3791-testing/) and [Field test](#field-test). A first v1.0 board has been wired up and tested with a XIAO + Wio-SX1262 on a custom Meshtastic build, and everything seems to work as expected so far, including the I2C sensor. A sunlight test in a real solar node is under way, with the expected voltage and charge current so far. See [Testing](#testing).
 >
@@ -39,7 +41,7 @@ In the SNAP v1.2 example build, shown below, the board replaces several separate
 
 | Example build part | With this board |
 |---|---|
-| CN3158 MPPT module (SDBK03TA) | CN3791 MPPT buck charger, tuned for 6V panels (VIN held at 4.93V) and charging at 0.8A |
+| CN3158 MPPT module (SDBK03TA) | CN3801 MPPT buck charger (LiFePO4), tuned for 6V panels (VIN held at 4.93V) and charging at 0.8A |
 | One 1N5819 per panel, soldered inline | A 1N5819W per input on the board, for up to four panels |
 | Hand-soldered panel, battery and node wiring | Plug-in connectors for every connection: Micro JST 1.25, with 2.54mm pin headers for the switches |
 | Latching on/off switch wired into the battery lead | Two switch connectors: SW_BATT cuts the battery, SW_LOAD cuts only the node |
@@ -50,7 +52,7 @@ In the SNAP v1.2 example build, shown below, the board replaces several separate
 | Board connector | Connects to |
 |---|---|
 | J1, J2 (Solar_6V) | Two 6V panels (12 cells, about 7.2V open-circuit). J3 and J4 take up to two more. The [FellDen 5V 200mA 110×60mm panels](https://www.amazon.com/dp/B0BND5NYGK) that SNAP v1.2 uses work too, once JP2 is soldered closed: see [Choosing panels](#choosing-panels) |
-| J5 (BATT) | An 18650 Li-ion cell (1S, 3.0–4.2V) in its holder |
+| J5 (BATT) | An 18650 LiFePO4 cell (1S, 2.5–3.6V) in its holder. A Li-ion cell must not be used on this branch's board: it would stop charging at 3.6V, about half full, but a LiFePO4 cell on a v1.1 board would be overcharged to 4.2V |
 | J8 (SW_LOAD) | The SNAP on/off switch cap's latching button. To cut the battery entirely, use J7 (SW_BATT) as well, or instead |
 | J7 / J8 left unswitched | Both switch connectors are in series with the power path, so an unused one needs a 2.54mm jumper cap, or a wire bridging its pads on the back of the board. Otherwise the battery or the node stays disconnected |
 | J6 (VOUT) | The XIAO nRF52840's BAT+ / BAT− pads, which is where SNAP powers it from the 18650 today |
@@ -76,12 +78,34 @@ In Meshtastic, enable power metrics in the telemetry settings so the readings ar
 ## Features
 
 - **Solar input:** up to four 6V panels in parallel (Micro JST 1.25), each isolated by its own 1N5819W Schottky (SOD-123), good for 0.5A per input, so a shaded or unplugged panel doesn't drag the others down.
-- **MPPT charging:** [CN3791](https://naylampmechatronics.com/img/cms/001216/CN3791.PDF) PWM buck charger with constant-voltage MPPT set to 4.93V input for 6V panels, or 4.42V for 5V panels with JP2 (marked `BRIDGE FOR 5V SOLAR`) soldered closed. Charges at 0.8A to 4.2V (CC/CV, trickle charge for deeply discharged cells, automatic recharge).
+- **MPPT charging:** [CN3801](https://www.lcsc.com/product-detail/C840499.html) PWM buck charger with constant-voltage MPPT set to 4.93V input for 6V panels, or 4.42V for 5V panels with JP2 (marked `BRIDGE FOR 5V SOLAR`) soldered closed. Charges at 0.8A to 3.625V (CC/CV, trickle charge at 17.5% for deeply discharged cells, automatic recharge).
 - **Battery and load switching:** connectors for two panel-mount switches. **SW_BATT** disconnects the battery from everything. **SW_LOAD** cuts only the output, so the battery keeps charging.
 - **Output:** VOUT connector (Micro JST 1.25) that powers the module from the battery.
 - **Reverse-battery protection:** Q2, a P-channel MOSFET between the battery connector and the rest of the board. A cell plugged in backwards is blocked instead of shorting through the charger. With the cell the right way round, Q2 is fully on in both directions, adding about 60mV of drop at 0.8A.
 - **Power monitoring:** [INA3221](https://www.ti.com/lit/ds/symlink/ina3221.pdf) at I2C address 0x42, on two channels: the battery (bidirectional current plus voltage) and the total solar input. The third channel is unused.
 - **Status LEDs:** red while charging, green when charging is done. They're powered through JP1, marked `LED` on the top of the board: two pads joined by a trace. As supplied the LEDs work, and a lit LED draws about 3mA from the panels. Cut the trace to disconnect them; a solder blob across the pads turns them back on.
+
+## LiFePO4 notes
+
+What changes from v1.1, and why the rest stays:
+
+| Item | v1.1 (Li-ion) | `LiFePO4` branch | Notes |
+|---|---|---|---|
+| U1 | CN3791, 4.2V fixed | CN3801, 3.625V ±40mV fixed | Same SSOP-10 pinout and footprint. Pinout checked against two independent listings (Flux part page, a published KiCad library for a CN3801 board) and LCSC's spec line, not yet against the Consonance PDF |
+| J5 value | `LiPo_1S_4.2V` | `LiFePO4_1S_3.6V` | Same connector |
+| Back label | `BATTERY: 1S LI-ION 4.2V ONLY` | `BATTERY: 1S LIFEPO4 3.6V ONLY` | Same size and position, one character longer |
+| Q2 (AO3401A) | Vgs = −3.0 to −4.2V | Vgs = −2.5 to −3.6V | R<sub>DS(on)</sub> is specified at V<sub>GS</sub> = −2.5V (85mΩ max), so Q2 stays fully on down to the 2.5V cut-off: about 70mV at 0.8A worst case |
+| Q1, D2, L1 | | unchanged | Q1's gate drive comes from VCC (the panels), not the battery. L1 = 22µH meets L > 5 × (VCC − VBAT) µH at 6.9V in and 2.5V out (22µH), with no margin; ripple at 4.93V in and 3.2V out is about 0.17A |
+| R3/R4, JP2/R11 | 4.93V / 4.42V | unchanged | The input range is 4.5–28V, like the CN3791. A lower battery voltage leaves more headroom above it |
+| R5 | 0.15Ω, 0.8A | unchanged | Assumes the CN3801 uses the family's 120mV sense voltage, as its 17.5% trickle and single-resistor setting suggest. To confirm in the datasheet |
+| INA3221, R6, R7 | | unchanged | Channel 1 reads 2.5–3.6V on the bus, well inside its range |
+| Load (VOUT) | 3.0–4.2V | 2.5–3.6V | The node sees the cell directly. A XIAO nRF52840's 3.3V regulator drops out near the top of the range, so the MCU and radio run at about cell voltage, inside the nRF52840's and SX1262's 1.8–3.6V supply ranges. Set the node firmware's battery curve to LiFePO4, or its percentage will be wrong |
+
+Not done on this branch:
+
+- **Cold charging:** LiFePO4 must not be charged below 0°C. The board has no temperature cut-off. The `dev_1.2` notes cover a cold-charge cut-off.
+- **Under-voltage cut-off:** the board doesn't disconnect the load at 2.5V. Use a protected cell or a BMS, or have the node sleep on a low battery reading.
+- **Trickle, termination and recharge thresholds:** set inside the CN3801 for 3.625V. The figures in this README come from listings; check them against the Consonance datasheet before ordering.
 
 ## Choosing panels
 
@@ -175,7 +199,7 @@ Still to do: a manual layout review before ordering (see Fabrication).
 | Ref | Connector | Pin 1 | Pin 2 | Notes |
 |---|---|---|---|---|
 | J1–J4 | Micro JST 1.25, 2-pin | Panel + | GND | 6V solar panels, any combination of 1–4 (5V panels with JP2 closed) |
-| J5 | Micro JST 1.25, 2-pin | Battery + | GND | 1S Li-ion/LiPo, 4.2V |
+| J5 | Micro JST 1.25, 2-pin | Battery + | GND | 1S LiFePO4, 3.6V |
 | J6 | Micro JST 1.25, 2-pin | VOUT | GND | Battery voltage out to the powered module, through SW_LOAD |
 | J7 | 2.54mm pin header, 2-pin | VBAT (charger) | BATT+ (battery) | SW_BATT: panel-mount SPST switch, rated ≥1A or the module's peak current |
 | J8 | 2.54mm pin header, 2-pin | VBAT | VOUT | SW_LOAD: panel-mount SPST switch, same rating |
@@ -188,7 +212,7 @@ J1–J6 and J9 are Micro JST 1.25 (Molex PicoBlade-compatible) vertical headers,
 - **Battery polarity:** "JST 1.25" LiPo pigtails have no standard polarity. Check that red goes to the pin marked `+` (pin 1 on J5) before connecting. Q2 blocks a reversed cell, but fit the cell with SW_BATT off anyway: with SW_BATT on in sunlight, the charger's output can partly turn Q2 on and push a limited current into a reversed cell, which heats Q2.
 - **Reading the marks:** each of J1–J6 has a `+name-` label: pin 1 (`+`) is on the `+` side and GND on the `-` side. All six face the same way, so pin 1 is the left pin with the board read as printed.
 
-**Operating note:** if SW_BATT is off while the panels are in sun, the charger sees no battery and VBAT pulses around 4.2V. Keep SW_LOAD off in that state.
+**Operating note:** if SW_BATT is off while the panels are in sun, the charger sees no battery and VBAT pulses around 3.6V. Keep SW_LOAD off in that state.
 
 ## Power monitor (INA3221)
 
@@ -279,7 +303,7 @@ The signs match the expected convention: positive while charging, negative while
 This is an experimental design for charging a lithium-ion cell. It's provided as is, with no warranty, and hasn't been certified to any safety standard. If you build it, you're responsible for:
 
 - Assembling it correctly and checking connector polarity before connecting a cell. J1–J6 share one connector type, so a lead plugs into the wrong socket easily. Q2 protects against a reversed cell on J5, but not against every fault, such as a battery plugged into a solar input.
-- Using a protected cell or a separate protection circuit. The CN3791 charges the cell but doesn't protect it from over-discharge or short circuits.
+- Using a protected cell or a separate protection circuit. The CN3801 charges the cell but doesn't protect it from over-discharge or short circuits. Nothing on the board stops the load below 2.5V.
 - Fusing, wiring and an enclosure suited to where the node is installed, including outdoor heat and moisture.
 - Mounting it with nylon washers and standoffs. Metal hardware can reach copper near the holes, including the unfused battery rail.
 - Not using it where a failure could hurt someone or damage property.
@@ -288,8 +312,8 @@ This is an experimental design for charging a lithium-ion cell. It's provided as
 
 | | Limit | Set by |
 |---|---|---|
-| Battery | One Li-ion or LiPo cell (1S), charged to 4.2V | The CN3791's fixed charge voltage |
-| Panel voltage | 20V open-circuit at most. The board is tuned for 6V panels; 5V panels need JP2 closed, and a higher-voltage panel delivers little power without a new R3 | The 25V input capacitors and the CN3791's MPPT pin |
+| Battery | One LiFePO4 cell (1S), charged to 3.6V | The CN3801's fixed charge voltage (3.625V ±40mV) |
+| Panel voltage | 20V open-circuit at most. The board is tuned for 6V panels; 5V panels need JP2 closed, and a higher-voltage panel delivers little power without a new R3 | The 25V input capacitors and the CN3801's MPPT pin |
 | Panel current | 0.5A per input | Heat in each input's 1N5819W diode |
 | Load on VOUT | 1A | The connector contacts at J5 and J6 |
 
