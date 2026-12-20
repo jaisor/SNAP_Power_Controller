@@ -170,6 +170,33 @@ Review it before ordering, especially the buck converter's switching loop (C1 �
 
 Still to do: a manual layout review before ordering (see Fabrication).
 
+## Mounting plate
+
+A 3D-printed plate holds the board on its four M2 holes and screws into an enclosure. The files are in [`mechanical/mounting-plate/`](mechanical/mounting-plate/).
+
+<p align="center">
+  <img src="mechanical/mounting-plate/mounting-plate-cn3163.jpg" alt="Printed mounting plates, one empty and one with a CN3163 board on it, next to a US quarter" width="720">
+</p>
+
+| | |
+|---|---|
+| Plate | 43.9 × 31.1 × 2mm, with a sunken logo on top |
+| Pillars | Four, 4.5mm diameter, on the board's 31.4 × 18.6mm hole pattern |
+| Plate mounting | Four 3.2mm holes, for M3 screws, between the pillars |
+| Fits | The 36.4 × 23.6mm board: v1.1 and the CN3163 variant |
+
+Two versions:
+
+| Version | Files | Holds the board with |
+|---|---|---|
+| Pin | `snap-v1.1-mounting-plate.stl` / `.step` / `.sc` | Snap-fit pins through the board's 2.2mm holes. No tools or screws |
+| Screw | `snap-v1.1-mounting-plate-screw.stl` / `.step` / `.sc` | M2 screws into 1.94mm × 3mm blind holes in 4.4mm pillars. 6.4mm tall overall |
+
+- **Print:** use the `.stl`. The `.step` is for editing in other CAD tools, and the `.sc` is the SolidCraft source.
+- **Pin fit:** the pins are 2.2mm with a 2.3mm snap bulge. Printers vary, so print one test plate first. If the pins are loose, raise the `pin_bulge_d` parameter in the `.sc` file.
+- **Insulation:** the plate is plastic, so it meets the nylon-hardware rule in [Dimensions](#dimensions). With the screw version, use M2 screws with heads no wider than 4mm.
+- **Renders:** `snap-v1.1-mounting-plate-iso.png`, `-top.png` and `-pin.png` show the pin version; `-screw-iso.png` and `-screw-top.png` show the screw version.
+
 ## Connectors
 
 | Ref | Connector | Pin 1 | Pin 2 | Notes |
@@ -335,6 +362,7 @@ tools/
   route-pcb.py                  the earlier auto-router, kept for reference (v1.0's copper came from it)
   make-diagram.py               draws docs/images/wiring-diagram.png from the board render
   fab-package.js                JLCPCB-style BOM/CPL, fab notes and Gerber zip from the kicad-cli exports
+mechanical/mounting-plate/      3D-printed mounting plate: pin and screw versions (.stl, .step, SolidCraft .sc), renders and a photo
 docs/images/                    images used in this README (snap/: photos from the SNAP v1.2 MakerWorld post)
 CLAUDE.md                       design decisions and working notes
 LICENSE                         CERN-OHL-P-2.0 (hardware design and documentation)
