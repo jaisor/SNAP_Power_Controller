@@ -13,7 +13,7 @@ Designed in KiCad 10.
 > - **Kept:** the four diode-isolated solar inputs, the INA3221 and its two shunts, both switch headers, the reverse-battery FET, the status LEDs behind JP1, and every connector and pinout.
 > - **Panel voltage:** every CN3163 pin has a 6.5V absolute maximum, and a panel floats to its open-circuit voltage once the battery is full. U3 sits between the panels and the charger and holds the charger's supply at 5.0V. U3 itself is rated 18V in, so panels up to about 16V open-circuit are safe, allowing for cold; see [Higher-voltage panels](#higher-voltage-panels). While charging, the CN3163 pulls the panels down to about 4.5V and U3 is simply fully on, costing about 0.3Ω: roughly 70mV at 0.25A and 0.25V at 0.8A. The board is still meant for 5–6V panels; a higher-voltage panel loses power and heats U3, so it has to be a small one.
 > - **Solar tracking is built in and fixed.** The CN3163 cuts the charge current to keep its input at 4.4V or above, so there is no set point to tune.
-> - **It is a linear charger.** The difference between input and battery voltage is lost as heat in the chip, about 0.55W at 0.79A from panels, and up to about 1W when the supply holds 5V. It reduces the current by itself to stay near 130°C.
+> - **It is a linear charger.** The difference between input and battery voltage is lost as heat in the chip, about 0.55W at 0.79A from panels, and up to about 1W when the supply holds 5V. It reduces the current by itself to keep its die (the silicon, not the board or the air) near 130°C. That is the chip's thermal regulation point, not a temperature rating: the board is rated for −40 to 85°C ambient.
 
 > **Status:** the schematic is complete and passes ERC. The PCB (36.4 × 23.6 mm, 1mm corner chamfers, four M2 mounting holes, two layers) is **placed and routed**, with no DRC errors and no schematic parity issues. It hasn't been built, and it hasn't had a manual layout review. The test results under [Testing](#testing) are from v1.0 boards with the CN3791 and an INA219.
 
@@ -86,7 +86,7 @@ In Meshtastic, enable power metrics in the telemetry settings so the readings ar
 
 - **Solar input:** up to four 5V panels in parallel (Micro JST 1.25), each isolated by its own 1N5819W Schottky (SOD-123), good for 0.5A per input, so a shaded or unplugged panel doesn't drag the others down.
 - **Input limiter:** U3, an LDL1117S50R 5.0V regulator (ST), keeps the charger's supply at or below 5V, so panels up to about 16V open-circuit can't damage the 6.5V-rated charger. While charging it is fully on and only adds its on-resistance.
-- **Charging:** [CN3163](https://kaspars.net/wp-content/uploads/2023/12/CN3163.pdf) linear charger for one cell. Charges at 0.79A to 4.2V (1%), CC/CV, with a 10% precharge for deeply discharged cells, termination at 10% of the charge current and automatic recharge. An on-chip loop reduces the charge current to keep its input at 4.4V or above, and thermal regulation reduces it to keep the chip near 130°C.
+- **Charging:** [CN3163](https://kaspars.net/wp-content/uploads/2023/12/CN3163.pdf) linear charger for one cell. Charges at 0.79A to 4.2V (1%), CC/CV, with a 10% precharge for deeply discharged cells, termination at 10% of the charge current and automatic recharge. An on-chip loop reduces the charge current to keep its input at 4.4V or above, and thermal regulation reduces it to keep the die temperature near 130°C. The chip is rated for −40 to 85°C ambient, with a 150°C junction maximum.
 - **Battery and load switching:** connectors for two panel-mount switches. **SW_BATT** disconnects the battery from everything. **SW_LOAD** cuts only the output, so the battery keeps charging.
 - **Output:** VOUT connector (Micro JST 1.25) that powers the module from the battery.
 - **Reverse-battery protection:** Q2, a P-channel MOSFET between the battery connector and the rest of the board. A cell plugged in backwards is blocked instead of shorting through the charger. With the cell the right way round, Q2 is fully on in both directions, adding about 60mV of drop at 0.8A.
@@ -270,7 +270,7 @@ This is an experimental design for charging a lithium-ion cell. It's provided as
 - Assembling it correctly and checking connector polarity before connecting a cell. J1–J6 share one connector type, so a lead plugs into the wrong socket easily. Q2 protects against a reversed cell on J5, but not against every fault, such as a battery plugged into a solar input.
 - Using a protected cell or a separate protection circuit. The CN3163 charges the cell but doesn't protect it from over-discharge or short circuits.
 - Deciding on temperature sensing. As supplied, JP2 turns it off, and the board will charge a frozen or hot cell. Li-ion cells shouldn't be charged below 0°C; fit the NTC if the node sees frost or strong sun.
-- Allowing for heat. The CN3163 is a linear charger and turns up to about 1W into heat at full current; it limits itself near 130°C, but the board and the enclosure around it get warm.
+- Allowing for heat. The CN3163 is a linear charger and turns up to about 1W into heat at full current; it throttles to keep its die near 130°C, but the board and the enclosure around it get warm. Keep the ambient temperature within −40 to 85°C.
 - Fusing, wiring and an enclosure suited to where the node is installed, including outdoor heat and moisture.
 - Mounting it with nylon washers and standoffs. Metal hardware can reach copper near the holes, including the unfused battery rail.
 - Not using it where a failure could hurt someone or damage property.
@@ -284,6 +284,7 @@ This is an experimental design for charging a lithium-ion cell. It's provided as
 | Panel size above 6V | Total short-circuit current of about 0.2A for 9V panels, 0.1A for 12V panels | Heat in U3 (see [Higher-voltage panels](#higher-voltage-panels)) |
 | Panel current | 0.5A per input | Heat in each input's 1N5819W diode |
 | Load on VOUT | 1A | The connector contacts at J5 and J6 |
+| Ambient temperature | −40 to 85°C | The CN3163's operating range. Its 130°C figure is the die temperature at which it starts cutting the charge current, not an ambient limit |
 
 **No warranty:** the board is provided as is, and you use it at your own risk. Where the law allows a limit, liability for a board you bought is limited to the price you paid for it. The design itself is covered by the disclaimer in the [licence](#license).
 
