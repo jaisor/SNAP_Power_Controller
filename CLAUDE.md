@@ -6,6 +6,7 @@ KiCad 10 project for a solar-powered 1S LiPo charger board that powers a separat
 - Schematic: single A3 sheet, `SolarNodeChargeController.kicad_sch`
 - PCB: `SolarNodeChargeController.kicad_pcb` — placed and hand-routed, 52 × 29 mm on `multi_channel_sensor` (56.5 × 29 mm, auto-routed, on `main`), 2 mm chamfers, 4× M3 holes, GND pours both layers
 - Images: `docs/images/` (tracked, used by the README): `schematic.svg`, `pcb-top.png`, `pcb-bottom.png`, `pcb-iso.png`, `wiring-diagram.png` (drawn by `tools/make-diagram.py` from `pcb-top.png`), and `snap/` — three photos from the user's own SNAP v1.2 MakerWorld post (node, internals, component map), downloaded as WebP and converted to JPEG. The Amazon panel photos were deliberately not copied (seller's images); the diagram draws panels, the 18650 and the node instead and the README links the listing. `output/` holds regenerable outputs (schematic PDF, BOM, ERC/DRC reports) and is gitignored.
+- **XIAO firmware (user, 2026-12-22):** every XIAO nRF52840 node runs Meshtastic's `seeed_xiao_nrf52840_kit_i2c` PlatformIO profile (user confirmed the name): SDA D6, SCL D7. The default profile uses D6/D7 as a UART, so the I2C one has to be built by hand (`board_level = extra`). Selecting it is the only custom part; no code changes.
 
 ## Status
 
