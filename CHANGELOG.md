@@ -6,6 +6,7 @@ Changes to the Solar Charge Module that matter to someone building or using the 
 
 Documentation only; the board and its files are unchanged from v1.0_cn3163.
 
+- The README now shows the built board: photos, example wiring, pinout, a comparison with the CN3791 board, and an example SNAP v1.2 build with seven days of telemetry. The design renders moved to the PCB section.
 - The README now has the NTC test results: on a built board, charging paused in a freezer and in a heated enclosure, and resumed each time. The full report is in the [whitepaper](https://jaisorgadgets.com/support/whitepapers/snap-power-controller-cn3163-ntc-testing/).
 - The README now says the CN3163's 130 °C is its die temperature for thermal regulation, not a board or ambient rating, and lists the operating ambient range, −40 to 85 °C, under Limits.
 - The README's panel limit is now 16 V open-circuit (as rated at 25 °C), not 18 V. U3 is still rated 18 V in, but a panel's open-circuit voltage rises about 0.34 % per °C in the cold, so an 18 V panel would reach about 20.8 V at −20 °C, over U3's 20 V absolute maximum. The v1.0 back label still says 18 V.

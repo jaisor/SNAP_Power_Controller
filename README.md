@@ -15,10 +15,16 @@ Designed in KiCad 10.
 > - **Solar tracking is built in and fixed.** The CN3163 cuts the charge current to keep its input at 4.4V or above, so there is no set point to tune.
 > - **It is a linear charger.** The difference between input and battery voltage is lost as heat in the chip, about 0.55W at 0.79A from panels, and up to about 1W when the supply holds 5V. It reduces the current by itself to keep its die (the silicon, not the board or the air) near 130°C. That is the chip's thermal regulation point, not a temperature rating: the board is rated for −40 to 85°C ambient.
 
-> **Status:** the schematic is complete and passes ERC. The PCB (36.4 × 23.6 mm, 1mm corner chamfers, four M2 mounting holes, two layers) is **placed and routed**, with no DRC errors and no schematic parity issues. It has been built, and its battery temperature sensing has been tested in the cold and in the heat; see [Testing](#testing). It hasn't had a manual layout review.
+> **Status:** the schematic is complete and passes ERC. The PCB (36.4 × 23.6 mm, 1mm corner chamfers, four M2 mounting holes, two layers) is **placed and routed**, with no DRC errors and no schematic parity issues. It has been built, and its battery temperature sensing has been tested in the cold and in the heat. A solar mesh node has also run on it for a week; see [Testing](#testing). It hasn't had a manual layout review.
 
 <p align="center">
-  <img src="docs/images/pcb-iso.png" alt="3D render of the routed board" width="720">
+  <img src="docs/images/cn3163/key-features.jpg" alt="The built CN3163 board next to a US quarter, 36.4 × 23.6 mm, with its key features: linear charging, NTC battery protection, dual channel I2C power telemetry, up to four diode-isolated 5V panels, battery and load switch headers" width="800">
+</p>
+
+How does it differ from `main`'s CN3791 board? Both have the same size, pinout and connectors.
+
+<p align="center">
+  <img src="docs/images/cn3163/cn3791-vs-cn3163.jpg" alt="The CN3791 MPPT board and the CN3163 linear board side by side: the CN3163 version costs less, is less efficient but comparable with 5V panels, and adds NTC battery temperature protection" width="640">
 </p>
 
 ## Built for solar mesh nodes
@@ -33,14 +39,10 @@ I2C power sensors are supported natively by both [Meshtastic](https://meshtastic
 
 <p align="center">
   <img src="docs/images/snap/snap-node.jpg" alt="SNAP v1.2 solar node on its mount" width="300">
-  <img src="docs/images/snap/snap-internals.jpg" alt="Inside SNAP v1.2: build grid with 18650 holder and XIAO node" width="300">
+  <img src="docs/images/cn3163/example-build.jpg" alt="Example build in a SNAP v1.2 2x200mA enclosure: the CN3163 board, a XIAO nRF52840 + Wio-SX1262 and an 18650 cell on the build grid" width="400">
 </p>
 
-<p align="center">
-  <img src="docs/images/wiring-diagram.png" alt="Wiring diagram: panels, 18650, switches and a XIAO nRF52840 + Wio-SX1262 node connected to the charge module, with a dimension drawing of the board below" width="900">
-</p>
-
-In the SNAP v1.2 example build, shown below, the board replaces several separately wired parts:
+In the original SNAP v1.2 build, shown below, the board replaces several separately wired parts:
 
 <p align="center">
   <img src="docs/images/snap/snap-component-map.jpg" alt="SNAP v1.2 component map: enclosure, 2 × 200mA panels, CN3158 MPPT module, Schottky diodes, 18650, XIAO nRF52840 + Wio-SX1262" width="800">
@@ -55,6 +57,12 @@ In the SNAP v1.2 example build, shown below, the board replaces several separate
 | (none) | INA3221 power monitor on I2C, reading the battery and the total solar input at once |
 
 ### Example wiring
+
+<p align="center">
+  <img src="docs/images/cn3163/wiring-example.jpg" alt="Example wiring on the built board: four 5V panels, a 10K NTC thermistor, a 1S Li-ion cell, a LoRa mesh node on power and I2C, and the load and battery switches" width="860">
+</p>
+
+The drawing shows all four panel inputs in use. The table is for a two-panel SNAP v1.2 build.
 
 | Board connector | Connects to |
 |---|---|
@@ -151,6 +159,13 @@ The schematic follows the CN3163 datasheet's typical application circuit (Figure
 ## PCB
 
 <p align="center">
+  <img src="docs/images/cn3163/board-in-hand.jpg" alt="The built CN3163 v1.0 board in the palm of a hand" width="560">
+</p>
+
+The design renders:
+
+<p align="center">
+  <img src="docs/images/pcb-iso.png" alt="3D render of the routed board" width="720">
   <img src="docs/images/pcb-top.png" alt="Top side of the routed board" width="720">
   <img src="docs/images/pcb-bottom.png" alt="Bottom side: GND plane with the module label, limits and I2C pin names" width="720">
 </p>
@@ -171,7 +186,11 @@ The CN3163's 3D model doesn't show in the renders (the footprint's model file se
 
 ### Dimensions
 
-The [wiring diagram](#built-for-solar-mesh-nodes) includes a dimension drawing to scale.
+The lower half of this diagram is a dimension drawing to scale:
+
+<p align="center">
+  <img src="docs/images/wiring-diagram.png" alt="Wiring diagram: panels, 18650, switches and a XIAO nRF52840 + Wio-SX1262 node connected to the charge module, with a dimension drawing of the board below" width="900">
+</p>
 
 | | |
 |---|---|
@@ -209,6 +228,13 @@ Review it before ordering, especially the charger's heat path (the exposed pad, 
 Still to do: a manual layout review before ordering (see Fabrication).
 
 ## Connectors
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/cn3163/pinout-dark.jpg">
+    <img src="docs/images/cn3163/pinout-light.jpg" alt="Pinout and polarity on the built board: solar inputs J1 to J4, NTC pads JP2, LED jumper JP1, charge LEDs, I2C J9, battery J5, load J6, switch headers J7 and J8. Plus is the left pin on every power port" width="900">
+  </picture>
+</p>
 
 | Ref | Connector | Pin 1 | Pin 2 | Notes |
 |---|---|---|---|---|
@@ -266,6 +292,20 @@ Does the NTC stop charging in the cold and in the heat? Yes. With an NTC fitted,
 - **Not tested yet:** an open NTC.
 
 Full setup, method, charts and data: [Testing NTC Temperature Sensing on the SNAP Power Controller v1.0 (CN3163)](https://jaisorgadgets.com/support/whitepapers/snap-power-controller-cn3163-ntc-testing/).
+
+### Solar mesh node, seven days
+
+Does it keep a node running on two small panels? Yes. A CN3163 board in a SNAP v1.2 enclosure, with a XIAO nRF52840 + Wio-SX1262, an 18650 cell and two 5V 200mA panels, reached full charge daily from Dec. 13 to 20, 2026.
+
+| Reading (INA3221) | Seven-day range |
+|---|---|
+| Battery voltage (channel 1) | 4.10 to 4.20V |
+| Battery current (channel 1) | −19 to +90mA |
+| Solar input current (channel 2) | Up to 104mA |
+
+<p align="center">
+  <img src="docs/images/cn3163/telemetry-7-days.jpg" alt="Grafana dashboard of the test node over seven days, Dec. 13 to 20: battery voltage and capacity, uptime of 1.95 weeks, and the INA3221's voltage, current and power per channel" width="900">
+</p>
 
 ### Earlier CN3791 boards
 
@@ -348,7 +388,7 @@ tools/
   route-pcb.py                  the earlier auto-router, kept for reference (v1.0's copper came from it)
   make-diagram.py               draws docs/images/wiring-diagram.png from the board render
   fab-package.js                JLCPCB-style BOM/CPL, fab notes and Gerber zip from the kicad-cli exports
-docs/images/                    images used in this README (snap/: photos from the SNAP v1.2 MakerWorld post)
+docs/images/                    images used in this README (cn3163/: photos and diagrams of the built board; snap/: photos from the SNAP v1.2 MakerWorld post)
 CLAUDE.md                       design decisions and working notes
 LICENSE                         CERN-OHL-P-2.0 (hardware design and documentation)
 tools/LICENSE                   MIT (scripts)
