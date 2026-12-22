@@ -6,7 +6,7 @@ Changes to the Solar Charge Module that matter to someone building or using the 
 
 Documentation only; the board and its files are unchanged from v1.1.
 
-- The README now shows the built v1.1 board: photos of both sides, example wiring, pinout, a comparison with the CN3163 board, and the field test's enclosures, build and telemetry. These replace the old wiring diagram and the 3D renders. The dimension drawing is now its own image, `docs/images/dimensions.png`.
+- The README now shows the built v1.1 board: photos of both sides, example wiring, pinout, a comparison with the CN3163 board, a LoRa mesh node build, and the field test's enclosures, test harness and telemetry. These replace the old wiring diagram and the 3D renders. The dimension drawing is now its own image, `docs/images/dimensions.png`.
 - The README now covers only the v1.1 board. The component map of a SNAP build with a different charge controller, its parts table, the v1.0 test results and the steps for rebuilding the withdrawn 52 × 29 mm board are gone.
 
 ## v1.1 (2026-11-20)

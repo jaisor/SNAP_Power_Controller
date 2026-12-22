@@ -31,11 +31,11 @@ This controller is meant for solar mesh nodes like the [SNAP v1.2: Solar Node Ad
 I2C power sensors are supported natively by both [Meshtastic](https://meshtastic.org) and [MeshCore](https://github.com/meshcore-dev/MeshCore). In most cases the node recognizes the INA3221 automatically once it's connected.
 
 <p align="center">
-  <img src="docs/images/snap/snap-node.jpg" alt="SNAP v1.2 solar node on its mount" width="300">
-  <img src="docs/images/v1.1/field-test-build.jpg" alt="Example build in a SNAP 2x200mA enclosure: the v1.1 board, a LiPo cell and an ESP sensor node on the build grid" width="460">
+  <img src="docs/images/v1.1/mesh-node-enclosure.jpg" alt="SNAP v1.2 enclosure with four 60mA panels and a LoRa antenna, outdoors" width="400">
+  <img src="docs/images/v1.1/mesh-node-build.jpg" alt="Inside a LoRa mesh node: the v1.1 board with four panels connected, a XIAO nRF52840 + Wio-SX1262 and an 18650 cell on the SNAP build grid" width="400">
 </p>
 
-The build on the right is one of the [field test](#field-test) nodes.
+A LoRa mesh node built with the board, in the four-panel (4 × 60mA) SNAP v1.2 enclosure. All four solar inputs are in use, JP2 is bridged for 5V panels, and jumper caps close SW_BATT and SW_LOAD. The 4-wire cable carries the power readings to the XIAO.
 
 ### Example wiring
 
@@ -241,10 +241,11 @@ All results are from boards made from the [v1.1 release](https://github.com/jais
 
 ### Field test
 
-Which panels do better, 5V or 6V? Two boards have run side by side on an outdoor wall since Dec. 6, 2026, one on each. Each sits in a SNAP 2x200mA enclosure and powers a sleeping ESP sensor node. The node wakes every 5 minutes and publishes the INA3221's battery (channel 1) and panel (channel 2) readings over MQTT. The method, charts and daily figures are in the whitepaper, [Testing the SNAP Power Controller v1.1 (CN3791)](https://jaisorgadgets.com/support/whitepapers/snap-power-controller-cn3791-testing/). The test is still running and the whitepaper is updated as telemetry comes in. Highlights from the data up to Dec. 11:
+Which panels do better, 5V or 6V? Two boards have run side by side on an outdoor wall since Dec. 6, 2026, one on each. Each sits in a SNAP 2x200mA enclosure and powers a test harness: a sleeping ESP32 with no LoRa radio, there to exercise the board and upload its telemetry. It wakes every 5 minutes and publishes the INA3221's battery (channel 1) and panel (channel 2) readings over MQTT. The method, charts and daily figures are in the whitepaper, [Testing the SNAP Power Controller v1.1 (CN3791)](https://jaisorgadgets.com/support/whitepapers/snap-power-controller-cn3791-testing/). The test is still running and the whitepaper is updated as telemetry comes in. Highlights from the data up to Dec. 11:
 
 <p align="center">
-  <img src="docs/images/v1.1/field-test-enclosures.jpg" alt="The two field test nodes in SNAP 2x200mA enclosures on an outdoor wall" width="420">
+  <img src="docs/images/v1.1/field-test-enclosures.jpg" alt="The two field test nodes in SNAP 2x200mA enclosures on an outdoor wall" width="380">
+  <img src="docs/images/v1.1/field-test-build.jpg" alt="The field test harness: the v1.1 board, a LiPo cell and an ESP32 on the build grid, with no LoRa radio" width="480">
 </p>
 
 | | 5V configuration | 6V configuration |
@@ -350,7 +351,7 @@ tools/
   make-dimensions.py            draws docs/images/dimensions.png
   fab-package.js                JLCPCB-style BOM/CPL, fab notes and Gerber zip from the kicad-cli exports
 mechanical/mounting-plate/      3D-printed mounting plate: pin and screw versions (.stl, .step, SolidCraft .sc), renders and a photo
-docs/images/                    images used in this README (v1.1/: photos and diagrams of the built board; snap/: a photo of the SNAP v1.2 enclosure from its MakerWorld post)
+docs/images/                    images used in this README (v1.1/: photos and diagrams of the built board)
 CLAUDE.md                       design decisions and working notes
 LICENSE                         CERN-OHL-P-2.0 (hardware design and documentation)
 tools/LICENSE                   MIT (scripts)
