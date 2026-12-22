@@ -5,7 +5,7 @@ KiCad 10 project for a solar-powered 1S LiPo charger board that powers a separat
 - KiCad project: `SolarNodeChargeController.kicad_pro` at the repo root (flattened from KiCad's nested `<name>/<name>/` template layout; the folder name still matches the project name, which the MCP server relies on)
 - Schematic: single A3 sheet, `SolarNodeChargeController.kicad_sch`
 - PCB: `SolarNodeChargeController.kicad_pcb` — placed and hand-routed, 52 × 29 mm on `multi_channel_sensor` (56.5 × 29 mm, auto-routed, on `main`), 2 mm chamfers, 4× M3 holes, GND pours both layers
-- Images: `docs/images/` (tracked, used by the README): `schematic.svg`, `pcb-top.png`, `pcb-bottom.png`, `pcb-iso.png`, `wiring-diagram.png` (drawn by `tools/make-diagram.py` from `pcb-top.png`), and `snap/` — three photos from the user's own SNAP v1.2 MakerWorld post (node, internals, component map), downloaded as WebP and converted to JPEG. The Amazon panel photos were deliberately not copied (seller's images); the diagram draws panels, the 18650 and the node instead and the README links the listing. `output/` holds regenerable outputs (schematic PDF, BOM, ERC/DRC reports) and is gitignored.
+- Images: `docs/images/` (tracked, used by the README): `schematic.svg`, `dimensions.png` (drawn by `tools/make-dimensions.py`), `v1.1/` — photos and graphics of the built v1.1 board and the field test from the user's Drive (`JaisorGadgets/SNAP Power Controller/v1.1`), cropped, resized, EXIF stripped, and `snap/` — one enclosure photo from the user's own SNAP v1.2 MakerWorld post. **README rule (2026-12-22, user's request):** show only the v1.1 CN3791 board, with newer assets first; other content only to compare with our own variants, nothing about other charge controllers or v1.0 results. The renders, the wiring diagram and `tools/make-diagram.py` were removed that day; mentions of them below are history. The Amazon panel photos were deliberately not copied (seller's images); the README links the listing. `output/` holds regenerable outputs (schematic PDF, BOM, ERC/DRC reports) and is gitignored.
 
 ## Status
 
@@ -103,7 +103,7 @@ kicad-cli sch export netlist --format kicadxml -o net.xml SolarNodeChargeControl
 kicad-cli pcb drc --schematic-parity --severity-all --format json -o drc.json SolarNodeChargeController.kicad_pcb
 ```
 
-Then refresh the README images (commands in README.md, "Regenerating the design"), and redraw the wiring diagram: `"C:/Program Files/KiCad/10.0/bin/python.exe" tools/make-diagram.py` (KiCad's Python has Pillow + NumPy; the system Python has Pillow only). The diagram's connector positions come from the `CONN` table in the script — update it if the placement changes.
+Then refresh the README images (commands in README.md, "Editing the design").
 
 - Each step overwrites its output. **Once anyone edits the schematic or board in KiCad, stop regenerating that file**: port the edits into the scripts first, or switch to editing in KiCad (Update PCB from Schematic carries schematic changes to the board).
 - Before writing, check the editor for that file is closed (`~*.kicad_sch.lck` / `~*.kicad_pcb.lck`) or that the file is unchanged since the last commit; afterwards the user must close the editor **without saving** and reopen.
