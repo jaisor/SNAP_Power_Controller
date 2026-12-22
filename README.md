@@ -15,7 +15,7 @@ Designed in KiCad 10.
 > - **Solar tracking is built in and fixed.** The CN3163 cuts the charge current to keep its input at 4.4V or above, so there is no set point to tune.
 > - **It is a linear charger.** The difference between input and battery voltage is lost as heat in the chip, about 0.55W at 0.79A from panels, and up to about 1W when the supply holds 5V. It reduces the current by itself to keep its die (the silicon, not the board or the air) near 130°C. That is the chip's thermal regulation point, not a temperature rating: the board is rated for −40 to 85°C ambient.
 
-> **Status:** the schematic is complete and passes ERC. The PCB (36.4 × 23.6 mm, 1mm corner chamfers, four M2 mounting holes, two layers) is **placed and routed**, with no DRC errors and no schematic parity issues. It hasn't been built, and it hasn't had a manual layout review. The test results under [Testing](#testing) are from v1.0 boards with the CN3791 and an INA219.
+> **Status:** the schematic is complete and passes ERC. The PCB (36.4 × 23.6 mm, 1mm corner chamfers, four M2 mounting holes, two layers) is **placed and routed**, with no DRC errors and no schematic parity issues. It has been built, and its battery temperature sensing has been tested in the cold and in the heat; see [Testing](#testing). It hasn't had a manual layout review.
 
 <p align="center">
   <img src="docs/images/pcb-iso.png" alt="3D render of the routed board" width="720">
@@ -91,7 +91,7 @@ In Meshtastic, enable power metrics in the telemetry settings so the readings ar
 - **Output:** VOUT connector (Micro JST 1.25) that powers the module from the battery.
 - **Reverse-battery protection:** Q2, a P-channel MOSFET between the battery connector and the rest of the board. A cell plugged in backwards is blocked instead of shorting through the charger. With the cell the right way round, Q2 is fully on in both directions, adding about 60mV of drop at 0.8A.
 - **Power monitoring:** [INA3221](https://www.ti.com/lit/ds/symlink/ina3221.pdf) at I2C address 0x42, on two channels: the battery (bidirectional current plus voltage) and the total solar input. The third channel is unused.
-- **Battery temperature (optional):** with a 10k B3950 NTC against the cell, wired to JP2's pads, the CN3163 pauses charging below about 1°C and above about 46°C. JP2 is bridged by a thin trace as supplied, which turns sensing off; cut the trace to use the NTC.
+- **Battery temperature (optional):** with a 10k B3950 NTC against the cell, wired to JP2's pads, the CN3163 pauses charging below about 1°C and above about 46°C. JP2 is bridged by a thin trace as supplied, which turns sensing off; cut the trace to use the NTC. [Tested](#battery-temperature-sensing-ntc) in a freezer and a heated enclosure.
 - **Status LEDs:** red while charging, green when charging is done. They're powered through JP1, marked `LED` on the top of the board: two pads joined by a trace, the same as JP2. As supplied the LEDs work, and a lit LED draws about 3mA from the panels (never from the cell). Cut the trace to disconnect them; a solder blob across the pads turns them back on.
 
 ## Choosing panels
@@ -248,7 +248,28 @@ J1–J6 and J9 are Micro JST 1.25 (Molex PicoBlade-compatible) vertical headers,
 
 ## Testing
 
-The CN3163 board hasn't been built. These tests are from v1.0 boards, which have the CN3791 charger and an INA219:
+### Battery temperature sensing (NTC)
+
+Does the NTC stop charging in the cold and in the heat? Yes. With an NTC fitted, a CN3163 v1.0 board paused charging in a freezer and in a heated enclosure, and resumed each time the temperature came back.
+
+| | Cold test (Dec. 19, 2026) | Heat test (Dec. 21, 2026) |
+|---|---|---|
+| Setup | Household freezer, air down to −19.1°C | 3D printer's heated enclosure, air up to 54.8°C |
+| Charging paused | Once, with the air between −5.9 and −8.1°C | Once, with the air at 54.6–54.8°C |
+| Solar input at the pause | 423mA → 0.8mA, 4.49V → 7.89V | 483mA → 1.6mA, 4.54V → 8.36V |
+| Battery current at the pause | +269mA → −145mA | +311mA → −158mA |
+| Time paused | 2 hours 11 minutes, no false starts | About 27 minutes, no false starts |
+| Charging resumed | After warming up on the bench, air at 20–21°C | After the heat was turned off, air at 37.0–35.8°C |
+
+- **Setup:** JP2 cut, a 10k NTC taped to a 21700 cell, and a simulated solar panel (a 2S LiPo pack or a 9V supply, through 8Ω).
+- **Air, not cell, temperature:** the temperatures are of the air in the rig. The NTC follows the cell, which lags the air, so these are not the cutoff temperatures. The actual thresholds haven't been measured; the design values are about 1 and 46°C.
+- **Not tested yet:** an open NTC.
+
+Full setup, method, charts and data: [Testing NTC Temperature Sensing on the SNAP Power Controller v1.0 (CN3163)](https://jaisorgadgets.com/support/whitepapers/snap-power-controller-cn3163-ntc-testing/).
+
+### Earlier CN3791 boards
+
+These tests are from v1.0 boards of `main`'s design, which have the CN3791 charger and an INA219:
 
 | Test | Setup | Status |
 |---|---|---|
@@ -256,7 +277,7 @@ The CN3163 board hasn't been built. These tests are from v1.0 boards, which have
 | INA219 battery current | Same setup, battery at about 4V | Done. Discharging: about −12 to −15mA. Charging from the XIAO's USB: +100mA |
 | Sunlight | Board wired into a real solar node with 4 × 60mA panels, with metrics tracked in Grafana dashboards | In progress. Voltage and charge current rose as expected when exposed to sunlight. One reading in the Meshtastic app: 4.56V, 110.5mA |
 
-The signs match the expected convention: positive while charging, negative while discharging. The USB reading comes from the XIAO's own charger, so it doesn't test the board's charger. The sunlight reading is from SW3's SOLAR position: 4.56V is above a Li-ion cell's 4.2V and close to the 4.58V MPPT set point of the board tested. It's a single reading, and longer-term results are still to come. These tests used a board with Micro JST 1.25 connectors on J7 and J8, so the pin-header version hasn't been built yet. In the sunlight test build, J7 and J8 are bridged with wire on the back of the board, so neither switch is fitted.
+The signs match the expected convention: positive while charging, negative while discharging. The USB reading comes from the XIAO's own charger, so it doesn't test the board's charger. The sunlight reading is from SW3's SOLAR position: 4.56V is above a Li-ion cell's 4.2V and close to the 4.58V MPPT set point of the board tested. It's a single reading, and longer-term results are still to come. These tests used a board with Micro JST 1.25 connectors on J7 and J8, not the pin headers. In the sunlight test build, J7 and J8 are bridged with wire on the back of the board, so neither switch is fitted.
 
 <p align="center">
   <img src="docs/images/testing/solar-node-build.jpg" alt="Test build: the board, a XIAO and an 18650 on a build grid, wired to four panels through the enclosure lid" width="420">
