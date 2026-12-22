@@ -8,20 +8,18 @@ Designed in KiCad 10.
 >
 > What changes in the circuit:
 >
-> - **Removed:** the switching stage and its support parts: Q1, D2, L1, the sense resistor R5, the MPPT divider R3/R4, C2, C4, C5 and the old R2. Ten parts go, one comes back (the new R2).
-> - **Added:** R2 = 1.5k, which sets the charge current to 0.79A (1188V / R2). Also U3, an LDL1117S50R 5V regulator with its output capacitor C2, as an input voltage limiter.
-> - **Kept:** the four diode-isolated solar inputs, the INA3221 and its two shunts, both switch headers, the reverse-battery FET, the status LEDs behind JP1, and every connector and pinout.
-> - **Panel voltage:** every CN3163 pin has a 6.5V absolute maximum, and a panel floats to its open-circuit voltage once the battery is full. U3 sits between the panels and the charger and holds the charger's supply at 5.0V. U3 itself is rated 18V in, so panels up to about 16V open-circuit are safe, allowing for cold; see [Higher-voltage panels](#higher-voltage-panels). While charging, the CN3163 pulls the panels down to about 4.5V and U3 is simply fully on, costing about 0.3Ω: roughly 70mV at 0.25A and 0.25V at 0.8A. The board is still meant for 5–6V panels; a higher-voltage panel loses power and heats U3, so it has to be a small one.
-> - **Solar tracking is built in and fixed.** The CN3163 cuts the charge current to keep its input at 4.4V or above, so there is no set point to tune.
-> - **It is a linear charger.** The difference between input and battery voltage is lost as heat in the chip, about 0.55W at 0.79A from panels, and up to about 1W when the supply holds 5V. It reduces the current by itself to keep its die (the silicon, not the board or the air) near 130°C. That is the chip's thermal regulation point, not a temperature rating: the board is rated for −40 to 85°C ambient.
+> - **Removed:** the switching stage and its support parts: Q1, D2, L1, the sense resistor R5, the MPPT divider R3/R4, C2, C4, C5 and the old R2.
+> - **Added:** R2, which sets the charge current. U3 and its output capacitor C2, a 5V input limiter that protects the 6.5V-rated charger. R3/R4 and JP2, for an optional battery NTC.
+> - **Fixed solar tracking:** the CN3163 holds its input at 4.4V or above by itself, so there is no set point to tune.
+> - **Linear, not switching:** the difference between input and battery voltage becomes heat in the chip, about 0.55W at 0.79A from panels, and up to about 1W when the supply holds 5V.
 
-> **Status:** the schematic is complete and passes ERC. The PCB (36.4 × 23.6 mm, 1mm corner chamfers, four M2 mounting holes, two layers) is **placed and routed**, with no DRC errors and no schematic parity issues. It has been built, and its battery temperature sensing has been tested in the cold and in the heat. A solar mesh node has also run on it for a week; see [Testing](#testing). It hasn't had a manual layout review.
+> **Status:** the schematic is complete and passes ERC. The PCB (36.4 × 23.6 mm, 1mm corner chamfers, four M2 mounting holes, two layers) is **placed and routed**, with no DRC errors and no schematic parity issues. It has been built, and its battery temperature sensing has been tested in the cold and in the heat. A solar mesh node has also run on it for a week; see [Testing](#testing). It hasn't had a manual layout review; do one before ordering, especially of the charger's heat path (the exposed pad, its vias and the ground plane).
 
 <p align="center">
   <img src="docs/images/cn3163/key-features.jpg" alt="The built CN3163 board next to a US quarter, 36.4 × 23.6 mm, with its key features: linear charging, NTC battery protection, dual channel I2C power telemetry, up to four diode-isolated 5V panels, battery and load switch headers" width="800">
 </p>
 
-How does it differ from `main`'s CN3791 board? Both have the same size, pinout and connectors.
+How does it compare with `main`'s CN3791 board?
 
 <p align="center">
   <img src="docs/images/cn3163/cn3791-vs-cn3163.jpg" alt="The CN3791 MPPT board and the CN3163 linear board side by side: the CN3163 version costs less, is less efficient but comparable with 5V panels, and adds NTC battery temperature protection" width="640">
@@ -79,8 +77,8 @@ In Meshtastic, enable power metrics in the telemetry settings so the readings ar
 ## Features
 
 - **Solar input:** up to four 5V panels in parallel (Micro JST 1.25), each isolated by its own 1N5819W Schottky (SOD-123), good for 0.5A per input, so a shaded or unplugged panel doesn't drag the others down.
-- **Input limiter:** U3, an LDL1117S50R 5.0V regulator (ST), keeps the charger's supply at or below 5V, so panels up to about 16V open-circuit can't damage the 6.5V-rated charger. While charging it is fully on and only adds its on-resistance.
-- **Charging:** [CN3163](https://kaspars.net/wp-content/uploads/2023/12/CN3163.pdf) linear charger for one cell. Charges at 0.79A to 4.2V (1%), CC/CV, with a 10% precharge for deeply discharged cells, termination at 10% of the charge current and automatic recharge. An on-chip loop reduces the charge current to keep its input at 4.4V or above, and thermal regulation reduces it to keep the die temperature near 130°C. The chip is rated for −40 to 85°C ambient, with a 150°C junction maximum.
+- **Input limiter:** U3, an LDL1117S50R 5.0V regulator (ST), keeps the charger's supply at or below 5V, so panels up to about 16V open-circuit can't damage the 6.5V-rated charger. While charging it is fully on and costs about 0.3Ω: roughly 70mV at 0.25A and 0.25V at 0.8A.
+- **Charging:** [CN3163](https://kaspars.net/wp-content/uploads/2023/12/CN3163.pdf) linear charger for one cell. Charges at 0.79A to 4.2V (1%), CC/CV, with a 10% precharge for deeply discharged cells, termination at 10% of the charge current and automatic recharge. An on-chip loop reduces the charge current to keep its input at 4.4V or above, and thermal regulation reduces it to keep the die (the silicon, not the board or the air) near 130°C. The chip is rated for −40 to 85°C ambient, with a 150°C junction maximum.
 - **Battery and load switching:** connectors for two panel-mount switches. **SW_BATT** disconnects the battery from everything. **SW_LOAD** cuts only the output, so the battery keeps charging.
 - **Output:** VOUT connector (Micro JST 1.25) that powers the module from the battery.
 - **Reverse-battery protection:** Q2, a P-channel MOSFET between the battery connector and the rest of the board. A cell plugged in backwards is blocked instead of shorting through the charger. With the cell the right way round, Q2 is fully on in both directions, adding about 60mV of drop at 0.8A.
@@ -148,12 +146,10 @@ The schematic follows the CN3163 datasheet's typical application circuit (Figure
   <img src="docs/images/cn3163/board-in-hand.jpg" alt="The built CN3163 v1.0 board in the palm of a hand" width="560">
 </p>
 
-The design renders:
+The back, as a design render:
 
 <p align="center">
-  <img src="docs/images/pcb-iso.png" alt="3D render of the routed board" width="720">
-  <img src="docs/images/pcb-top.png" alt="Top side of the routed board" width="720">
-  <img src="docs/images/pcb-bottom.png" alt="Bottom side: GND plane with the module label, limits and I2C pin names" width="720">
+  <img src="docs/images/pcb-bottom.png" alt="Bottom side: GND plane with the module label, limits and I2C pin names" width="560">
 </p>
 
 | Area | Parts |
@@ -166,16 +162,12 @@ The design renders:
 | Right edge | Battery (J5, `+1S BATT-`) and VOUT (J6, `+LOAD-`) |
 | Bottom edge | Solar inputs J4 (`+S4-`) and J3 (`+S3-`), directly under J1 and J2, with their diodes D8/D7, then the switch headers J7 (`SW BATT`) and J8 (`SW LOAD`) |
 
-The connectors, the INA3221, the input diodes, the shunts, Q2 and the LEDs are in exactly the same places as on `main`'s board (JP1 sits 3.2mm lower and R1 lies flat under D3, to make room for R3/R4); only the charger parts in the middle differ. Reference designators aren't printed; the silkscreen carries only function labels. The holes are plain non-plated 2.2mm M2 holes, 2.5mm in from each edge. Mount the board with nylon washers and standoffs; see [Dimensions](#dimensions).
-
-The CN3163's 3D model doesn't show in the renders (the footprint's model file seems to be missing from KiCad's library); only its pads appear.
+The connectors, the INA3221, the input diodes, the shunts, Q2 and the LEDs are in exactly the same places as on `main`'s board (JP1 sits 3.2mm lower and R1 lies flat under D3, to make room for R3/R4); only the charger parts in the middle differ. Reference designators aren't printed; the silkscreen carries only function labels.
 
 ### Dimensions
 
-The lower half of this diagram is a dimension drawing to scale:
-
 <p align="center">
-  <img src="docs/images/wiring-diagram.png" alt="Wiring diagram: panels, 18650, switches and a XIAO nRF52840 + Wio-SX1262 node connected to the charge module, with a dimension drawing of the board below" width="900">
+  <img src="docs/images/dimensions.png" alt="Dimension drawing: 36.4 × 23.6mm outline, four 2.2mm holes 31.4 × 18.6mm apart, centre to centre" width="900">
 </p>
 
 | | |
@@ -189,7 +181,7 @@ The lower half of this diagram is a dimension drawing to scale:
 
 **Silkscreen labels:**
 
-- **Connector labels with polarity:** each solar, battery and VOUT connector has one label centred under or over it, with `+` on the pin-1 side and `-` on the GND side: `+S1-` to `+S4-` on J1–J4, `+1S BATT-` on J5 and `+LOAD-` on J6.
+- **Connector labels with polarity:** each solar, battery and VOUT connector has one label centred under or over it, with `+` on the pin-1 side and `-` on the GND side: `+S1-` to `+S4-` on J1–J4, `+1S BATT-` on J5 and `+LOAD-` on J6. All six face the same way, so pin 1 is the left pin with the board read as printed.
 - **Switch headers:** `SW BATT` (J7) and `SW LOAD` (J8) are vertical labels left of the headers.
 - **I2C connector:** `I2C` under J9 on the front. The pin names (`VCC`, `GND`, `SCL`, `SDA`) are printed under its pads on the back.
 - **LED jumper:** `LED` beside JP1.
@@ -206,12 +198,8 @@ The lower half of this diagram is a dimension drawing to scale:
 - **Temperature line:** TEMP runs on the bottom layer from U1 pin 1 to the NTC pads, under the input diodes, so it is the one long track that cuts the bottom ground plane.
 - **Layer use:** about 277mm of track on the top layer and 84mm on the bottom.
 - **Size:** 199 track segments and 44 vias, 17 of them on GND. VCHG reaches the NTC divider (R3) on the bottom layer, under JP1.
-- **Mounting holes:** no copper except ground comes within 3mm of a hole centre, apart from two bare pads: C6's at H2 (2.8mm) and JP1's at H3 (2.7mm, fed through R1, 1k). That's why the hardware must be nylon.
+- **Mounting holes:** no copper except ground comes within 3mm of a hole centre, apart from two bare pads: C6's at H2 (2.8mm) and JP1's at H3 (2.7mm, fed through R1, 1k).
 - **Checks:** DRC reports 0 violations and 0 unconnected items, and schematic parity is clean.
-
-Review it before ordering, especially the charger's heat path (the exposed pad, its vias and the ground plane).
-
-Still to do: a manual layout review before ordering (see Fabrication).
 
 ## Connectors
 
@@ -237,7 +225,6 @@ J1–J6 and J9 are Micro JST 1.25 (Molex PicoBlade-compatible) vertical headers,
 - **No keying between functions:** J1–J6 are the same 2-pin type, so a battery lead fits a solar socket. Check the silkscreen before plugging in. The switch headers take a different plug, so they can't be mixed up with these.
 - **Battery polarity:** "JST 1.25" LiPo pigtails have no standard polarity. Check that red goes to the pin marked `+` (pin 1 on J5) before connecting. Q2 blocks a reversed cell, but fit the cell with SW_BATT off anyway: with SW_BATT on in sunlight, the charger's output can partly turn Q2 on and push a limited current into a reversed cell, which heats Q2.
 - **NTC:** JP2 is not a connector: its two pads take the NTC's wires directly. Either way round works. Keep the NTC on the cell, away from the board: the CN3163 itself runs hot.
-- **Reading the marks:** each of J1–J6 has a `+name-` label: pin 1 (`+`) is on the `+` side and GND on the `-` side. All six face the same way, so pin 1 is the left pin with the board read as printed.
 
 **Operating note:** if SW_BATT is off while the panels are in sun, the charger has no battery to charge, and its output isn't meant to power the node in that state. Keep SW_LOAD off then.
 
@@ -254,7 +241,7 @@ J1–J6 and J9 are Micro JST 1.25 (Molex PicoBlade-compatible) vertical headers,
 | 2 | R7, between the PV bus and VIN | Total solar current, always ≥ 0 | VIN (panel voltage minus the diode drop), before the 5V limiter |
 | 3 | None: both inputs are tied to GND | Unused, reads zero | Unused, reads zero |
 
-**Firmware support** (checked in the source code on 2026-11-09, not yet on hardware):
+**Firmware support** (checked in the source code on 2026-11-09; the [seven-day test node](#solar-mesh-node-seven-days) reported all three channels):
 - **Meshtastic:** looks for an INA3221 at 0x42. It reports all three channels' voltage and current as power metrics (channel 3 reads about zero on this board), and uses channel 1 as the battery by default.
 - **MeshCore:** the XIAO nRF52 build includes INA3221 support (`ENV_INCLUDE_INA3221`). It reports voltage, current and power for each channel.
 
@@ -355,7 +342,7 @@ tools/
   place-pcb.py                  places the earlier 52 × 29mm CN3163 board: footprints, labels, holes, outline (KiCad Python / pcbnew)
   draw-routes.py                draws the earlier 52 × 29mm board's tracks, vias and GND pours (run after place-pcb.py)
   route-pcb.py                  the earlier auto-router, kept for reference (v1.0's copper came from it)
-  make-diagram.py               draws docs/images/wiring-diagram.png from the board render
+  make-dimensions.py            draws docs/images/dimensions.png
   fab-package.js                JLCPCB-style BOM/CPL, fab notes and Gerber zip from the kicad-cli exports
 docs/images/                    images used in this README (cn3163/: photos and diagrams of the built board; snap/: a photo of the SNAP v1.2 enclosure from its MakerWorld post)
 CLAUDE.md                       design decisions and working notes
@@ -383,17 +370,15 @@ Refreshing the images in `docs/images/`:
 
 ```bash
 kicad-cli sch export svg -o docs/images SNAP_Power_Controller.kicad_sch
-kicad-cli pcb render --side top --width 1600 --height 900 --quality high --zoom 1.35 -o docs/images/pcb-top.png SNAP_Power_Controller.kicad_pcb
 kicad-cli pcb render --side bottom --width 1600 --height 900 --quality high --zoom 1.35 -o docs/images/pcb-bottom.png SNAP_Power_Controller.kicad_pcb
-kicad-cli pcb render --width 1600 --height 1000 --quality high --perspective --rotate "-40,0,-25" -o docs/images/pcb-iso.png SNAP_Power_Controller.kicad_pcb
 ```
 
 (The schematic export is named `SNAP_Power_Controller.svg`; rename it to `schematic.svg`.)
 
-After refreshing `pcb-top.png`, redraw the wiring diagram with KiCad's Python, which includes Pillow and NumPy:
+If the outline or the holes change, redraw the dimension drawing with KiCad's Python, which includes Pillow:
 
 ```bash
-"C:/Program Files/KiCad/10.0/bin/python.exe" tools/make-diagram.py
+"C:/Program Files/KiCad/10.0/bin/python.exe" tools/make-dimensions.py
 ```
 
 ## License
