@@ -65,7 +65,7 @@ The XIAO's I2C pins depend on the firmware build. D4 and D5 can't be used with t
 
 | Firmware build | SDA | SCL | Status |
 |---|---|---|---|
-| Meshtastic `seeed_xiao_nrf52840_kit`, custom build with I2C on D6/D7 | D6 | D7 | Tested on the CN3791 variant (v1.0) |
+| Meshtastic `seeed_xiao_nrf52840_kit`, custom build with I2C on D6/D7 | D6 | D7 | Tested on this board, in the [seven-day test](#solar-mesh-node-seven-days) |
 | Meshtastic `seeed_xiao_nrf52840_kit_i2c` | D6 | D7 | From the firmware source, not tested |
 | Meshtastic `seeed_xiao_nrf52840_kit`, unmodified (D6/D7 are reserved for the GNSS module) | NFC1 pad (underside) | NFC2 pad (underside) | From the firmware source, not tested |
 | MeshCore `Xiao_nrf52` | D7 | D6 | From the firmware source, not tested |
@@ -241,9 +241,9 @@ J1–J6 and J9 are Micro JST 1.25 (Molex PicoBlade-compatible) vertical headers,
 | 2 | R7, between the PV bus and VIN | Total solar current, always ≥ 0 | VIN (panel voltage minus the diode drop), before the 5V limiter |
 | 3 | None: both inputs are tied to GND | Unused, reads zero | Unused, reads zero |
 
-**Firmware support** (checked in the source code on 2026-11-09; the [seven-day test node](#solar-mesh-node-seven-days) reported all three channels):
-- **Meshtastic:** looks for an INA3221 at 0x42. It reports all three channels' voltage and current as power metrics (channel 3 reads about zero on this board), and uses channel 1 as the battery by default.
-- **MeshCore:** the XIAO nRF52 build includes INA3221 support (`ENV_INCLUDE_INA3221`). It reports voltage, current and power for each channel.
+**Firmware support** (checked in the source code on 2026-11-09):
+- **Meshtastic** (tested on this board, in the [seven-day test](#solar-mesh-node-seven-days)): looks for an INA3221 at 0x42. It reports all three channels' voltage and current as power metrics (channel 3 reads about zero on this board), and uses channel 1 as the battery by default.
+- **MeshCore** (not tested on hardware): the XIAO nRF52 build includes INA3221 support (`ENV_INCLUDE_INA3221`). It reports voltage, current and power for each channel.
 
 ## Testing
 
@@ -268,7 +268,7 @@ Full setup, method, charts and data: [Testing NTC Temperature Sensing on the SNA
 
 ### Solar mesh node, seven days
 
-Does it keep a node running on two small panels? Yes. A CN3163 board in a SNAP v1.2 enclosure, with a XIAO nRF52840 + Wio-SX1262, an 18650 cell and two 5V 200mA panels, reached full charge daily from Dec. 13 to 20, 2026.
+Does it keep a node running on two small panels? Yes. A CN3163 board in a SNAP v1.2 enclosure, with a XIAO nRF52840 + Wio-SX1262 on the custom Meshtastic build (I2C on D6/D7), an 18650 cell and two 5V 200mA panels, reached full charge daily from Dec. 13 to 20, 2026.
 
 | Reading (INA3221) | Seven-day range |
 |---|---|
