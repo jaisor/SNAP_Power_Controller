@@ -55,19 +55,24 @@ The drawing shows all four panel inputs in use. The table is for a two-panel SNA
 | J8 (SW_LOAD) | The SNAP on/off switch cap's latching button. To cut the battery entirely, use J7 (SW_BATT) as well, or instead |
 | J7 / J8 left unswitched | Both switch connectors are in series with the power path, so an unused one needs a 2.54mm jumper cap, or a wire bridging its pads on the back of the board. Otherwise the battery or the node stays disconnected |
 | J6 (VOUT) | The XIAO nRF52840's BAT+ / BAT− pads |
-| J9 (I2C) | XIAO 3V3 → VCC, D6 → SDA, D7 → SCL, GND → GND, on a 4-wire cable coloured red VCC, black GND, yellow SCL, white SDA. These pins need a Meshtastic build with I2C on D6/D7 (see the table below) |
+| J9 (I2C) | XIAO 3V3 → VCC, D6 → SDA, D7 → SCL, GND → GND, on a 4-wire cable coloured red VCC, black GND, yellow SCL, white SDA. These pins need Meshtastic's I2C build profile (see below) |
 | JP1 (LED) | Nothing. JP1 is bridged by a trace as supplied, so the status LEDs work. To turn them off for good, cut the trace between its pads |
 | JP2 (NTC) | Nothing, or a 10k B3950 NTC taped to the cell. JP2 is bridged as supplied, which turns temperature sensing off. To use the NTC, cut the trace between JP2's pads and solder the NTC's wires to them |
 
 The INA3221 reads the battery's charge and discharge current and what the panels deliver in total, both at the same time. There's no switch to set.
 
-The XIAO's I2C pins depend on the firmware build. D4 and D5 can't be used with the Wio-SX1262, because the radio uses them.
+Why does Meshtastic need a custom build? Its default XIAO nRF52840 profile uses D6 and D7 as a UART for a GNSS module. The [`seeed_xiao_nrf52840_kit_i2c`](https://github.com/meshtastic/firmware/blob/develop/variants/nrf52840/seeed_xiao_nrf52840_kit/platformio.ini) profile puts I2C on them instead. No code changes are needed: select that profile in PlatformIO and build it.
+
+```bash
+pio run -e seeed_xiao_nrf52840_kit_i2c
+```
+
+The XIAO's I2C pins per build are below. D4 and D5 can't be used with the Wio-SX1262, because the radio uses them.
 
 | Firmware build | SDA | SCL | Status |
 |---|---|---|---|
-| Meshtastic `seeed_xiao_nrf52840_kit`, custom build with I2C on D6/D7 | D6 | D7 | Tested on this board, in the [seven-day test](#solar-mesh-node-seven-days) |
-| Meshtastic `seeed_xiao_nrf52840_kit_i2c` | D6 | D7 | From the firmware source, not tested |
-| Meshtastic `seeed_xiao_nrf52840_kit`, unmodified (D6/D7 are reserved for the GNSS module) | NFC1 pad (underside) | NFC2 pad (underside) | From the firmware source, not tested |
+| Meshtastic `seeed_xiao_nrf52840_kit_i2c` | D6 | D7 | Tested on this board, in the [seven-day test](#solar-mesh-node-seven-days) |
+| Meshtastic `seeed_xiao_nrf52840_kit`, the default (D6/D7 are the GNSS module's UART) | NFC1 pad (underside) | NFC2 pad (underside) | From the firmware source, not tested |
 | MeshCore `Xiao_nrf52` | D7 | D6 | From the firmware source, not tested |
 
 The INA3221 uses address 0x42. Meshtastic also expects the DFRobot Lark weather sensor at 0x42, so the two can't share a bus.
@@ -268,7 +273,7 @@ Full setup, method, charts and data: [Testing NTC Temperature Sensing on the SNA
 
 ### Solar mesh node, seven days
 
-Does it keep a node running on two small panels? Yes. A CN3163 board in a SNAP v1.2 enclosure, with a XIAO nRF52840 + Wio-SX1262 on the custom Meshtastic build (I2C on D6/D7), an 18650 cell and two 5V 200mA panels, reached full charge daily from Dec. 13 to 20, 2026.
+Does it keep a node running on two small panels? Yes. A CN3163 board in a SNAP v1.2 enclosure, with a XIAO nRF52840 + Wio-SX1262 on Meshtastic's `seeed_xiao_nrf52840_kit_i2c` build, an 18650 cell and two 5V 200mA panels, reached full charge daily from Dec. 13 to 20, 2026.
 
 | Reading (INA3221) | Seven-day range |
 |---|---|
