@@ -4,7 +4,7 @@ A small solar charger board for a single-cell (1S) Li-ion/LiPo battery, built fo
 
 Designed in KiCad 10.
 
-> **Status:** the schematic is complete and passes ERC. The PCB is a new, smaller layout (36.4 × 23.6 mm, 1mm corner chamfers, four M2 mounting holes, two layers), **placed by hand and routed**, with no DRC errors. Boards made from the [v1.1 release](https://github.com/jaisor/SNAP_Power_Controller/releases/tag/v1.1) files have been built. They pass bench tests without sun (battery alone, battery and load, and battery, load and panels) and charge in sun, with up to 190–200mA from two 5V 200mA panels in a SNAP enclosure. Two v1.1 boards have been in a field test since Dec. 6, 2026, one on 5V panels and one on 6V panels, each powering a sensor node that sends telemetry every 5 minutes; see the [testing whitepaper](https://jaisorgadgets.com/support/whitepapers/snap-power-controller-cn3791-testing/) and [Field test](#field-test). A first v1.0 board has been wired up and tested with a XIAO + Wio-SX1262 on a custom Meshtastic build, and everything seems to work as expected so far, including the I2C sensor. A sunlight test in a real solar node is under way, with the expected voltage and charge current so far. See [Testing](#testing).
+> **Status:** the schematic is complete and passes ERC. The PCB is a new, smaller layout (36.4 × 23.6 mm, 1mm corner chamfers, four M2 mounting holes, two layers), **placed by hand and routed**, with no DRC errors. Boards made from the [v1.1 release](https://github.com/jaisor/SNAP_Power_Controller/releases/tag/v1.1) files have been built. They pass bench tests without sun (battery alone, battery and load, and battery, load and panels) and charge in sun, with up to 190–200mA from two 5V 200mA panels in a SNAP enclosure. Two v1.1 boards have been in a field test since Dec. 6, 2026, one on 5V panels and one on 6V panels, each powering a sensor node that sends telemetry every 5 minutes; see the [testing whitepaper](https://jaisorgadgets.com/support/whitepapers/snap-power-controller-cn3791-testing/) and [Field test](#field-test). A first v1.0 board has been wired up and tested with a XIAO + Wio-SX1262 on Meshtastic's `seeed_xiao_nrf52840_kit_i2c` build, and everything seems to work as expected so far, including the I2C sensor. A sunlight test in a real solar node is under way, with the expected voltage and charge current so far. See [Testing](#testing).
 >
 > **v1.1:** an INA3221 replaces v1.0's INA219 and its SOLAR/BATT switch, and reads the battery and the total solar input at the same time. The v1.1 release (Nov. 20, 2026) is the 36.4 × 23.6mm board in this repo. It replaces the first v1.1 files, a 52 × 29mm board that also read panel 1 on its own, which were withdrawn. Boards from the [v1.1 release](https://github.com/jaisor/SNAP_Power_Controller/releases/tag/v1.1) have been built and tested, first without sun and then charging in sun, and everything worked as expected. Two are now in a field test with a week of telemetry, described in the [testing whitepaper](https://jaisorgadgets.com/support/whitepapers/snap-power-controller-cn3791-testing/). The INA219 results and the 4 × 60mA sunlight test below are from v1.0 boards. See the [change log](CHANGELOG.md).
 
@@ -54,19 +54,24 @@ In the SNAP v1.2 example build, shown below, the board replaces several separate
 | J8 (SW_LOAD) | The SNAP on/off switch cap's latching button. To cut the battery entirely, use J7 (SW_BATT) as well, or instead |
 | J7 / J8 left unswitched | Both switch connectors are in series with the power path, so an unused one needs a 2.54mm jumper cap, or a wire bridging its pads on the back of the board. Otherwise the battery or the node stays disconnected |
 | J6 (VOUT) | The XIAO nRF52840's BAT+ / BAT− pads, which is where SNAP powers it from the 18650 today |
-| J9 (I2C) | XIAO 3V3 → VCC, D6 → SDA, D7 → SCL, GND → GND, on a 4-wire cable coloured red VCC, black GND, yellow SCL, white SDA. These pins need a Meshtastic build with I2C on D6/D7 (see the table below) |
+| J9 (I2C) | XIAO 3V3 → VCC, D6 → SDA, D7 → SCL, GND → GND, on a 4-wire cable coloured red VCC, black GND, yellow SCL, white SDA. These pins need Meshtastic's I2C build profile (see below) |
 | JP1 (LED) | Nothing. JP1 is bridged by a trace as supplied, so the status LEDs work. To turn them off for good, cut the trace between its pads |
 | JP2 (`BRIDGE FOR 5V SOLAR`) | Nothing with 6V panels: it's open as supplied. With 5V panels, bridge its two pads with solder |
 
 The INA3221 reads the battery's charge and discharge current and what the panels deliver in total, both at the same time. There's no switch to set.
 
-The XIAO's I2C pins depend on the firmware build. D4 and D5 can't be used with the Wio-SX1262, because the radio uses them.
+Why does Meshtastic need a custom build? Its default XIAO nRF52840 profile uses D6 and D7 as a UART for a GNSS module. The [`seeed_xiao_nrf52840_kit_i2c`](https://github.com/meshtastic/firmware/blob/develop/variants/nrf52840/seeed_xiao_nrf52840_kit/platformio.ini) profile puts I2C on them instead. No code changes are needed: select that profile in PlatformIO and build it.
+
+```bash
+pio run -e seeed_xiao_nrf52840_kit_i2c
+```
+
+The XIAO's I2C pins per build are below. D4 and D5 can't be used with the Wio-SX1262, because the radio uses them.
 
 | Firmware build | SDA | SCL | Status |
 |---|---|---|---|
-| Meshtastic `seeed_xiao_nrf52840_kit`, custom build with I2C on D6/D7 | D6 | D7 | Tested on this board |
-| Meshtastic `seeed_xiao_nrf52840_kit_i2c` | D6 | D7 | From the firmware source, not tested |
-| Meshtastic `seeed_xiao_nrf52840_kit`, unmodified (D6/D7 are reserved for the GNSS module) | NFC1 pad (underside) | NFC2 pad (underside) | From the firmware source, not tested |
+| Meshtastic `seeed_xiao_nrf52840_kit_i2c` | D6 | D7 | Tested on the v1.1 board |
+| Meshtastic `seeed_xiao_nrf52840_kit`, the default (D6/D7 are the GNSS module's UART) | NFC1 pad (underside) | NFC2 pad (underside) | From the firmware source, not tested |
 | MeshCore `Xiao_nrf52` | D7 | D6 | From the firmware source, not tested |
 
 The INA3221 uses address 0x42. Meshtastic also expects the DFRobot Lark weather sensor at 0x42, so the two can't share a bus.
@@ -205,9 +210,9 @@ J1–J6 and J9 are Micro JST 1.25 (Molex PicoBlade-compatible) vertical headers,
 
 The first, withdrawn 52 × 29mm v1.1 board also had a shunt, R10, for panel 1 on channel 3. It was dropped to make the board smaller.
 
-**Firmware support** (checked in the source code on 2026-11-09, not yet on hardware):
-- **Meshtastic:** looks for an INA3221 at 0x42. It reports all three channels' voltage and current as power metrics (channel 3 reads about zero on this board), and uses channel 1 as the battery by default.
-- **MeshCore:** the XIAO nRF52 build includes INA3221 support (`ENV_INCLUDE_INA3221`). It reports voltage, current and power for each channel.
+**Firmware support** (checked in the source code on 2026-11-09):
+- **Meshtastic** (tested on the v1.1 board): looks for an INA3221 at 0x42. It reports all three channels' voltage and current as power metrics (channel 3 reads about zero on this board), and uses channel 1 as the battery by default.
+- **MeshCore** (not tested on hardware): the XIAO nRF52 build includes INA3221 support (`ENV_INCLUDE_INA3221`). It reports voltage, current and power for each channel.
 
 ## Testing
 
@@ -222,7 +227,7 @@ The first, withdrawn 52 × 29mm v1.1 board also had a shunt, R10, for panel 1 on
 | [v1.1](https://github.com/jaisor/SNAP_Power_Controller/releases/tag/v1.1) | Sunlight, peak | Same setup as the 5V setting, winter afternoon sun, enclosure standing upright; read from the INA3221 on a WiFi node | Done. 190–200mA from the panels at most; see the readings below |
 | [v1.1](https://github.com/jaisor/SNAP_Power_Controller/releases/tag/v1.1) | Field test, 6V panels | 6V panels in a SNAP 2x200mA enclosure, as supplied (JP2 open, 4.93V; LEDs on), on an outdoor wall since Dec. 6, powering an ESP sensor node that wakes every 5 minutes | In progress. The battery gained charge every day and was full on Dec. 11; see [Field test](#field-test) |
 | [v1.1](https://github.com/jaisor/SNAP_Power_Controller/releases/tag/v1.1) | Field test, 5V panels | 5V panels in a second SNAP 2x200mA enclosure beside it, JP2 closed (4.42V) and the LED trace cut, same kind of node | In progress. The battery breaks even; see [Field test](#field-test) |
-| v1.0 | First power-up | Board wired to a XIAO + Wio-SX1262, running Meshtastic built from `seeed_xiao_nrf52840_kit` with I2C on D6/D7 | Done. Everything seems to work as expected, including the INA219 over I2C |
+| v1.0 | First power-up | Board wired to a XIAO + Wio-SX1262, running Meshtastic built from the `seeed_xiao_nrf52840_kit_i2c` profile | Done. Everything seems to work as expected, including the INA219 over I2C |
 | v1.0 | INA219 battery current | Same setup, battery at about 4V | Done. Discharging: about −12 to −15mA. Charging from the XIAO's USB: +100mA |
 | v1.0 | Sunlight | Board wired into a real solar node with 4 × 60mA panels, with metrics tracked in Grafana dashboards | In progress. Voltage and charge current rose as expected when exposed to sunlight. One reading in the Meshtastic app: 4.56V, 110.5mA |
 
