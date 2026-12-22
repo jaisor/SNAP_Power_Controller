@@ -214,8 +214,6 @@ for i, (text, colour) in enumerate((
         ("Solder pins of the through-hole connectors stick out the back", DIM))):
     d.text((NX, ly + i * 30), text, font=box_sub, fill=colour)
 
-d.text((70, H - 50), "Replaces the CN3158 module, discrete Schottky diodes and loose wiring of a SNAP v1.2 build.",
-       font=small, fill=DIM)
 d.text((W - 300, H - 50), "JAISORGADGETS", font=box_title, fill=CYAN)
 img.save("docs/images/wiring-diagram.png", optimize=True)
 print("wrote docs/images/wiring-diagram.png", img.size)

@@ -42,20 +42,6 @@ I2C power sensors are supported natively by both [Meshtastic](https://meshtastic
   <img src="docs/images/cn3163/example-build.jpg" alt="Example build in a SNAP v1.2 2x200mA enclosure: the CN3163 board, a XIAO nRF52840 + Wio-SX1262 and an 18650 cell on the build grid" width="400">
 </p>
 
-In the original SNAP v1.2 build, shown below, the board replaces several separately wired parts:
-
-<p align="center">
-  <img src="docs/images/snap/snap-component-map.jpg" alt="SNAP v1.2 component map: enclosure, 2 × 200mA panels, CN3158 MPPT module, Schottky diodes, 18650, XIAO nRF52840 + Wio-SX1262" width="800">
-</p>
-
-| Example build part | With this board |
-|---|---|
-| CN3158 MPPT module (SDBK03TA) | CN3163 linear solar charger, holding its input at 4.4V or above and charging at 0.79A, behind a 5V input limiter |
-| One 1N5819 per panel, soldered inline | A 1N5819W per input on the board, for up to four panels |
-| Hand-soldered panel, battery and node wiring | Plug-in connectors for every connection: Micro JST 1.25, with 2.54mm pin headers for the switches |
-| Latching on/off switch wired into the battery lead | Two switch connectors: SW_BATT cuts the battery, SW_LOAD cuts only the node |
-| (none) | INA3221 power monitor on I2C, reading the battery and the total solar input at once |
-
 ### Example wiring
 
 <p align="center">
@@ -70,7 +56,7 @@ The drawing shows all four panel inputs in use. The table is for a two-panel SNA
 | J5 (BATT) | An 18650 Li-ion cell (1S, 3.0–4.2V) in its holder |
 | J8 (SW_LOAD) | The SNAP on/off switch cap's latching button. To cut the battery entirely, use J7 (SW_BATT) as well, or instead |
 | J7 / J8 left unswitched | Both switch connectors are in series with the power path, so an unused one needs a 2.54mm jumper cap, or a wire bridging its pads on the back of the board. Otherwise the battery or the node stays disconnected |
-| J6 (VOUT) | The XIAO nRF52840's BAT+ / BAT− pads, which is where SNAP powers it from the 18650 today |
+| J6 (VOUT) | The XIAO nRF52840's BAT+ / BAT− pads |
 | J9 (I2C) | XIAO 3V3 → VCC, D6 → SDA, D7 → SCL, GND → GND, on a 4-wire cable coloured red VCC, black GND, yellow SCL, white SDA. These pins need a Meshtastic build with I2C on D6/D7 (see the table below) |
 | JP1 (LED) | Nothing. JP1 is bridged by a trace as supplied, so the status LEDs work. To turn them off for good, cut the trace between its pads |
 | JP2 (NTC) | Nothing, or a 10k B3950 NTC taped to the cell. JP2 is bridged as supplied, which turns temperature sensing off. To use the NTC, cut the trace between JP2's pads and solder the NTC's wires to them |
@@ -81,7 +67,7 @@ The XIAO's I2C pins depend on the firmware build. D4 and D5 can't be used with t
 
 | Firmware build | SDA | SCL | Status |
 |---|---|---|---|
-| Meshtastic `seeed_xiao_nrf52840_kit`, custom build with I2C on D6/D7 | D6 | D7 | Tested on a v1.0 board |
+| Meshtastic `seeed_xiao_nrf52840_kit`, custom build with I2C on D6/D7 | D6 | D7 | Tested on the CN3791 variant (v1.0) |
 | Meshtastic `seeed_xiao_nrf52840_kit_i2c` | D6 | D7 | From the firmware source, not tested |
 | Meshtastic `seeed_xiao_nrf52840_kit`, unmodified (D6/D7 are reserved for the GNSS module) | NFC1 pad (underside) | NFC2 pad (underside) | From the firmware source, not tested |
 | MeshCore `Xiao_nrf52` | D7 | D6 | From the firmware source, not tested |
@@ -243,7 +229,7 @@ Still to do: a manual layout review before ordering (see Fabrication).
 | J6 | Micro JST 1.25, 2-pin | VOUT | GND | Battery voltage out to the powered module, through SW_LOAD |
 | J7 | 2.54mm pin header, 2-pin | VBAT (charger) | BATT+ (battery) | SW_BATT: panel-mount SPST switch, rated ≥1A or the module's peak current |
 | J8 | 2.54mm pin header, 2-pin | VBAT | VOUT | SW_LOAD: panel-mount SPST switch, same rating |
-| J9 | Micro JST 1.25, 4-pin | VCC (3.3–5V) | GND | Pin 3 = SCL, pin 4 = SDA, matching the common red/black/yellow/white 4-wire cable. VCC comes from the MCU and powers the INA3221. v1.0 boards have SDA on pin 2 and GND on pin 4. |
+| J9 | Micro JST 1.25, 4-pin | VCC (3.3–5V) | GND | Pin 3 = SCL, pin 4 = SDA, matching the common red/black/yellow/white 4-wire cable. VCC comes from the MCU and powers the INA3221. The CN3791 variant's v1.0 boards have SDA on pin 2 and GND on pin 4, so a cable wired for them is wrong for this board. |
 
 J1–J6 and J9 are Micro JST 1.25 (Molex PicoBlade-compatible) vertical headers, Molex 53047-0210 (2-pin) and 53047-0410 (4-pin). They mate with standard female cable housings (Molex 51021). J7 and J8 are standard 2.54mm vertical pin headers, which take a 2.54mm female housing or a jumper cap. Notes:
 
@@ -305,23 +291,6 @@ Does it keep a node running on two small panels? Yes. A CN3163 board in a SNAP v
 
 <p align="center">
   <img src="docs/images/cn3163/telemetry-7-days.jpg" alt="Grafana dashboard of the test node over seven days, Dec. 13 to 20: battery voltage and capacity, uptime of 1.95 weeks, and the INA3221's voltage, current and power per channel" width="900">
-</p>
-
-### Earlier CN3791 boards
-
-These tests are from v1.0 boards of `main`'s design, which have the CN3791 charger and an INA219:
-
-| Test | Setup | Status |
-|---|---|---|
-| First power-up | Board wired to a XIAO + Wio-SX1262, running Meshtastic built from `seeed_xiao_nrf52840_kit` with I2C on D6/D7 | Done. Everything seems to work as expected, including the INA219 over I2C |
-| INA219 battery current | Same setup, battery at about 4V | Done. Discharging: about −12 to −15mA. Charging from the XIAO's USB: +100mA |
-| Sunlight | Board wired into a real solar node with 4 × 60mA panels, with metrics tracked in Grafana dashboards | In progress. Voltage and charge current rose as expected when exposed to sunlight. One reading in the Meshtastic app: 4.56V, 110.5mA |
-
-The signs match the expected convention: positive while charging, negative while discharging. The USB reading comes from the XIAO's own charger, so it doesn't test the board's charger. The sunlight reading is from SW3's SOLAR position: 4.56V is above a Li-ion cell's 4.2V and close to the 4.58V MPPT set point of the board tested. It's a single reading, and longer-term results are still to come. These tests used a board with Micro JST 1.25 connectors on J7 and J8, not the pin headers. In the sunlight test build, J7 and J8 are bridged with wire on the back of the board, so neither switch is fitted.
-
-<p align="center">
-  <img src="docs/images/testing/solar-node-build.jpg" alt="Test build: the board, a XIAO and an 18650 on a build grid, wired to four panels through the enclosure lid" width="420">
-  <img src="docs/images/testing/power-metrics.webp" alt="Meshtastic app showing power metrics from the node: 4.56V and 110.5mA on channel 3" width="240">
 </p>
 
 ## Safety
@@ -388,7 +357,7 @@ tools/
   route-pcb.py                  the earlier auto-router, kept for reference (v1.0's copper came from it)
   make-diagram.py               draws docs/images/wiring-diagram.png from the board render
   fab-package.js                JLCPCB-style BOM/CPL, fab notes and Gerber zip from the kicad-cli exports
-docs/images/                    images used in this README (cn3163/: photos and diagrams of the built board; snap/: photos from the SNAP v1.2 MakerWorld post)
+docs/images/                    images used in this README (cn3163/: photos and diagrams of the built board; snap/: a photo of the SNAP v1.2 enclosure from its MakerWorld post)
 CLAUDE.md                       design decisions and working notes
 LICENSE                         CERN-OHL-P-2.0 (hardware design and documentation)
 tools/LICENSE                   MIT (scripts)
