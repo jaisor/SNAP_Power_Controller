@@ -316,6 +316,14 @@ This is an experimental design for charging a lithium-ion cell. It's provided as
 
 **No warranty:** the board is provided as is, and you use it at your own risk. Where the law allows a limit, liability for a board you bought is limited to the price you paid for it. The design itself is covered by the disclaimer in the [licence](#license).
 
+## Pre-production to-do (v1.2)
+
+v1.2 is laid out on this branch and has not been built. Before ordering boards:
+
+- [ ] **Check that holding the MPPT pin low stops a charge.** v1.2's temperature cutoff depends on it, and the CN3791 datasheet doesn't say. On a v1.1 board charging in sun, bridge R4's two pads with tweezers. Charging should stop: battery current (channel 1) stops being positive and panel current (channel 2) falls to about 0 mA. Remove the bridge and charging should resume. **Don't bridge R3**: that puts the panel voltage on a pin rated for 6.5V.
+
+The reasons behind v1.2's changes, and two more bench checks, are in [docs/v1.2-proposal.md](docs/v1.2-proposal.md).
+
 ## Fabrication
 
 The [latest release](https://github.com/jaisor/SNAP_Power_Controller/releases/latest) is v1.1 (Nov. 20, 2026), the 36.4 × 23.6mm board in this repo, with the files below attached. The [change log](CHANGELOG.md) lists what changed. The commands below regenerate the package into `output/fab/`, which isn't tracked in git:

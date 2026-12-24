@@ -5112,7 +5112,7 @@
 				)
 			)
 		)
-		(property "Footprint" "SolarNode:PicoBlade_1x04_WirePads_Below"
+		(property "Footprint" "Connector_Molex:Molex_PicoBlade_53047-0410_1x04_P1.25mm_Vertical"
 			(at 393.7 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -6735,7 +6735,7 @@
 				)
 			)
 		)
-		(property "Footprint" "SolarNode:PicoBlade_1x02_WirePads_Above"
+		(property "Footprint" "Connector_Molex:Molex_PicoBlade_53047-0210_1x02_P1.25mm_Vertical"
 			(at 251.46 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -8547,7 +8547,7 @@
 				)
 			)
 		)
-		(property "Footprint" "SolarNode:PicoBlade_1x02_WirePads_Above"
+		(property "Footprint" "Connector_Molex:Molex_PicoBlade_53047-0210_1x02_P1.25mm_Vertical"
 			(at 226.06 68.58 0)
 			(hide yes)
 			(show_name no)
