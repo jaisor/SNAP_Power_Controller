@@ -10,8 +10,8 @@ The schematic and the board layout are drawn. Nothing here has been built or tes
 
 - The board is 36.4 × 24.6 mm, 1 mm taller than v1.1 at the bottom edge. The four mounting holes and J1, J2 and J5–J9 are where v1.1 has them. J3 and J4 are 0.96 mm lower.
 - 2.54 mm solder pads on the back, behind J1–J4, take panel wires straight to the board. Each pair is labelled with its polarity.
-- JP2–JP5 are on the back, each with a short label: `5V`, `SERIES`, `0.8A`, `TEMP`. JP2 moved there from the front.
-- The back label is shorter: name, date, battery type and `NO WARRANTY`, plus J9's pin names. The solar and load limits are no longer printed; see the README.
+- JP2–JP5 are on the back in one vertical row, named by purpose instead of number: `5V PANELS` (JP2), `SERIES PANELS` (JP3), `TEMP CUTOFF` (JP5), `0.8A CHARGE` (JP4). JP2 moved there from the front.
+- The back label is shorter and left-justified: name, version and date, jaisorgadgets.com, the license line, battery type and `PROVIDED AS IS. NO WARRANTY. USE AT YOUR OWN RISK.`, plus J9's pin names. The solar and load limits are no longer printed; see the README.
 
 - Load cutoff: VOUT turns off when the cell falls to 3.2 V and back on at 3.5 V (U4, Q3).
 - Charge temperature cutoff: charging stops at 0 °C and 46 °C and resumes at 5 °C and 41 °C (U3). Cut JP5 to disable it.
