@@ -12635,17 +12635,17 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"
+	(footprint "Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm"
 		(layer "B.Cu")
 		(uuid "9adccb24-d005-485a-902b-6468042de5a7")
 		(at 113.6 117)
-		(descr "SMD Solder Jumper, 1x1.5mm, rounded Pads, 0.3mm gap, open")
-		(tags "solder jumper open")
+		(descr "SMD Solder Jumper, 1x1.5mm, rounded Pads, 0.3mm gap, bridged with 1 copper strip")
+		(tags "net tie solder jumper bridged")
 		(property "Reference" "JP4"
 			(at 0 1.8 180)
 			(layer "B.SilkS")
 			(hide yes)
-			(uuid "dda9826f-70ad-48ff-b0c7-ef52320d1aee")
+			(uuid "debda703-e7d6-5487-a407-90fe3dc9158b")
 			(effects
 				(font
 					(size 1 1)
@@ -12657,7 +12657,7 @@
 		(property "Value" "CHG_0.8A"
 			(at 0 -1.9 180)
 			(layer "B.Fab")
-			(uuid "e9d3bbf4-316b-46cb-872d-d3429f34401d")
+			(uuid "f65bed86-a15f-58cb-94c1-5ad85c051932")
 			(effects
 				(font
 					(size 1 1)
@@ -12671,7 +12671,7 @@
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "3bf90f09-46ca-443e-9c38-e2bfa7b745e1")
+			(uuid "f74ca85c-3cbb-578e-ac06-be49c3d1c64e")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12680,12 +12680,12 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Solder Jumper, 2-pole, open"
+		(property "Description" "Solder Jumper, 2-pole, closed/bridged"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "6e128a48-1eb4-43d5-89fd-0809bf21a5e8")
+			(uuid "3ddbdfa7-0c2c-5f9d-891b-62b735a01e7d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12699,7 +12699,20 @@
 		(sheetfile "SNAP_Power_Controller.kicad_sch")
 		(zone_connect 1)
 		(attr exclude_from_pos_files exclude_from_bom allow_soldermask_bridges)
+		(net_tie_pad_groups "1, 2")
 		(duplicate_pad_numbers_are_jumpers no)
+		(fp_poly
+			(pts
+				(xy 0.25 0.3) (xy -0.25 0.3) (xy -0.25 -0.3) (xy 0.25 -0.3)
+			)
+			(stroke
+				(width 0)
+				(type solid)
+			)
+			(fill yes)
+			(layer "B.Cu")
+			(uuid "ce02c1f9-3453-5a40-844e-10799120d4a9")
+		)
 		(fp_rect
 			(start -0.15 0.75)
 			(end 0.15 -0.75)
@@ -12709,7 +12722,7 @@
 			)
 			(fill yes)
 			(layer "B.Mask")
-			(uuid "1a314012-c04c-41c4-9a29-4db6422b8582")
+			(uuid "41b2ecc8-f05d-51a5-973b-155f4360849c")
 		)
 		(fp_line
 			(start -1.4 -0.3)
@@ -12719,7 +12732,7 @@
 				(type solid)
 			)
 			(layer "B.SilkS")
-			(uuid "d5b9e21f-05c4-4ac0-9449-4d533b8014ed")
+			(uuid "c54a4fef-c194-5a01-aae1-a4c5f3498c53")
 		)
 		(fp_line
 			(start -0.7 1)
@@ -12729,7 +12742,7 @@
 				(type solid)
 			)
 			(layer "B.SilkS")
-			(uuid "d9c27873-e5b2-4b95-98ae-291d2bc3b637")
+			(uuid "2bef1c6f-9d98-581e-8d3b-91134d0a588c")
 		)
 		(fp_line
 			(start 0.7 -1)
@@ -12739,7 +12752,7 @@
 				(type solid)
 			)
 			(layer "B.SilkS")
-			(uuid "d438ed34-4af7-4e5d-8eaf-767f655be91b")
+			(uuid "c1c9061b-7b29-5d8d-aecb-d277d2ccc2bc")
 		)
 		(fp_line
 			(start 1.4 0.3)
@@ -12749,7 +12762,7 @@
 				(type solid)
 			)
 			(layer "B.SilkS")
-			(uuid "558e184e-ec58-4fbe-bf7a-23ec2c20d6f3")
+			(uuid "ae27a93e-511e-545d-bd51-c23bc20df713")
 		)
 		(fp_arc
 			(start -1.4 -0.3)
@@ -12760,7 +12773,7 @@
 				(type solid)
 			)
 			(layer "B.SilkS")
-			(uuid "6a113fa8-60db-43a6-88af-dcdfa994f4eb")
+			(uuid "d70255ac-57c7-5e03-988b-27c049b178d8")
 		)
 		(fp_arc
 			(start -0.7 1)
@@ -12771,7 +12784,7 @@
 				(type solid)
 			)
 			(layer "B.SilkS")
-			(uuid "e2454a62-d8d2-45d5-b4ef-a0d545537099")
+			(uuid "f6077fb3-6e55-5676-a2a4-888f56470070")
 		)
 		(fp_arc
 			(start 0.7 -1)
@@ -12782,7 +12795,7 @@
 				(type solid)
 			)
 			(layer "B.SilkS")
-			(uuid "e68de501-a348-4858-8e74-951207c15c71")
+			(uuid "8df8b15d-8cc0-5897-844d-08024e58cd93")
 		)
 		(fp_arc
 			(start 1.4 0.3)
@@ -12793,7 +12806,7 @@
 				(type solid)
 			)
 			(layer "B.SilkS")
-			(uuid "2a7cb174-a29f-4bb6-92ca-46c9dbfd5f9b")
+			(uuid "a749b2b2-9fbb-5afb-96e8-68e7ad2385b3")
 		)
 		(fp_line
 			(start -1.65 1.25)
@@ -12803,7 +12816,7 @@
 				(type solid)
 			)
 			(layer "B.CrtYd")
-			(uuid "b6bdcdbc-2cae-4eb1-8ecd-65d956558f8b")
+			(uuid "16044891-ded7-5078-9d18-d894407840c0")
 		)
 		(fp_line
 			(start -1.65 1.25)
@@ -12813,7 +12826,7 @@
 				(type solid)
 			)
 			(layer "B.CrtYd")
-			(uuid "34a6df5a-06fc-4e3f-abc1-45adc1941e57")
+			(uuid "f7785c38-8bc9-5663-b1f1-12ae49c6bb6b")
 		)
 		(fp_line
 			(start 1.65 -1.25)
@@ -12823,7 +12836,7 @@
 				(type solid)
 			)
 			(layer "B.CrtYd")
-			(uuid "dd6efcb8-6332-4b24-bc29-d96f9cce1a05")
+			(uuid "a9fb133a-76ba-53dc-8d02-a8b0b2c93d06")
 		)
 		(fp_line
 			(start 1.65 -1.25)
@@ -12833,7 +12846,7 @@
 				(type solid)
 			)
 			(layer "B.CrtYd")
-			(uuid "11525e96-8b13-4890-87f8-0633d6eb93bd")
+			(uuid "5c1b3088-9793-5bee-b459-573032638168")
 		)
 		(pad "1" smd custom
 			(at -0.65 0)
@@ -12867,7 +12880,7 @@
 					(fill yes)
 				)
 			)
-			(uuid "d7b6d859-f678-472f-b70e-1ad2852a594f")
+			(uuid "8adb79b1-6e40-5c16-b300-fc8ba3f6c2bf")
 		)
 		(pad "2" smd custom
 			(at 0.65 0)
@@ -12901,7 +12914,7 @@
 					(fill yes)
 				)
 			)
-			(uuid "17193e85-27d8-4163-a4d3-f0b08db6691b")
+			(uuid "411e515c-bcee-5fab-9e15-44f00a6e489a")
 		)
 		(embedded_fonts no)
 	)
@@ -13669,7 +13682,7 @@
 		)
 	)
 	(gr_text "v1.2, Dec. 23, 2026"
-		(at 133.5 108.15 0)
+		(at 133.5 108.75 0)
 		(layer "B.SilkS")
 		(uuid "5a84e458-6c79-4773-8853-a9dbcc2d850d")
 		(effects
@@ -13681,7 +13694,7 @@
 		)
 	)
 	(gr_text "jaisorgadgets.com"
-		(at 133.5 110.45 0)
+		(at 133.5 111.05 0)
 		(layer "B.SilkS")
 		(uuid "1da79c00-ab1a-4a2c-b15b-3954a82723a3")
 		(effects
@@ -13693,7 +13706,7 @@
 		)
 	)
 	(gr_text "Licensed to Jaisor Gadgets LLC"
-		(at 133.5 109.3 0)
+		(at 133.5 109.9 0)
 		(layer "B.SilkS")
 		(uuid "f4cf198f-7800-4ab6-a58f-a2505a970903")
 		(effects
@@ -13705,7 +13718,7 @@
 		)
 	)
 	(gr_text "BATTERY: 1S LI-ION 4.2V"
-		(at 133.5 111.6 0)
+		(at 133.5 112.2 0)
 		(layer "B.SilkS")
 		(uuid "8533894f-2f73-4e7a-b5c9-6b49947f64f8")
 		(effects
@@ -13717,7 +13730,7 @@
 		)
 	)
 	(gr_text "PROVIDED AS IS. NO WARRANTY."
-		(at 133.5 112.75 0)
+		(at 133.5 113.35 0)
 		(layer "B.SilkS")
 		(uuid "8dd9f49d-ffab-464f-8291-39ae5df99827")
 		(effects
@@ -13729,7 +13742,7 @@
 		)
 	)
 	(gr_text "USE AT YOUR OWN RISK."
-		(at 133.5 113.9 0)
+		(at 133.5 114.5 0)
 		(layer "B.SilkS")
 		(uuid "45cfdc8e-0061-4129-a077-ab8d581f8046")
 		(effects
@@ -13885,7 +13898,7 @@
 		)
 	)
 	(gr_text "SNAP Power Controller"
-		(at 133.5 107 0)
+		(at 133.5 107.6 0)
 		(layer "B.SilkS")
 		(uuid "f230192b-582f-4395-abf1-32ce7a2f0db4")
 		(effects

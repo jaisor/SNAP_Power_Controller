@@ -16,7 +16,7 @@ The schematic and the board layout are drawn. Nothing here has been built or tes
 - Load cutoff: VOUT turns off when the cell falls to 3.2 V and back on at 3.5 V (U4, Q3).
 - Charge temperature cutoff: charging stops at 0 °C and 46 °C and resumes at 5 °C and 41 °C (U3). Cut JP5 to disable it.
 - JP3 sets the charger for two panels in series: 10.1 V for 6 V panels, 8.9 V for 5 V panels with JP2 also closed. L1 is now 47 µH.
-- Charge current is 0.4 A as supplied. Bridge JP4 for v1.1's 0.8 A.
+- Charge current is 0.8 A as supplied, as on v1.1. Cut the trace between JP4's pads for 0.4 A, for small LiPo packs. Solder the pads together to go back.
 - JP1 is gone. The LEDs are cut at an ordinary trace marked `LED`. R1 is 5.1k (was 1k), so the LEDs are dimmer.
 
 ### Documentation
