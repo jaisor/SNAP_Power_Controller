@@ -4,9 +4,13 @@ Changes to the Solar Charge Module that matter to someone building or using the 
 
 ## Unreleased
 
-### v1.2 schematic, in progress
+### v1.2, in progress
 
-The schematic is drawn; the board layout is still v1.1's. Nothing here has been built or tested.
+The schematic and the board layout are drawn. Nothing here has been built or tested.
+
+- The board is 36.4 × 24.6 mm, 1 mm taller than v1.1 at the bottom edge. The four mounting holes and J1, J2 and J5–J9 are where v1.1 has them. J3 and J4 are 0.96 mm lower.
+- 2.54 mm solder pads on the back, behind J1–J6 and J9, take wires straight to the board. Each pad is labelled.
+- JP2–JP5 are on the back, with their settings printed beside them. JP2 moved there from the front.
 
 - Load cutoff: VOUT turns off when the cell falls to 3.2 V and back on at 3.5 V (U4, Q3).
 - Charge temperature cutoff: charging stops at 0 °C and 46 °C and resumes at 5 °C and 41 °C (U3). Cut JP5 to disable it.

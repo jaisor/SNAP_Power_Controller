@@ -2750,7 +2750,7 @@
 					(justify right)
 				)
 			)
-			(property "Footprint" "Package_TO_SOT_SMD:SOT-563"
+			(property "Footprint" "SolarNode:SOT-563_NarrowPads"
 				(at 0 -11.43 0)
 				(hide yes)
 				(effects
@@ -5112,7 +5112,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Molex:Molex_PicoBlade_53047-0410_1x04_P1.25mm_Vertical"
+		(property "Footprint" "SolarNode:PicoBlade_1x04_WirePads_Below"
 			(at 393.7 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -6263,7 +6263,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Molex:Molex_PicoBlade_53047-0210_1x02_P1.25mm_Vertical"
+		(property "Footprint" "SolarNode:PicoBlade_1x02_WirePads_Above"
 			(at 25.4 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -6735,7 +6735,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Molex:Molex_PicoBlade_53047-0210_1x02_P1.25mm_Vertical"
+		(property "Footprint" "SolarNode:PicoBlade_1x02_WirePads_Above"
 			(at 251.46 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -7038,7 +7038,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Molex:Molex_PicoBlade_53047-0210_1x02_P1.25mm_Vertical"
+		(property "Footprint" "SolarNode:PicoBlade_1x02_WirePads_Below"
 			(at 25.4 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -8547,7 +8547,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Molex:Molex_PicoBlade_53047-0210_1x02_P1.25mm_Vertical"
+		(property "Footprint" "SolarNode:PicoBlade_1x02_WirePads_Above"
 			(at 226.06 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -8862,7 +8862,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Molex:Molex_PicoBlade_53047-0210_1x02_P1.25mm_Vertical"
+		(property "Footprint" "SolarNode:PicoBlade_1x02_WirePads_Below"
 			(at 25.4 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -9333,7 +9333,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Molex:Molex_PicoBlade_53047-0210_1x02_P1.25mm_Vertical"
+		(property "Footprint" "SolarNode:PicoBlade_1x02_WirePads_Above"
 			(at 25.4 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -11711,7 +11711,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-563"
+		(property "Footprint" "SolarNode:SOT-563_NarrowPads"
 			(at 223.52 226.06 0)
 			(hide yes)
 			(show_name no)
