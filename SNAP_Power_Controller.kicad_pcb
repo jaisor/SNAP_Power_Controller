@@ -13669,7 +13669,7 @@
 		)
 	)
 	(gr_text "v1.2, Dec. 23, 2026"
-		(at 132.5 109.55 0)
+		(at 133.5 108.15 0)
 		(layer "B.SilkS")
 		(uuid "5a84e458-6c79-4773-8853-a9dbcc2d850d")
 		(effects
@@ -13681,7 +13681,7 @@
 		)
 	)
 	(gr_text "jaisorgadgets.com"
-		(at 132.5 110.7 0)
+		(at 133.5 110.45 0)
 		(layer "B.SilkS")
 		(uuid "1da79c00-ab1a-4a2c-b15b-3954a82723a3")
 		(effects
@@ -13693,7 +13693,7 @@
 		)
 	)
 	(gr_text "Licensed to Jaisor Gadgets LLC"
-		(at 132.5 111.85 0)
+		(at 133.5 109.3 0)
 		(layer "B.SilkS")
 		(uuid "f4cf198f-7800-4ab6-a58f-a2505a970903")
 		(effects
@@ -13705,7 +13705,7 @@
 		)
 	)
 	(gr_text "BATTERY: 1S LI-ION 4.2V"
-		(at 132.5 113 0)
+		(at 133.5 111.6 0)
 		(layer "B.SilkS")
 		(uuid "8533894f-2f73-4e7a-b5c9-6b49947f64f8")
 		(effects
@@ -13717,7 +13717,7 @@
 		)
 	)
 	(gr_text "PROVIDED AS IS. NO WARRANTY."
-		(at 132.5 114.15 0)
+		(at 133.5 112.75 0)
 		(layer "B.SilkS")
 		(uuid "8dd9f49d-ffab-464f-8291-39ae5df99827")
 		(effects
@@ -13729,7 +13729,7 @@
 		)
 	)
 	(gr_text "USE AT YOUR OWN RISK."
-		(at 132.5 115.3 0)
+		(at 133.5 113.9 0)
 		(layer "B.SilkS")
 		(uuid "45cfdc8e-0061-4129-a077-ab8d581f8046")
 		(effects
@@ -13885,13 +13885,13 @@
 		)
 	)
 	(gr_text "SNAP Power Controller"
-		(at 132.5 108 0)
+		(at 133.5 107 0)
 		(layer "B.SilkS")
 		(uuid "f230192b-582f-4395-abf1-32ce7a2f0db4")
 		(effects
 			(font
-				(size 1 1)
-				(thickness 0.15)
+				(size 0.7 0.7)
+				(thickness 0.13)
 			)
 			(justify left mirror)
 		)
