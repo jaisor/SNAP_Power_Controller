@@ -2,6 +2,13 @@
 
 Changes to the Solar Charge Module that matter to someone building or using the board. Versions match the release tags and the label on the back of the board.
 
+## Unreleased
+
+Documentation only; the board and its files are unchanged from v1.1.
+
+- The README now shows the built v1.1 board: photos of both sides, example wiring, pinout, a comparison with the CN3163 board, a LoRa mesh node build, and the field test's enclosures, test harness and telemetry. These replace the old wiring diagram and the 3D renders. The dimension drawing is now its own image, `docs/images/dimensions.png`.
+- The README now covers only the v1.1 board. The component map of a SNAP build with a different charge controller, its parts table, the v1.0 test results and the steps for rebuilding the withdrawn 52 × 29 mm board are gone.
+
 ## v1.1 (2026-11-20)
 
 Boards made from the [v1.1 release](https://github.com/jaisor/SNAP_Power_Controller/releases/tag/v1.1) files were built and tested in Dec. 2026, and everything worked as expected. Without sun: smoke test, battery alone, battery and load, and battery, load and panels. In sun, from two 5 V 200 mA panels in a SNAP 2x200mA enclosure: about 110 mA from the panels with JP2 open and the LED trace intact, and about 130 mA with JP2 closed and the LED trace cut, peaking at 190–200 mA in winter afternoon sun. The INA3221 reads both channels, and the panel side holds at the 4.42 V set point. ERC reports 0 violations; DRC reports 0 violations, 0 unconnected items and 0 schematic parity issues.
