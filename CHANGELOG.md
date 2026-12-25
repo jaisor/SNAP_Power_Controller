@@ -24,6 +24,7 @@ The schematic and the board layout are drawn. Nothing here has been built or tes
 
 - On this branch the README covers only v1.2: 3D renders of both sides, an annotated pinout, a solder jumper guide and copper layout plots, all made by `tools/make-board-images.py`, plus the v1.2 schematic and dimension drawing. The v1.1 photos are no longer on this branch; they stay on `main`, and the [v1.1 release](https://github.com/jaisor/SNAP_Power_Controller/releases/tag/v1.1) has the v1.1 test results.
 - `tools/fab-package.js` writes v1.2's file names, size and notes.
+- The PicoBlade headers have 3D models in `SolarNode.3dshapes/`, built from Molex's drawings with `tools/make-picoblade-model.ts`, so the renders show them. KiCad has none for this series.
 
 ## v1.1 (2026-11-20)
 

@@ -334,10 +334,12 @@ node tools/fab-package.js $OUT
 SNAP_Power_Controller.kicad_pro / .kicad_sch / .kicad_pcb   KiCad project
 SolarNode.kicad_sym             project symbol library (CN3791, MIC841L, TMP390)
 SolarNode.pretty/               project footprints (PicoBlade headers with back wire pads, narrow-pad SOT-563)
+SolarNode.3dshapes/             3D models of the PicoBlade 53047 headers, which KiCad doesn't have
 sym-lib-table / fp-lib-table
 tools/
   make-board-images.py          renders the board and draws the pinout, jumper and copper layout images in docs/images/v1.2/
   make-dimensions.py            draws docs/images/dimensions.png
+  make-picoblade-model.ts       SolidCraft script that builds the models in SolarNode.3dshapes/
   fab-package.js                JLCPCB-style BOM/CPL, fab notes and Gerber zip from the kicad-cli exports (v1.2; no LCSC numbers verified yet)
   gen-schematic.js              generates the earlier 52 × 29mm board's schematic; don't run it on this design
   place-pcb.py, draw-routes.py  place and route the earlier 52 × 29mm board; don't run them on this design
@@ -384,6 +386,8 @@ The board renders, the pinout, the jumper image and the copper layout plots come
 ```
 
 The callouts in the pinout and jumper images are placed for the current layout; if parts move, check them and adjust their positions in the script.
+
+KiCad 10 has no 3D model for the PicoBlade 53047 headers (J1–J6, J9), so the board takes them from `SolarNode.3dshapes/` through `${KIPRJMOD}`. They were built from the dimensions on Molex's drawings by `tools/make-picoblade-model.ts`, a SolidCraft script; its header says how to run it. U2 uses KiCad's generic 4 × 4mm QFN-16 model, which has the same pads as TI's RGV package. If a footprint is updated from KiCad's library, its model path goes back to the missing file.
 
 If the outline or the holes change, redraw the dimension drawing:
 

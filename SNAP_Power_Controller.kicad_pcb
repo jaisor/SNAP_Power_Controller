@@ -1383,7 +1383,7 @@
 			(uuid "9469308e-594e-4352-a4d4-3ed19e8f0760")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/Texas_RGV0016A_VQFN-16-1EP_4x4mm_P0.65mm_EP2.1x2.1mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/QFN-16-1EP_4x4mm_P0.65mm_EP2.1x2.1mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -1725,7 +1725,7 @@
 			(uuid "da743e36-a236-4f86-9ace-4a0e9574ba87")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_PicoBlade_53047-0210_1x02_P1.25mm_Vertical.step"
+		(model "${KIPRJMOD}/SolarNode.3dshapes/Molex_PicoBlade_53047-0210_1x02_P1.25mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -3965,7 +3965,7 @@
 			(uuid "7e0351c9-1008-4777-93d5-3d6d23f6fff1")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_PicoBlade_53047-0210_1x02_P1.25mm_Vertical.step"
+		(model "${KIPRJMOD}/SolarNode.3dshapes/Molex_PicoBlade_53047-0210_1x02_P1.25mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -4709,7 +4709,7 @@
 			(uuid "b90654ee-1b9f-4aa2-ad4a-c0143b7ebc31")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_PicoBlade_53047-0410_1x04_P1.25mm_Vertical.step"
+		(model "${KIPRJMOD}/SolarNode.3dshapes/Molex_PicoBlade_53047-0410_1x04_P1.25mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7236,7 +7236,7 @@
 			(uuid "665e1f5f-a7df-4481-b495-e81fcbaf806d")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_PicoBlade_53047-0210_1x02_P1.25mm_Vertical.step"
+		(model "${KIPRJMOD}/SolarNode.3dshapes/Molex_PicoBlade_53047-0210_1x02_P1.25mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -10683,7 +10683,7 @@
 			(uuid "632f65d6-7b63-47da-8de4-c2b3e1b199bb")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_PicoBlade_53047-0210_1x02_P1.25mm_Vertical.step"
+		(model "${KIPRJMOD}/SolarNode.3dshapes/Molex_PicoBlade_53047-0210_1x02_P1.25mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -11175,7 +11175,7 @@
 			(uuid "762001d6-a620-4012-8c84-9331ea0e8c8c")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_PicoBlade_53047-0210_1x02_P1.25mm_Vertical.step"
+		(model "${KIPRJMOD}/SolarNode.3dshapes/Molex_PicoBlade_53047-0210_1x02_P1.25mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -12053,7 +12053,7 @@
 			(uuid "20e91402-62a7-468c-b377-a08624865701")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_PicoBlade_53047-0210_1x02_P1.25mm_Vertical.step"
+		(model "${KIPRJMOD}/SolarNode.3dshapes/Molex_PicoBlade_53047-0210_1x02_P1.25mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
