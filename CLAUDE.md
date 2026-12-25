@@ -13,6 +13,8 @@ KiCad 10 project: a solar charger and power controller for one Li-ion, LiFePO4 o
 
 ## Status (2026-12-25)
 
+**Branch `dev_2.0_BQ24650`, parked by the user on 2026-12-25:** the BQ24650 looked like the wrong charger for this use. It was forked from `dev_2.0` to keep the design and its concerns (`docs/BQ24650-concerns.md`). Don't continue work here unless asked; v2.0 goes on in `dev_2.0`.
+
 Schematic drawn. ERC 0, netlist checked net by net, set points recomputed from the netlist values, all footprints exist and their pads match the pins. Not built, not tested, not yet reviewed by the user. Open bench checks: README, "Before a layout".
 
 ## User's decisions and rules

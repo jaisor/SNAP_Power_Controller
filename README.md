@@ -6,7 +6,7 @@ What's new? One DIP switch sets the cell type (Li-ion, LiFePO4 or LTO), the maxi
 
 Designed in KiCad 10.
 
-> **Status:** this branch (`dev_2.0`) holds the schematic only. ERC reports no errors. **There is no board layout yet, and nothing has been built or tested.** The built and tested board is the [v1.1 release](https://github.com/jaisor/SNAP_Power_Controller/releases/tag/v1.1) on `main`. v1.2, with the CN3791 charger, is on [`dev_1.2`](https://github.com/jaisor/SNAP_Power_Controller/tree/dev_1.2).
+> **Status: parked.** This branch (`dev_2.0_BQ24650`) keeps the BQ24650 version of v2.0. The chip draws too much of a small panel's power and doesn't suit a single 5V panel: see [BQ24650 concerns](docs/BQ24650-concerns.md). Work on v2.0 continues on [`dev_2.0`](https://github.com/jaisor/SNAP_Power_Controller/tree/dev_2.0). The schematic passes ERC. **There is no board layout, and nothing has been built or tested.** The built and tested board is the [v1.1 release](https://github.com/jaisor/SNAP_Power_Controller/releases/tag/v1.1) on `main`.
 
 ## Features
 

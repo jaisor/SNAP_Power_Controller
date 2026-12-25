@@ -4,7 +4,9 @@ Changes to the Solar Charge Module that matter to someone building or using the 
 
 ## Unreleased
 
-### v2.0, in progress (branch `dev_2.0`)
+### v2.0 with the BQ24650, parked (branch `dev_2.0_BQ24650`)
+
+Parked on 2026-12-25. Reasons: [docs/BQ24650-concerns.md](docs/BQ24650-concerns.md).
 
 Schematic only. No layout yet, nothing built or tested. v1.2 continues on `dev_1.2`.
 
