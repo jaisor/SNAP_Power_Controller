@@ -23,7 +23,7 @@ Schematic drawn. ERC 0, netlist checked net by net, set points recomputed from t
 - Shunts stay generic 1 % thick film (user, 2026-11-11). Don't propose metal-element parts unless accuracy becomes a goal.
 - J9 order is 1 VCC, 2 GND, 3 SCL, 4 SDA (the user's cable). J1–J6 are 2-pin PicoBlade, J7/J8 2.54 mm headers for panel switches.
 - v1.2 choices to carry into the layout: wire pads for the panels only, jumpers labelled by purpose, a sparse back label, plus the LED cut as an ordinary masked trace with a mark, no pads.
-- The repo is public: no stock counts or prices. Say "feedback received" for outside input, without naming the source.
+- The repo is public: no stock counts or prices. Exception (user, 2026-12-25): the chip costs in `docs/v2.0-charger-options.md`. Say "feedback received" for outside input, without naming the source.
 - README style: factual, short sentences, features first.
 
 ## Claude's choices, open to change
