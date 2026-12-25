@@ -13,7 +13,7 @@ KiCad 10 project: a solar charger and power controller for one Li-ion, LiFePO4 o
 
 ## Status (2026-12-25)
 
-**The charger is undecided (user, 2026-12-25): the BQ24650 looks wrong for this use.** Its design and concerns are parked on `dev_2.0_BQ24650`. Alternatives are being discussed in `docs/v2.0-charger-options.md`. Don't change the schematic until the user picks one. SNAP's two panels are on opposite sides of the enclosure, so they can't go in series.
+**The charger is undecided (user, 2026-12-25): the BQ24650 looks wrong for this use.** Its design and concerns are parked on `dev_2.0_BQ24650`. Alternatives are being discussed in `docs/v2.0-charger-options.md`. The BQ25798 is delisted because it needs firmware over I2C (user, 2026-12-25); don't propose it again unless asked. Don't change the schematic until the user picks one. SNAP's two panels are on opposite sides of the enclosure, so they can't go in series.
 
 Schematic drawn. ERC 0, netlist checked net by net, set points recomputed from the netlist values, all footprints exist and their pads match the pins. Not built, not tested, not yet reviewed by the user. Open bench checks: README, "Before a layout".
 
