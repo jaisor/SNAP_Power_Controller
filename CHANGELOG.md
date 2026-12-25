@@ -10,7 +10,8 @@ The schematic and the board layout are drawn. Nothing here has been built or tes
 
 - The board is 36.4 × 24.6 mm, 1 mm taller than v1.1 at the bottom edge. The four mounting holes and J1, J2 and J5–J9 are where v1.1 has them. J3 and J4 are 0.96 mm lower.
 - 2.54 mm solder pads on the back, behind J1–J4, take panel wires straight to the board. Each pair is labelled with its polarity.
-- The solder jumpers are on the back in one vertical row, named by purpose instead of number: panel voltage (JP2), `TEMP CUTOFF` (JP5), `0.8A CHARGE` (JP4). JP2 moved there from the front.
+- The solder jumpers are on the back, named by purpose instead of number: panel voltage (JP2), `TEMP CUTOFF` (JP5), `0.8A CHARGE` (JP4). JP2 moved there from the front. Seen from the back, JP5 and JP2 stand at the right edge with their labels on their left, and JP4 sits lower in the middle with its label above it.
+- The bottom-layer ground plane is one piece. Apart from the gate-drive hop from U1 to Q1, only ground runs on the bottom layer under the charger IC, the inductor and the switching loop, and U1's ground pin has three vias.
 - The back label is shorter and left-justified: name, version and date, the license line, jaisorgadgets.com, battery type and `PROVIDED AS IS. NO WARRANTY. USE AT YOUR OWN RISK.`, plus J9's pin names. The solar and load limits are no longer printed; see the README.
 
 - Load cutoff: VOUT turns off when the cell falls to 3.2 V and back on at 3.5 V (U4, Q3).
@@ -21,8 +22,8 @@ The schematic and the board layout are drawn. Nothing here has been built or tes
 
 ### Documentation
 
-- The README now shows the built v1.1 board: photos of both sides, example wiring, pinout, a comparison with the CN3163 board, a LoRa mesh node build, and the field test's enclosures, test harness and telemetry. These replace the old wiring diagram and the 3D renders. The dimension drawing is now its own image, `docs/images/dimensions.png`.
-- The README now covers only the v1.1 board. The component map of a SNAP build with a different charge controller, its parts table, the v1.0 test results and the steps for rebuilding the withdrawn 52 × 29 mm board are gone.
+- On this branch the README covers only v1.2: 3D renders of both sides, an annotated pinout, a solder jumper guide and copper layout plots, all made by `tools/make-board-images.py`, plus the v1.2 schematic and dimension drawing. The v1.1 photos are no longer on this branch; they stay on `main`, and the [v1.1 release](https://github.com/jaisor/SNAP_Power_Controller/releases/tag/v1.1) has the v1.1 test results.
+- `tools/fab-package.js` writes v1.2's file names, size and notes.
 
 ## v1.1 (2026-11-20)
 
