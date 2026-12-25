@@ -4,27 +4,18 @@ Changes to the Solar Charge Module that matter to someone building or using the 
 
 ## Unreleased
 
-### v1.2, in progress
+### v2.0, in progress (branch `dev_2.0`)
 
-The schematic and the board layout are drawn. Nothing here has been built or tested.
+Schematic only. No layout yet, nothing built or tested. v1.2 continues on `dev_1.2`.
 
-- The board is 36.4 × 24.6 mm, 1 mm taller than v1.1 at the bottom edge. The four mounting holes and J1, J2 and J5–J9 are where v1.1 has them. J3 and J4 are 0.96 mm lower.
-- 2.54 mm solder pads on the back, behind J1–J4, take panel wires straight to the board. Each pair is labelled with its polarity.
-- The solder jumpers are on the back, named by purpose instead of number: panel voltage (JP2), `TEMP CUTOFF` (JP5), `0.8A CHARGE` (JP4). JP2 moved there from the front. Seen from the back, JP5 and JP2 stand at the right edge with their labels on their left, and JP4 sits lower in the middle with its label above it.
-- The bottom-layer ground plane is one piece. Apart from the gate-drive hop from U1 to Q1, only ground runs on the bottom layer under the charger IC, the inductor and the switching loop, and U1's ground pin has three vias.
-- The back label is shorter and left-justified: name, version and date, the license line, jaisorgadgets.com, battery type and `PROVIDED AS IS. NO WARRANTY. USE AT YOUR OWN RISK.`, plus J9's pin names. The solar and load limits are no longer printed; see the README.
-
-- Load cutoff: VOUT turns off when the cell falls to 3.2 V and back on at 3.5 V (U4, Q3).
-- Charge temperature cutoff: charging stops at 0 °C and 46 °C and resumes at 5 °C and 41 °C (U3). Cut JP5 to disable it.
-- JP2 is now a 3-way solder jumper for the panel voltage. Leave it open for 6 V panels, join the middle pad to `5V` for 5 V panels, or to `12V` for two 6 V panels in series or a 24-cell 12 V panel (10.1 V set point). For two 5 V panels in series, join all three pads (8.9 V). 36-cell "12 V" panels are over the 20 V limit. L1 is now 47 µH.
-- Charge current is 0.8 A as supplied, as on v1.1. Cut the trace between JP4's pads for 0.4 A, for small LiPo packs. Solder the pads together to go back.
-- JP1 is gone. The LEDs are cut at an ordinary trace marked `LED`. R1 is 5.1k (was 1k), so the LEDs are dimmer.
-
-### Documentation
-
-- On this branch the README covers only v1.2: 3D renders of both sides, an annotated pinout, a solder jumper guide and copper layout plots, all made by `tools/make-board-images.py`, plus the v1.2 schematic and dimension drawing. The v1.1 photos are no longer on this branch; they stay on `main`, and the [v1.1 release](https://github.com/jaisor/SNAP_Power_Controller/releases/tag/v1.1) has the v1.1 test results.
-- `tools/fab-package.js` writes v1.2's file names, size and notes.
-- The PicoBlade headers have 3D models in `SolarNode.3dshapes/`, built from Molex's drawings with `tools/make-picoblade-model.ts`, so the renders show them. KiCad has none for this series.
+- The charger is a BQ24650 with two N-channel MOSFETs (was a CN3791).
+- SW1, a 4-way DIP switch, sets the cell type (Li-ion, LiFePO4, LTO), the maximum charge voltage and the charge current (0.4 A or 0.8 A). As supplied, all off: LTO, 2.60 V, 0.4 A.
+- The load cutoff follows the cell type: 3.30 V, 2.86 V or 2.12 V.
+- VOUT comes from a boost converter: 3.6 V or the cell voltage, whichever is higher. JP3 closed makes it 5 V.
+- A node on USB can no longer charge the cell through VOUT.
+- The temperature window uses the charger's own temperature input. J10 takes an NTC at the cell.
+- JP2's set points are 5.08 V, 4.60 V, 10.13 V and 9.03 V. A single 5 V panel is outside the BQ24650's specified range.
+- JP4 and JP5 are gone: SW1-4 and J10 replace them.
 
 ## v1.1 (2026-11-20)
 
