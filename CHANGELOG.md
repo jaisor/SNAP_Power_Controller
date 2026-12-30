@@ -19,6 +19,7 @@ The schematic and the board layout are drawn. Nothing here has been built or tes
 - JP2 is now a 3-way solder jumper for the panel voltage. Leave it open for 6 V panels, join the middle pad to `5V` for 5 V panels or to `12V` for 24-cell 12 V panels (10.1 V set point), or join all three pads for 10 V panels (8.9 V). 36-cell "12 V" panels are over the 20 V limit. L1 is now 47 µH.
 - Charge current is 0.8 A as supplied, as on v1.1. Cut the trace between JP4's pads for 0.4 A, for small LiPo packs. Solder the pads together to go back.
 - JP1 is gone. The LEDs are cut at an ordinary trace marked `LED`. R1 is 5.1k (was 1k), so the LEDs are dimmer.
+- Fab package: every BOM line has an LCSC part, JLCPCB basic parts where one fits, and the placement file is adjusted for JLCPCB's footprints (rotations, and headers placed by their body centre).
 
 ### v1.2, LiFePO4 version (branch `dev_1.2-lifepo4`)
 
