@@ -13683,7 +13683,7 @@
 			(justify right mirror)
 		)
 	)
-	(gr_text "LITHIUM"
+	(gr_text "LIFEPO4"
 		(at 110.36 116.25 0)
 		(layer "B.SilkS" knockout)
 		(uuid "77602f72-3b16-4e59-819c-6d97892700e6")
