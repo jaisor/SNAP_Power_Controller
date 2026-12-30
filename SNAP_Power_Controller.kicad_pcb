@@ -39,6 +39,49 @@
 		(45 "User.4" user)
 	)
 	(setup
+		(stackup
+			(layer "F.SilkS"
+				(type "Top Silk Screen")
+				(color "White")
+			)
+			(layer "F.Paste"
+				(type "Top Solder Paste")
+			)
+			(layer "F.Mask"
+				(type "Top Solder Mask")
+				(color "Red")
+				(thickness 0.01)
+			)
+			(layer "F.Cu"
+				(type "copper")
+				(thickness 0.035)
+			)
+			(layer "dielectric 1"
+				(type "core")
+				(thickness 1.51)
+				(material "FR4")
+				(epsilon_r 4.5)
+				(loss_tangent 0.02)
+			)
+			(layer "B.Cu"
+				(type "copper")
+				(thickness 0.035)
+			)
+			(layer "B.Mask"
+				(type "Bottom Solder Mask")
+				(color "Red")
+				(thickness 0.01)
+			)
+			(layer "B.Paste"
+				(type "Bottom Solder Paste")
+			)
+			(layer "B.SilkS"
+				(type "Bottom Silk Screen")
+				(color "White")
+			)
+			(copper_finish "None")
+			(dielectric_constraints no)
+		)
 		(pad_to_mask_clearance 0)
 		(allow_soldermask_bridges_in_footprints no)
 		(tenting
@@ -3359,7 +3402,7 @@
 				)
 			)
 		)
-		(property "Value" "1.05M 1%"
+		(property "Value" "1.10M 1%"
 			(at 0 1.17 0)
 			(layer "F.Fab")
 			(uuid "e6ca4c7f-bfc4-4f4c-8230-9072bf528d4f")
@@ -3659,7 +3702,7 @@
 				)
 			)
 		)
-		(property "Value" "LiPo_1S_4.2V"
+		(property "Value" "LiFePO4_1S_3.6V"
 			(at 0.62 2.35 0)
 			(layer "F.Fab")
 			(uuid "93482091-4517-43cf-a9c8-d8a895cefb97")
@@ -5951,7 +5994,7 @@
 				)
 			)
 		)
-		(property "Value" "CN3791"
+		(property "Value" "CN3801"
 			(at 0 3.5 0)
 			(layer "F.Fab")
 			(uuid "f54ae4f3-1e3b-473f-b53b-70d841f6b7ac")
@@ -5962,7 +6005,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://naylampmechatronics.com/img/cms/001216/CN3791.PDF"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C840499.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5975,7 +6018,7 @@
 				)
 			)
 		)
-		(property "Description" "4A standalone Li-ion charger controller with photovoltaic MPPT, 4.2V, SSOP-10"
+		(property "Description" "4A standalone LiFePO4 charger controller with photovoltaic MPPT, 3.625V, SSOP-10"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8318,7 +8361,7 @@
 				)
 			)
 		)
-		(property "Value" "100k 1%"
+		(property "Value" "51.1k 1%"
 			(at 0 1.17 180)
 			(layer "F.Fab")
 			(uuid "e58b535f-0570-4281-9c25-0ef52662b31c")
@@ -13496,7 +13539,7 @@
 			(justify left mirror)
 		)
 	)
-	(gr_text "BATTERY: 1S LI-ION 4.2V"
+	(gr_text "BATTERY: 1S LIFEPO4 3.6V"
 		(at 133.5 112.2 0)
 		(layer "B.SilkS")
 		(uuid "a00f5a43-4714-49e8-9c0c-014377d42fd5")

@@ -8,7 +8,7 @@
 		(title "SNAP Power Controller")
 		(date "2026-12-23")
 		(rev "1.2")
-		(comment 1 "CN3791 MPPT Li-ion charger: up to 4x 6V solar panels (diode OR) -> 1S LiPo (4.2V)")
+		(comment 1 "CN3801 MPPT LiFePO4 charger: up to 4x 6V solar panels (diode OR) -> 1S LiFePO4 (3.6V)")
 		(comment 2 "INA3221 I2C power monitor (0x42): battery and total solar")
 		(comment 3 "Load cutoff 3.2V / 3.5V, charge temperature cutoff 0C / 46C, charge current 0.8A or 0.4A")
 	)
@@ -2349,7 +2349,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "SolarNode:CN3791"
+		(symbol "SolarNode:CN3801"
 			(pin_names
 				(offset 1.016)
 			)
@@ -2369,7 +2369,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "CN3791"
+			(property "Value" "CN3801"
 				(at 7.62 11.43 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2391,7 +2391,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://naylampmechatronics.com/img/cms/001216/CN3791.PDF"
+			(property "Datasheet" "https://www.lcsc.com/datasheet/C840499.pdf"
 				(at 0 -19.05 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2402,7 +2402,7 @@
 					)
 				)
 			)
-			(property "Description" "4A standalone Li-ion charger controller with photovoltaic MPPT, 4.2V, SSOP-10"
+			(property "Description" "4A standalone LiFePO4 charger controller with photovoltaic MPPT, 3.625V, SSOP-10"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2413,7 +2413,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "solar MPPT lithium Li-ion charger buck PWM"
+			(property "ki_keywords" "solar MPPT lithium LiFePO4 charger buck PWM"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2435,7 +2435,7 @@
 					)
 				)
 			)
-			(symbol "CN3791_0_1"
+			(symbol "CN3801_0_1"
 				(rectangle
 					(start -7.62 10.16)
 					(end 7.62 -10.16)
@@ -2448,7 +2448,7 @@
 					)
 				)
 			)
-			(symbol "CN3791_1_1"
+			(symbol "CN3801_1_1"
 				(pin passive line
 					(at 10.16 7.62 180)
 					(length 2.54)
@@ -3549,7 +3549,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Design notes (CN3791 datasheet, Figure 1):\n- Solar inputs J1-J4: up to four 6V panels (12 cells, ~7.2V open-circuit) in parallel, each isolated by a 1N5819W (SOD-123, 40V/1A). Up to 0.5A per input, 20V max.\n  MPPT senses VIN after these diodes, so each panel sits ~0.3-0.45V above the setpoint.\n- MPPT setpoint: VMPPT = 1.205V x (1 + R3/R4). JP2 is a 3-way solder jumper, open as supplied. Charging starts once MPPT > 1.23V.\n    6V panels: JP2 open = 4.93V.   5V panels: middle to 5V puts R11 across R3 = 4.42V.   12V (two 6V panels in series, or one 24-cell panel): middle to 12V puts R12 across R4 = 10.14V.\n    Two 5V panels in series: all three pads joined = 8.92V.   36-cell \"12V\" panels (~22V open-circuit) are over the 20V limit.\n- Charge current: ICH = 120mV / (R5 || R13) = 120mV / 0.15R = 0.8A as supplied, leaving margin on the 1.0A connector contacts. Cut JP4 to drop R13: 0.30R = 0.4A.\n  Charging ends at 16% of that: 128mA or 64mA. JP4 carries up to 0.4A.\n- L1: datasheet requires L > 5 x (VCC - VBAT) uH = 37uH at 10.1V in / 2.8V batt, so 47uH.\n- Datasheet blocking diode D1 omitted to save ~0.4V headroom: D5-D8 keep the battery out of the panels. In the dark the battery back-feeds VIN\n  through L1 and Q1's body diode: ~21uA into the CN3791 (datasheet p.9) plus ~9uA through R3 + R4. D1 is unused.\n- Status: D4 red ON = charging, D3 green ON = charge done. Both off = no input, VIN < VBAT, or the LED trace cut (R1 to the LED anodes, marked LED on the board).\n  R1 is 5.1k so it stays inside an 0402's 62mW at 20V in. LED current is ~0.6mA at 4.93V in.\n- Load cutoff: U4 compares VBAT with 1.24V. Off at 1.24V x (R16 + R17 + R18) / (R17 + R18) = 3.20V, on at 1.24V x (R16 + R17 + R18) / R18 = 3.51V.\n  OUT is high (Q3 off) below the low threshold and stays high until the high one. C9 filters dips shorter than ~70ms. R19 slows Q3's gate.\n  Q3's body diode still passes current from VOUT back to the cell, so a node on USB can charge it.\n- Temperature cutoff: U3 pulls MPPT low when hot (OUTA) or cold (OUTB), so the CN3791 stops charging. The node then runs from the cell alone. R14 = 46C, R15 = 0C with 5C hysteresis.\n  JP5 is bridged as supplied; cut it to charge at any temperature. Keep R14 and R15 at U3's pins (50pF max). To confirm on a v1.1 board: MPPT low also stops a charge in progress.\n- JP2, JP4 and JP5 are solder pads on the back of the board.\n- Power connectors J1-J6 are 2-pin Micro JST 1.25 / PicoBlade-compatible (1.0A per contact); J9 I2C is the 4-pin version. J1-J4 also get 2.54mm wire pads on the back.\n  J7/J8 are 2.54mm pin headers for panel-mount SPST switches, or a jumper cap if unused. J1-J6 share one type, so check the silkscreen before plugging in.\n  Polarity: J1-J6 pin 1 = +, pin 2 = GND. The board marks + at each of these connectors. Q2 blocks a reversed cell on J5.\n  J7 SW_BATT isolates the cell from charger and load. J8 SW_LOAD switches only VOUT (J6, through Q3), so the cell keeps charging with it off.\n  Rate both switches >= 1A or the module's peak current, whichever is higher (battery current is charge OR load, not the sum).\n  With SW_BATT off in sun the CN3791 sees no battery and VBAT pulses near 4.2V: keep SW_LOAD off then.\n- INA3221 (U2, I2C 0x42: A0 = SDA, the Meshtastic and MeshCore default). CH1 = R6 battery (BATT+ -> cell), + charging / - discharging;\n  CH2 = R7 solar total (PV -> VIN); CH3 unused (IN+3/IN-3 tied together). Bus voltage is read at each IN- pin: cell, VIN.\n  All shunts 0.1R, as both firmwares assume: +/-163.8mV full scale = +/-1.64A, 0.4mA steps. Alert outputs unused; VPU tied to VS.\n  J9 to MCU: 1 VCC_MCU (3.3-5V, powers U2 and pull-ups), 2 GND, 3 SCL, 4 SDA. R8/R9 10k pull-ups: omit if the MCU board has them."
+	(text "Design notes (CN3801, the LiFePO4 version of the CN3791 with the same pinout; circuit from the CN3791 datasheet, Figure 1):\n- Solar inputs J1-J4: up to four 6V panels (12 cells, ~7.2V open-circuit) in parallel, each isolated by a 1N5819W (SOD-123, 40V/1A). Up to 0.5A per input, 20V max.\n  MPPT senses VIN after these diodes, so each panel sits ~0.3-0.45V above the setpoint.\n- MPPT setpoint: VMPPT = 1.205V x (1 + R3/R4). JP2 is a 3-way solder jumper, open as supplied. Charging starts once MPPT > 1.23V.\n    6V panels: JP2 open = 4.93V.   5V panels: middle to 5V puts R11 across R3 = 4.42V.   12V (two 6V panels in series, or one 24-cell panel): middle to 12V puts R12 across R4 = 10.14V.\n    Two 5V panels in series: all three pads joined = 8.92V.   36-cell \"12V\" panels (~22V open-circuit) are over the 20V limit.\n- Charge voltage: 3.625V +/-40mV (CN3801). Precharge below 2.41V, recharge below 3.32V.\n- Charge current: ICH = 120mV / (R5 || R13) = 120mV / 0.15R = 0.8A as supplied, leaving margin on the 1.0A connector contacts. Cut JP4 to drop R13: 0.30R = 0.4A.\n  Charging ends at 16% of that: 128mA or 64mA. JP4 carries up to 0.4A.\n- L1: datasheet requires L > 5 x (VCC - VBAT) uH = 39uH at 10.1V in / 2.4V batt (end of precharge), so 47uH.\n- Datasheet blocking diode D1 omitted to save ~0.4V headroom: D5-D8 keep the battery out of the panels. In the dark the battery back-feeds VIN\n  through L1 and Q1's body diode: the CN3801's sleep current (up to 15uA into BAT at 3.6V) plus ~8uA through R3 + R4. D1 is unused.\n- Status: D4 red ON = charging, D3 green ON = charge done. Both off = no input, VIN < VBAT, or the LED trace cut (R1 to the LED anodes, marked LED on the board).\n  R1 is 5.1k so it stays inside an 0402's 62mW at 20V in. LED current is ~0.6mA at 4.93V in.\n- Load cutoff: U4 compares VBAT with 1.24V. Off at 1.24V x (R16 + R17 + R18) / (R17 + R18) = 3.20V, on at 1.24V x (R16 + R17 + R18) / R18 = 3.35V.\n  For LiFePO4: off stays above Meshtastic's 3.10V deep sleep; on is above a nearly empty cell at rest, so only charging turns the load back on.\n  OUT is high (Q3 off) below the low threshold and stays high until the high one. C9 filters dips shorter than ~70ms. R19 slows Q3's gate.\n  Q3's body diode still passes current from VOUT back to the cell, so a node on USB can charge it.\n- Temperature cutoff: U3 pulls MPPT low when hot (OUTA) or cold (OUTB), so the CN3801 stops charging. The node then runs from the cell alone. R14 = 46C, R15 = 0C with 5C hysteresis.\n  JP5 is bridged as supplied; cut it to charge at any temperature. Keep R14 and R15 at U3's pins (50pF max). Proven on a CN3791 (v1.1 board, 2026-12-29); the CN3801 has the same MPPT pin, not yet tested.\n- JP2, JP4 and JP5 are solder pads on the back of the board.\n- Power connectors J1-J6 are 2-pin Micro JST 1.25 / PicoBlade-compatible (1.0A per contact); J9 I2C is the 4-pin version. J1-J4 also get 2.54mm wire pads on the back.\n  J7/J8 are 2.54mm pin headers for panel-mount SPST switches, or a jumper cap if unused. J1-J6 share one type, so check the silkscreen before plugging in.\n  Polarity: J1-J6 pin 1 = +, pin 2 = GND. The board marks + at each of these connectors. Q2 blocks a reversed cell on J5.\n  J7 SW_BATT isolates the cell from charger and load. J8 SW_LOAD switches only VOUT (J6, through Q3), so the cell keeps charging with it off.\n  Rate both switches >= 1A or the module's peak current, whichever is higher (battery current is charge OR load, not the sum).\n  With SW_BATT off in sun the CN3801 sees no battery and VBAT pulses near 3.6V: keep SW_LOAD off then.\n- INA3221 (U2, I2C 0x42: A0 = SDA, the Meshtastic and MeshCore default). CH1 = R6 battery (BATT+ -> cell), + charging / - discharging;\n  CH2 = R7 solar total (PV -> VIN); CH3 unused (IN+3/IN-3 tied together). Bus voltage is read at each IN- pin: cell, VIN.\n  All shunts 0.1R, as both firmwares assume: +/-163.8mV full scale = +/-1.64A, 0.4mA steps. Alert outputs unused; VPU tied to VS.\n  J9 to MCU: 1 VCC_MCU (3.3-5V, powers U2 and pull-ups), 2 GND, 3 SCL, 4 SDA. R8/R9 10k pull-ups: omit if the MCU board has them."
 		(exclude_from_sim no)
 		(at 33.782 187.96 0)
 		(effects
@@ -7220,7 +7220,7 @@
 		)
 	)
 	(symbol
-		(lib_id "SolarNode:CN3791")
+		(lib_id "SolarNode:CN3801")
 		(at 114.3 93.98 0)
 		(unit 1)
 		(body_style 1)
@@ -7241,7 +7241,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "CN3791"
+		(property "Value" "CN3801"
 			(at 121.92 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7263,7 +7263,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://naylampmechatronics.com/img/cms/001216/CN3791.PDF"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C840499.pdf"
 			(at 114.3 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -7274,7 +7274,7 @@
 				)
 			)
 		)
-		(property "Description" "4A standalone Li-ion charger controller with photovoltaic MPPT, 4.2V, SSOP-10"
+		(property "Description" "4A standalone LiFePO4 charger controller with photovoltaic MPPT, 3.625V, SSOP-10"
 			(at 114.3 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -8591,7 +8591,7 @@
 				)
 			)
 		)
-		(property "Value" "LiPo_1S_4.2V"
+		(property "Value" "LiFePO4_1S_3.6V"
 			(at 235.2 72.39 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10486,7 +10486,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100k 1%"
+		(property "Value" "51.1k 1%"
 			(at 63.5 228.6 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10577,7 +10577,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1.05M 1%"
+		(property "Value" "1.10M 1%"
 			(at 63.5 240.03 0)
 			(show_name no)
 			(do_not_autoplace no)

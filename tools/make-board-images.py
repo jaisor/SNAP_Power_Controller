@@ -91,7 +91,7 @@ def strip_zones(src, dst):
 
 # ---------------------------------------------------------------- renders
 def render(tmp):
-    common = ["--background", "transparent", "--quality", "high", "--width", str(RENDER_W), "--height", str(RENDER_H)]
+    common = ["--use-board-stackup-colors", "--background", "transparent", "--quality", "high", "--width", str(RENDER_W), "--height", str(RENDER_H)]
     run("pcb", "render", "--side", "top", *common, "-o", os.path.join(tmp, "top.png"), BOARD)
     run("pcb", "render", "--side", "bottom", *common, "-o", os.path.join(tmp, "bottom.png"), BOARD)
     run("pcb", "render", "--side", "top", "--rotate", "-35,0,-22", "--perspective", "--zoom", "0.92", *common,
@@ -235,16 +235,16 @@ def pinout(P, holes, render_png, dst):
     for k, col in (("J12", SOLAR), ("J43", SOLAR), ("J9", I2C), ("J5", BATT), ("J6", LOAD), ("J78", SW),
                    ("U3", TEMP), ("LEDS", INFO), ("CUT", INFO)):
         c.hl(B[k], col)
-    c.titles("SNAP Power Controller v1.2  \u00b7  pinout", "top side \u00b7 + is the left pin on every power connector")
+    c.titles("SNAP Power Controller v1.2 LiFePO4  \u00b7  pinout", "top side \u00b7 + is the left pin on every power connector")
     c.callout(c.edge(B["J12"], "top")[0] - 40, 300, SOLAR, "J1 J2  SOLAR  (+S1\u2212 +S2\u2212)",
               ["Micro JST 1.25, 6V panels as supplied", "Other panels: set JP2 on the back"], c.edge(B["J12"], "top"))
     c.callout(c.edge(B["J9"], "top")[0] + 330, 300, I2C, "J9  I2C  (INA3221 at 0x42)",
               ["1 VCC  2 GND  3 SCL  4 SDA", "VCC 3.3\u20135V from the node"], c.edge(B["J9"], "top"))
     RX = c.ML + c.rw + 30 + 330
     c.callout(RX, c.edge(B["J5"], "right")[1] - 60, BATT, "J5  BATTERY  (+1S BATT\u2212)",
-              ["One protected Li-ion cell, 4.2V", "Reversed cell is blocked (Q2)"], c.edge(B["J5"], "right"), 640)
+              ["One protected LiFePO4 cell, 3.6V", "Reversed cell is blocked (Q2)"], c.edge(B["J5"], "right"), 640)
     c.callout(RX, c.edge(B["J6"], "right")[1] + 120, LOAD, "J6  LOAD  (+LOAD\u2212)",
-              ["To the node, 1A max", "Off at 3.2V, back on at 3.5V"], c.edge(B["J6"], "right"), 640)
+              ["To the node, 1A max", "Off at 3.2V, back on at 3.35V"], c.edge(B["J6"], "right"), 640)
     c.callout(RX, B["J78"][3] + 190, SW, "J7 SW BATT  \u00b7  J8 SW LOAD",
               ["2.54mm: a switch or a jumper cap", "J7 (upper) open: cell disconnected",
                "J8 (lower) open: node off,", "the cell keeps charging"], (B["J78"][2] - 60, B["J78"][3]), 640)
@@ -273,7 +273,7 @@ def jumpers(P, labels, holes, render_png, dst):
     B["W12"], B["W43"] = union(wire("J1"), wire("J2")), union(wire("J4"), wire("J3"))
     for k, col in (("W12", SOLAR), ("W43", SOLAR), ("JP2", SOLAR), ("JP5", TEMP), ("JP4", GREEN)):
         c.hl(B[k], col)
-    c.titles("SNAP Power Controller v1.2  \u00b7  back", "solder jumpers and panel wire pads \u00b7 set them before mounting")
+    c.titles("SNAP Power Controller v1.2 LiFePO4  \u00b7  back", "solder jumpers and panel wire pads \u00b7 set them before mounting")
     RX = c.ML + c.rw + 30 + 350
     c.callout(RX, c.edge(B["JP5"], "right")[1] - 150, TEMP, "TEMP CUTOFF  (JP5)",
               ["Bridged as supplied: on", "Cut it to charge at any temperature"], c.edge(B["JP5"], "right"), 700)
@@ -286,7 +286,7 @@ def jumpers(P, labels, holes, render_png, dst):
                "Each gets the most from its panels",
                "20V open-circuit maximum"], c.edge(B["JP2"], "right"), 700)
     c.callout(c.edge(B["JP4"], "bottom")[0] - 330, c.MT + c.rh + 150, GREEN, "0.8A CHARGE  (JP4)",
-              ["Bridged as supplied: 0.8A", "Cut it for 0.4A (small packs)"], c.edge(B["JP4"], "bottom"), 600)
+              ["Bridged as supplied: 0.8A", "Cut it for 0.4A (small cells)"], c.edge(B["JP4"], "bottom"), 600)
     c.callout(c.edge(B["W43"], "bottom")[0] + 120, c.MT + c.rh + 150, SOLAR, "PANEL WIRE PADS  S3 S4",
               ["Same, behind J3 and J4", "Use a pad or the connector"], c.edge(B["W43"], "bottom"))
     c.callout(c.edge(B["W12"], "top")[0] - 200, 300, SOLAR, "PANEL WIRE PADS  S1 S2",
@@ -329,7 +329,7 @@ def layout_svgs(tmp):
         vw, vh = W + 2 * PAD, H + 2 * PAD + 1.6
         svg = f'''<?xml version="1.0" standalone="no"?>
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="{vw * 24:.0f}" height="{vh * 24:.0f}" viewBox="{-PAD} {-PAD} {vw:.1f} {vh:.1f}">
-<title>SNAP Power Controller v1.2, {label}</title>
+<title>SNAP Power Controller v1.2 LiFePO4, {label}</title>
 <rect x="{-PAD}" y="{-PAD}" width="{vw:.1f}" height="{vh:.1f}" fill="{bg}"/>
 <path d="{outline}" fill="{board}"/>
 {pour}

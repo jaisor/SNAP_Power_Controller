@@ -20,6 +20,16 @@ The schematic and the board layout are drawn. Nothing here has been built or tes
 - Charge current is 0.8 A as supplied, as on v1.1. Cut the trace between JP4's pads for 0.4 A, for small LiPo packs. Solder the pads together to go back.
 - JP1 is gone. The LEDs are cut at an ordinary trace marked `LED`. R1 is 5.1k (was 1k), so the LEDs are dimmer.
 
+### v1.2, LiFePO4 version (branch `dev_1.2-lifepo4`)
+
+The same board as v1.2 above, for one LiFePO4 cell instead of Li-ion. Placement and copper are unchanged. Not built or tested.
+
+- U1 is the CN3801, Consonance's LiFePO4 version of the CN3791 with the same pinout, input range, MPPT reference and current sense. It charges to 3.625 V (was 4.2 V), trickle-charges below 2.41 V and starts again below 3.32 V. The panel settings and the charge current are unchanged.
+- Load cutoff: off at 3.2 V as before, back on at 3.35 V (was 3.51 V). R17 is 51.1k (was 100k) and R18 1.10M (was 1.05M). A LiFePO4 cell only reaches 3.5 V near the end of a charge; at rest an almost empty one sits around 3.2–3.25 V, so only charging turns the node back on.
+- The back label reads `BATTERY: 1S LIFEPO4 3.6V`, and J5's value is `LiFePO4_1S_3.6V`.
+- Red solder mask with white silkscreen, so it can't be mistaken for the green Li-ion board. The board file now has a 2-layer, 1.6 mm stackup that sets these colours, and the renders use them.
+- The fab package is named `SNAP_Power_Controller_v1.2_LiFePO4`, and the images are titled "v1.2 LiFePO4".
+
 ### Documentation
 
 - On this branch the README covers only v1.2: 3D renders of both sides, an annotated pinout, a solder jumper guide and copper layout plots, all made by `tools/make-board-images.py`, plus the v1.2 schematic and dimension drawing. The v1.1 photos are no longer on this branch; they stay on `main`, and the [v1.1 release](https://github.com/jaisor/SNAP_Power_Controller/releases/tag/v1.1) has the v1.1 test results.
