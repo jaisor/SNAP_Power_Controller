@@ -2,15 +2,40 @@
 
 Changes to the Solar Charge Module that matter to someone building or using the board. Versions match the release tags and the label on the back of the board.
 
-## LiFePO4 variant (branch `LiFePO4`, not released, not built)
+## Unreleased
 
-The v1.1 board for one LiFePO4 cell (3.2V nominal, 3.6V charge, 2.5V cut-off). Same outline, placement and copper as v1.1.
+### v1.2, in progress
 
-- U1 is a CN3801 (LiFePO4, fixed 3.625V ±40mV) in place of the CN3791 (Li-ion, fixed 4.2V). Same maker, SSOP-10 pinout, 4.5–28V input, MPPT reference and 120mV current sense (checked in the datasheet), so no other part or track changes. Charging: 0.8A, 0.14A trickle below 2.41V, terminates at 0.13A, recharges below 3.32V.
-- J5's value is `LiFePO4_1S_3.6V`, and the back label reads "BATTERY: 1S LIFEPO4 3.6V ONLY".
-- Q2 (AO3401A) is specified at V<sub>GS</sub> = −2.5V (85mΩ max), so reverse-battery protection works down to the 2.5V cut-off.
-- **Don't mix cells and boards:** a Li-ion cell on this board charges to about half; a LiFePO4 cell on a v1.1 board is overcharged.
-- Still open: re-run ERC/DRC and refresh the renders, the schematic SVG and the wiring diagram in KiCad; no cold-charge cut-off.
+The schematic and the board layout are drawn. Nothing here has been built or tested.
+
+- The board is 36.4 × 24.6 mm, 1 mm taller than v1.1 at the bottom edge. The four mounting holes and J1, J2 and J5–J9 are where v1.1 has them. J3 and J4 are 0.96 mm lower.
+- 2.54 mm solder pads on the back, behind J1–J4, take panel wires straight to the board. Each pair is labelled with its polarity.
+- The solder jumpers are on the back, named by purpose instead of number: panel voltage (JP2), `TEMP CUTOFF` (JP5), `0.8A CHARGE` (JP4). JP2 moved there from the front. Seen from the back, JP5 and JP2 stand at the right edge with their labels on their left, and JP4 sits lower in the middle with its label above it.
+- The bottom-layer ground plane is one piece. Apart from the gate-drive hop from U1 to Q1, only ground runs on the bottom layer under the charger IC, the inductor and the switching loop, and U1's ground pin has three vias.
+- The back label is shorter and left-justified: name, version and date, the license line, jaisorgadgets.com, battery type and `PROVIDED AS IS. NO WARRANTY. USE AT YOUR OWN RISK.`, plus J9's pin names. The Jaisor Gadgets logo sits above it, left of J9 as seen from the back. Under JP2's labels, `LITHIUM` in white-box knockout text marks the battery chemistry (the LiFePO4 board says `LIFEPO4`). The solar and load limits are no longer printed; see the README.
+
+- Load cutoff: VOUT turns off when the cell falls to 3.2 V and back on at 3.5 V (U4, Q3).
+- Charge temperature cutoff: charging stops at 0 °C and 46 °C and resumes at 5 °C and 41 °C (U3). Cut JP5 to disable it.
+- JP2 is now a 3-way solder jumper for the panel voltage. Leave it open for 6 V panels, join the middle pad to `5V` for 5 V panels or to `12V` for 24-cell 12 V panels (10.1 V set point), or join all three pads for 10 V panels (8.9 V). 36-cell "12 V" panels are over the 20 V limit. L1 is now 47 µH.
+- Charge current is 0.8 A as supplied, as on v1.1. Cut the trace between JP4's pads for 0.4 A, for small LiPo packs. Solder the pads together to go back.
+- JP1 is gone. The LEDs are cut at an ordinary trace marked `LED`. R1 is 5.1k (was 1k), so the LEDs are dimmer.
+- Fab package: every BOM line has an LCSC part, JLCPCB basic parts where one fits, and the placement file is adjusted for JLCPCB's footprints (rotations, and headers placed by their body centre).
+
+### v1.2, LiFePO4 version (branch `dev_1.2-lifepo4`)
+
+The same board as v1.2 above, for one LiFePO4 cell instead of Li-ion. Placement and copper are unchanged. Not built or tested.
+
+- U1 is the CN3801, Consonance's LiFePO4 version of the CN3791 with the same pinout, input range, MPPT reference and current sense. It charges to 3.625 V (was 4.2 V), trickle-charges below 2.41 V and starts again below 3.32 V. The panel settings and the charge current are unchanged.
+- Load cutoff: off at 3.2 V as before, back on at 3.35 V (was 3.51 V). R17 is 51.1k (was 100k) and R18 1.10M (was 1.05M). A LiFePO4 cell only reaches 3.5 V near the end of a charge; at rest an almost empty one sits around 3.2–3.25 V, so only charging turns the node back on.
+- The back label reads `BATTERY: 1S LIFEPO4 3.6V`, and J5's value is `LiFePO4_1S_3.6V`. The knockout badge under JP2 reads `LIFEPO4`, where the Li-ion board's says `LITHIUM`.
+- Red solder mask with white silkscreen, so it can't be mistaken for the green Li-ion board. The board file now has a 2-layer, 1.6 mm stackup that sets these colours, and the renders use them.
+- The fab package is named `SNAP_Power_Controller_v1.2_LiFePO4`, and the images are titled "v1.2 LiFePO4".
+
+### Documentation
+
+- On this branch the README covers only v1.2: 3D renders of both sides, an annotated pinout, a solder jumper guide and copper layout plots, all made by `tools/make-board-images.py`, plus the v1.2 schematic and dimension drawing. The v1.1 photos are no longer on this branch; they stay on `main`, and the [v1.1 release](https://github.com/jaisor/SNAP_Power_Controller/releases/tag/v1.1) has the v1.1 test results.
+- `tools/fab-package.js` writes v1.2's file names, size and notes.
+- The PicoBlade headers have 3D models in `SolarNode.3dshapes/`, built from Molex's drawings with `tools/make-picoblade-model.ts`, so the renders show them. KiCad has none for this series.
 
 ## v1.1 (2026-11-20)
 
