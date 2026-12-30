@@ -12,7 +12,7 @@ The schematic and the board layout are drawn. Nothing here has been built or tes
 - 2.54 mm solder pads on the back, behind J1–J4, take panel wires straight to the board. Each pair is labelled with its polarity.
 - The solder jumpers are on the back, named by purpose instead of number: panel voltage (JP2), `TEMP CUTOFF` (JP5), `0.8A CHARGE` (JP4). JP2 moved there from the front. Seen from the back, JP5 and JP2 stand at the right edge with their labels on their left, and JP4 sits lower in the middle with its label above it.
 - The bottom-layer ground plane is one piece. Apart from the gate-drive hop from U1 to Q1, only ground runs on the bottom layer under the charger IC, the inductor and the switching loop, and U1's ground pin has three vias.
-- The back label is shorter and left-justified: name, version and date, the license line, jaisorgadgets.com, battery type and `PROVIDED AS IS. NO WARRANTY. USE AT YOUR OWN RISK.`, plus J9's pin names. The solar and load limits are no longer printed; see the README.
+- The back label is shorter and left-justified: name, version and date, the license line, jaisorgadgets.com, battery type and `PROVIDED AS IS. NO WARRANTY. USE AT YOUR OWN RISK.`, plus J9's pin names. The Jaisor Gadgets logo sits above it, left of J9 as seen from the back. The solar and load limits are no longer printed; see the README.
 
 - Load cutoff: VOUT turns off when the cell falls to 3.2 V and back on at 3.5 V (U4, Q3).
 - Charge temperature cutoff: charging stops at 0 °C and 46 °C and resumes at 5 °C and 41 °C (U3). Cut JP5 to disable it.

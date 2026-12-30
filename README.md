@@ -171,7 +171,7 @@ Reference designators aren't printed; the silkscreen carries only function label
 - **Switch headers:** `SW BATT` left of J7 and `SW LOAD` right of J8, both vertical.
 - **I2C connector:** `I2C` under J9 on the front. The pin names (`VCC`, `GND`, `SCL`, `SDA`) are printed under its pads on the back.
 - **LED cut mark:** `LED` beside a short mark across the LED trace, left of the LEDs.
-- **Back:** the module label, left-justified: "SNAP Power Controller / v1.2, Dec. 23, 2026 / Licensed to Jaisor Gadgets LLC / jaisorgadgets.com / BATTERY: 1S LI-ION 4.2V / PROVIDED AS IS. NO WARRANTY. / USE AT YOUR OWN RISK." The jumper labels `TEMP CUTOFF`, `5V`, `6V: OPEN` and `12V (20V MAX)` are right-justified against JP5 and JP2 as seen from the back, `0.8A CHARGE` sits above JP4, and the wire pads are labelled `- S1 +` to `- S4 +`.
+- **Back:** the module label, left-justified: "SNAP Power Controller / v1.2, Dec. 23, 2026 / Licensed to Jaisor Gadgets LLC / jaisorgadgets.com / BATTERY: 1S LI-ION 4.2V / PROVIDED AS IS. NO WARRANTY. / USE AT YOUR OWN RISK." Above it, the stacked Jaisor Gadgets logo (6.4 × 5.2mm), left of J9's pin names as seen from the back. A few via holes fall under it, as they do under the label. The jumper labels `TEMP CUTOFF`, `5V`, `6V: OPEN` and `12V (20V MAX)` are right-justified against JP5 and JP2 as seen from the back, `0.8A CHARGE` sits above JP4, and the wire pads are labelled `- S1 +` to `- S4 +`.
 - **Text size:** the front labels are 0.6mm text, the board's minimum. Board houses often recommend 0.8–1mm or more, so check that yours prints 0.6mm cleanly. The back labels are 0.7 to 0.8mm.
 
 **Routing** (drawn with pcbnew scripts and a small router; the board file is the source of truth):
@@ -404,5 +404,7 @@ Copyright 2026 Jordan Marinov (JaisorGadgets).
 The hardware design (schematic, board, symbol library) and its documentation, including the images in `docs/images/`, are licensed under the [CERN Open Hardware Licence Version 2 – Permissive](LICENSE) (CERN-OHL-P-2.0). You may redistribute and modify them, and make and sell products from them, under the terms of the licence. They are distributed WITHOUT ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING OF MERCHANTABILITY, SATISFACTORY QUALITY AND FITNESS FOR A PARTICULAR PURPOSE. See section 5 of the licence for the disclaimer and limitation of liability.
 
 The scripts in `tools/` are licensed under the [MIT License](tools/LICENSE).
+
+Not covered: the Jaisor Gadgets name and logo, which are printed on the back of the board. If you sell your own version of the board, replace them with your own.
 
 Source location: https://github.com/jaisor/SNAP_Power_Controller

@@ -10359,7 +10359,323 @@ L14.8859 5.9810
 <path d="M14.8859 5.9810
 L14.0859 6.2476
 " />
-</g></g>
+</g><path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 6.5102,1.8700
+7.1462,2.9720
+7.3572,2.6050
+6.9202,1.8480
+7.3572,1.0920
+7.1582,0.7480
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 10.0892,1.0920
+10.5252,1.8480
+10.0882,2.6050
+10.3002,2.9720
+10.9362,1.8700
+10.2872,0.7480
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 8.0032,0.6000
+7.2832,1.8480
+8.0032,3.0960
+9.4452,3.0960
+10.1652,1.8480
+9.7332,1.8480
+9.2282,2.7220
+8.2192,2.7220
+7.7152,1.8480
+8.2192,0.9740
+9.2282,0.9740
+9.7332,1.8480
+10.1652,1.8480
+9.4452,0.6000
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 8.7242,1.5600
+9.0122,1.5600
+9.0122,2.1360
+8.4362,2.1360
+8.4362,1.8480
+8.1472,1.8480
+8.1472,2.4250
+9.3002,2.4250
+9.3002,1.2720
+8.7242,1.2720
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 6.0442,3.9520
+6.3162,3.9520
+6.3162,4.4980
+5.7712,4.4980
+5.7712,4.2250
+5.4982,4.2250
+5.4982,4.7710
+6.5892,4.7710
+6.5892,3.6800
+6.0442,3.6800
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 6.7392,4.2250
+6.7392,4.7710
+7.0112,4.7710
+7.0112,4.3570
+7.5572,4.3570
+7.5572,4.7710
+7.8302,4.7710
+7.8302,4.0840
+7.5572,4.0840
+7.2842,4.0840
+7.4162,3.9520
+7.5572,3.9520
+7.5572,4.0840
+7.8302,4.0840
+7.8302,3.6800
+7.2842,3.6800
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 7.9702,4.7710
+8.2432,4.7710
+8.2432,3.6800
+7.9702,3.6800
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 8.3842,4.0840
+8.6572,4.3570
+9.2022,4.3570
+9.2022,4.4980
+8.3842,4.4980
+8.3842,4.7710
+9.4752,4.7710
+9.4752,4.3570
+9.2022,4.0840
+8.6572,4.0840
+8.6572,3.9520
+9.3432,3.9520
+9.3432,3.6800
+8.3842,3.6800
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 9.6252,3.6800
+9.6252,4.7710
+10.7162,4.7710
+10.7162,3.9520
+10.4432,3.9520
+10.4432,4.4980
+9.8972,4.4980
+9.8972,3.9520
+10.4432,3.9520
+10.7162,3.9520
+10.7162,3.6800
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 10.8562,4.7710
+11.1292,4.7710
+11.1292,4.3570
+11.2612,4.3570
+11.6752,4.7710
+11.9472,4.7710
+11.9472,4.4980
+11.8152,4.4980
+11.6752,4.3570
+11.9472,4.0840
+11.9472,3.9520
+11.6752,3.9520
+11.6752,4.0840
+11.1292,4.0840
+11.1292,3.9520
+11.6752,3.9520
+11.9472,3.9520
+11.9472,3.6800
+10.8562,3.6800
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 5.6522,5.1970
+6.2022,5.1970
+6.2022,5.0430
+5.4982,5.0430
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 5.4982,5.8000
+5.6522,5.6460
+5.6522,5.1970
+5.4982,5.0430
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 5.4982,5.8000
+6.2022,5.8000
+6.0482,5.6460
+5.6522,5.6460
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 6.0482,5.4990
+6.0482,5.6460
+6.2022,5.8000
+6.2022,5.3450
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 5.8002,5.4990
+6.0482,5.4990
+6.2022,5.3450
+5.8002,5.3450
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 6.4562,5.8000
+6.6102,5.8000
+6.6102,5.4210
+6.4562,5.3620
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 6.4562,5.3620
+6.6102,5.4210
+6.8142,5.1970
+6.7462,5.0430
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 6.8142,5.1970
+7.0062,5.1970
+7.1592,5.0430
+6.7462,5.0430
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 7.0062,5.1970
+7.0062,5.8000
+7.1592,5.8000
+7.1592,5.0430
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 6.4562,5.5710
+7.1592,5.5710
+7.1592,5.4170
+6.4562,5.4170
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 7.5672,5.1970
+7.7592,5.1970
+7.8272,5.0430
+7.4132,5.0430
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 7.7592,5.1970
+7.9632,5.4210
+8.1172,5.3620
+7.8272,5.0430
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 7.9632,5.4210
+7.9632,5.6460
+8.1172,5.8000
+8.1172,5.3620
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 7.4132,5.8000
+8.1172,5.8000
+7.9632,5.6460
+7.5672,5.6460
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 7.4132,5.8000
+7.5672,5.6460
+7.5672,5.1970
+7.4132,5.0430
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 8.5252,5.1970
+9.0752,5.1970
+9.0752,5.0430
+8.3712,5.0430
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 8.3712,5.8000
+8.5252,5.6460
+8.5252,5.1970
+8.3712,5.0430
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 8.3712,5.8000
+9.0752,5.8000
+8.9212,5.6460
+8.5252,5.6460
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 8.9212,5.4990
+8.9212,5.6460
+9.0752,5.8000
+9.0752,5.3450
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 8.6732,5.4990
+8.9212,5.4990
+9.0752,5.3450
+8.6732,5.3450
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 9.4822,5.1970
+10.0322,5.1970
+10.0322,5.0430
+9.3282,5.0430
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 9.3282,5.8000
+9.4822,5.6460
+9.4822,5.1970
+9.3282,5.0430
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 9.3282,5.8000
+10.0322,5.8000
+10.0322,5.6460
+9.4822,5.6460
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 9.3282,5.4990
+10.0322,5.4990
+10.0322,5.3450
+9.3282,5.3450
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 10.2862,5.1970
+10.9902,5.1970
+10.9902,5.0430
+10.2862,5.0430
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 10.5612,5.8000
+10.7152,5.8000
+10.7152,5.0430
+10.5612,5.0430
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 11.3972,5.1970
+11.9472,5.1970
+11.9472,5.0430
+11.2442,5.0430
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 11.2442,5.4990
+11.3972,5.3450
+11.3972,5.1970
+11.2442,5.0430
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 11.2442,5.4990
+11.7932,5.4990
+11.9472,5.3450
+11.3972,5.3450
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 11.7932,5.4990
+11.7932,5.6460
+11.9472,5.8000
+11.9472,5.3450
+Z" /> 
+<path style="fill:#e6edf3; fill-opacity:1.0000; stroke:none;fill-rule:evenodd;"
+d="M 11.2442,5.8000
+11.9472,5.8000
+11.7932,5.6460
+11.2442,5.6460
+Z" /> 
+</g>
 <g style="fill:none; 
 stroke:#e6edf3; stroke-width:0.1200; stroke-opacity:1; 
 stroke-linecap:round; stroke-linejoin:round;">
