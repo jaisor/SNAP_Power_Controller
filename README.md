@@ -10,7 +10,7 @@ Designed in KiCad 10.
   <img src="docs/images/v1.2/board-angle.png" alt="3D render of the v1.2 board, 36.4 × 24.6 mm: four solar inputs on the left, the CN3791 charger and inductor in the middle, the INA3221 at the top, battery and load connectors and the two switch headers on the right" width="800">
 </p>
 
-As supplied, the board is set for 6V panels. One 3-way solder jumper on the back sets it for 5V panels, for two 6V panels in series, or for two 5V panels in series. 20V open-circuit is the limit, not a panel's nominal voltage: see [Choosing panels](#choosing-panels).
+As supplied, the board is set for 6V panels. One 3-way solder jumper on the back sets it for 5V, 10V or 12V panels instead, so each type of panel gives the most it can. 20V open-circuit is the limit, not a panel's nominal voltage: see [Choosing panels](#choosing-panels).
 
 This branch covers the CN3791 board. A lower-cost linear version, the CN3163 board, is on the [`cn3163` branch](https://github.com/jaisor/SNAP_Power_Controller/tree/cn3163).
 
@@ -65,7 +65,7 @@ In Meshtastic, enable power metrics in the telemetry settings so the readings ar
 ## Features
 
 - **Solar input:** up to four panels in parallel (Micro JST 1.25, or 2.54mm solder pads on the back), each isolated by its own 1N5819W Schottky (SOD-123), good for 0.5A per input, so a shaded or unplugged panel doesn't drag the others down.
-- **MPPT charging:** [CN3791](https://naylampmechatronics.com/img/cms/001216/CN3791.PDF) PWM buck charger with constant-voltage MPPT. The set point is 4.93V for 6V panels as supplied; JP2 on the back changes it to 4.42V for 5V panels, 10.1V for two 6V panels in series, or 8.9V for two 5V panels in series. Charges at 0.8A to 4.2V (CC/CV, trickle charge for deeply discharged cells, automatic recharge); cut JP4 for 0.4A.
+- **MPPT charging:** [CN3791](https://naylampmechatronics.com/img/cms/001216/CN3791.PDF) PWM buck charger with constant-voltage MPPT. The set point is 4.93V for 6V panels as supplied; JP2 on the back changes it to 4.42V for 5V panels, 8.9V for 10V panels or 10.1V for 12V panels. Charges at 0.8A to 4.2V (CC/CV, trickle charge for deeply discharged cells, automatic recharge); cut JP4 for 0.4A.
 - **Charge temperature cutoff:** U3, a [TMP390](https://ti.com/lit/gpn/TMP390) temperature switch, stops charging below 0°C and above 46°C and lets it resume at 5°C and 41°C. It reads the board's temperature, not the cell's. Cut JP5 to turn it off.
 - **Load cutoff:** U4, a [MIC841L](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/14/Microchip_2D00_MIC841.pdf) voltage supervisor, turns VOUT off through Q3 when the cell falls to 3.2V and back on at 3.5V.
 - **Battery and load switching:** connectors for two panel-mount switches. **SW_BATT** disconnects the battery from everything. **SW_LOAD** cuts only the output, so the battery keeps charging.
@@ -78,16 +78,18 @@ In Meshtastic, enable power metrics in the telemetry settings so the readings ar
 
 As supplied, the board is tuned for "6V" panels: 12 cells, about 7.2V open-circuit and about 6V at maximum power at 25°C. The charger holds its input at 4.93V and each input diode drops about 0.35V, so a panel works at about 5.3V. A panel's maximum-power voltage falls about 0.4% per °C, to about 5V at a 65°C cell temperature, so the set point sits between a cool panel's maximum-power voltage and a hot one's.
 
-JP2 on the back selects the set point. Its middle pad is the CN3791's MPPT pin:
+JP2 on the back matches the charger to the panels, so each type works near its best voltage. Its middle pad is the CN3791's MPPT pin:
 
-| Panels | JP2 | Set point at VIN |
-|---|---|---|
-| 6V (12 cells), as supplied | Open | 4.93V |
-| 5V (10 cells) | Middle pad joined to `5V` | 4.42V |
-| Two 6V panels in series, or one 24-cell "12V" panel | Middle pad joined to `12V` | 10.14V |
-| Two 5V panels in series | All three pads joined | 8.92V |
+| Panels | Open-circuit at 25°C | JP2 | Set point at VIN |
+|---|---|---|---|
+| 5V (10 cells) | about 6V | Middle pad joined to `5V` | 4.42V |
+| 6V (12 cells), as supplied | about 7.2V | Open | 4.93V |
+| 10V (20 cells) | about 12V | All three pads joined | 8.92V |
+| 12V (24 cells) | about 14.4V | Middle pad joined to `12V` | 10.14V |
 
-The model below covers the 6V and 5V settings with a single panel per input:
+Two 5V panels wired together, the plus of one to the minus of the other, make a 10V panel; two 6V panels make a 12V one.
+
+The model below covers the 5V and 6V settings:
 
 | Panel | Open-circuit at 25°C | Share of maximum power at 25 / 45 / 65°C, JP2 open (4.93V) | JP2 set for 5V (4.42V) |
 |---|---|---|---|
@@ -96,11 +98,11 @@ The model below covers the 6V and 5V settings with a single panel per input:
 | "5V" panel, 10 cells | about 6.0V | 97 / 74 / 18% | 99 / 99 / 84% |
 | "5V" panel that measures about 5.5V, like SNAP v1.2's | about 5.5V | 62 / 7 / 0% | 98 / 80 / 31% |
 
-The temperatures are the panel cells', not the air's. All figures come from a single-diode panel model with the input diode's drop, not from measurements. For 6V panels, 309k is within a few percent of the best fixed set point from 25 to 65°C; 301k (4.83V) and 316k (5.01V) are close alternatives. The series settings haven't been modeled.
+The temperatures are the panel cells', not the air's. All figures come from a single-diode panel model with the input diode's drop, not from measurements. For 6V panels, 309k is within a few percent of the best fixed set point from 25 to 65°C; 301k (4.83V) and 316k (5.01V) are close alternatives. The 10V and 12V settings haven't been modeled.
 
 **With 5V panels, set JP2 for 5V.** At 4.93V a 5V panel stops charging on hot days. The `5V` side puts R11 (1.96M) across R3: 309k ∥ 1.96M = 266.9k, which sets 4.42V, below the CN3791's specified 4.5V minimum input: typical parts run down to their 3.8V undervoltage lockout, but the datasheet doesn't guarantee it. 4.93V is inside the specification on every part. The loss with 5V panels comes from the diode drop as much as the set point: a lower-drop input diode, or an ideal-diode circuit rated above the panel's open-circuit voltage, would recover most of it.
 
-**Series panels and the 20V limit.** Two 6V panels in series reach about 16.6V open-circuit at −20°C, which fits. 36-cell "12V" panels read about 21–22V open-circuit, more in the cold, so they are over the limit; that is why the back of the board says `12V (20V MAX)`.
+**12V panels and the 20V limit.** A 24-cell 12V panel reaches about 16.6V open-circuit at −20°C, which fits. Most panels sold as "12V" have 36 cells and read about 21–22V open-circuit, more in the cold, so they are over the limit; that is why the back of the board says `12V (20V MAX)`.
 
 ## Schematic
 
@@ -118,7 +120,7 @@ The charger follows the CN3791 datasheet's typical application circuit (Figure 1
 | Blocking diode D1 | omitted | The input diodes already stop the battery feeding back into the panels, and leaving D1 out saves ~0.4V of headroom. The trade-off: in the dark the battery back-feeds VIN through L1 and Q1's body diode, so everything on VIN drains the battery. With the additions the board draws about 33µA at night: 21µA into the CN3791, 9µA through R3/R4, and about 3µA for U3, U4 and the cutoff divider (datasheet typical figures at 3.7V, not measured). |
 | Inductor | 47µH, in the 6 × 6mm Bourns SRN6045TA footprint | Meets the datasheet's L > 5 × (VCC − VBAT) µH, which is about 37µH at 10.1V in and a 2.8V cell. Ripple is about 0.07A at 4.93V in and 0.17A at 10.1V in, both to a 3.7V cell. The part is named in [docs/v1.2-proposal.md](docs/v1.2-proposal.md). |
 | Input diodes | 1N5819W, SOD-123 (40V/1A) | Rated 0.5A per input here: about 0.2W in the diode, which the SOD-123 package handles with margin in a warm enclosure. |
-| Status LEDs | R1 = 5.1k, fed through a plain trace with a cut mark | 5.1k keeps R1's heat low with series panels; the LEDs run at about 0.6mA, so they are dim. |
+| Status LEDs | R1 = 5.1k, fed through a plain trace with a cut mark | 5.1k keeps R1's heat low at the 10V and 12V settings; the LEDs run at about 0.6mA, so they are dim. |
 
 ## PCB
 
@@ -245,7 +247,7 @@ All three jumpers are bare solder pads on the back, labelled by purpose. JP5 and
 
 | Jumper | Label | As supplied | To change |
 |---|---|---|---|
-| JP2 | `12V (20V MAX)`, `6V: OPEN`, `5V` | Open: 6V panels, 4.93V | Join the middle pad to `5V` for 5V panels (4.42V), to `12V` for two 6V panels in series or a 24-cell panel (10.14V), or join all three for two 5V panels in series (8.92V) |
+| JP2 | `12V (20V MAX)`, `6V: OPEN`, `5V` | Open: 6V panels, 4.93V | Join the middle pad to `5V` for 5V panels (4.42V) or to `12V` for 12V panels (10.14V), or join all three pads for 10V panels (8.92V) |
 | JP5 | `TEMP CUTOFF` | Bridged: the temperature cutoff is on | Cut the trace between the pads to charge at any temperature. Solder them together to turn it back on |
 | JP4 | `0.8A CHARGE` | Bridged: 0.8A | Cut the trace between the pads for 0.4A, for small LiPo packs. Solder them together to go back to 0.8A |
 
@@ -297,7 +299,7 @@ v1.2 has not been built. Before ordering boards:
 
 - [x] **Bench tests on a [v1.1](https://github.com/jaisor/SNAP_Power_Controller/releases/tag/v1.1) board (done 2026-12-29).** v1.2's temperature cutoff depends on holding the MPPT pin low to stop a charge that is already running, which the CN3791 datasheet doesn't cover. The hold stopped charging at once at full current (7V and 15V in, stiff or current-limited, JP2 open and closed) and near the end of a charge. It kept charging off through a slow input ramp, and charging resumed cleanly each time it was released. After the charger had finished, a hold and release didn't start a new charge. B8 (precharge) was skipped. Results are in [docs/v1.2-fixes.md](docs/v1.2-fixes.md#1-mppt-hold-agreed-2026-12-24), the raw record in [docs/v1.2-bench-log.md](docs/v1.2-bench-log.md).
 - [ ] **Settle the open review findings** in [docs/v1.2-review.md](docs/v1.2-review.md): board versus cell temperature, the load cutoff thresholds against Meshtastic's 3.10V shutdown, the fab script, a spare capacitor footprint and a scope check on the MPPT node, and the L1 part. U1's ground (finding 5) was fixed in the layout on 2026-12-24. Agreed fixes are recorded in [docs/v1.2-fixes.md](docs/v1.2-fixes.md).
-- [ ] **Check L1 at 47µH** on a v1.1 board: stable charging at 4.93V, then at 10.1V with 71.5k across R4 and two 6V panels in series.
+- [ ] **Check L1 at 47µH** on a v1.1 board: stable charging at 4.93V, then at 10.1V with 71.5k across R4 and a 12V panel.
 - [ ] **Check a Meshtastic node at its 3.1V shutdown:** lower its supply slowly past 3.1V, then raise it, to see whether it stays asleep. That behaviour is the reason for the load cutoff's thresholds.
 - [ ] **Prepare the fab package:** pick and verify the LCSC parts (candidates are in [docs/v1.2-proposal.md](docs/v1.2-proposal.md#parts-to-source)), checking the MIC841L's availability first, and add them to `tools/fab-package.js`, which already writes v1.2's name, size and notes.
 

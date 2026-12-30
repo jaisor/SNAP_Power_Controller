@@ -278,10 +278,12 @@ def jumpers(P, labels, holes, render_png, dst):
     c.callout(RX, c.edge(B["JP5"], "right")[1] - 150, TEMP, "TEMP CUTOFF  (JP5)",
               ["Bridged as supplied: on", "Cut it to charge at any temperature"], c.edge(B["JP5"], "right"), 700)
     c.callout(RX, c.edge(B["JP2"], "right")[1] + 210, SOLAR, "PANEL VOLTAGE  (JP2, 3-way)",
-              ["Open           6V panels       4.93V",
-               "middle + 5V    5V panels       4.42V",
-               "middle + 12V   2 x 6V series  10.1V",
-               "all three      2 x 5V series   8.9V",
+              ["Set it for your panels:",
+               "5V panels     middle + 5V",
+               "6V panels     open (as supplied)",
+               "10V panels    all three",
+               "12V panels    middle + 12V",
+               "Each gets the most from its panels",
                "20V open-circuit maximum"], c.edge(B["JP2"], "right"), 700)
     c.callout(c.edge(B["JP4"], "bottom")[0] - 330, c.MT + c.rh + 150, GREEN, "0.8A CHARGE  (JP4)",
               ["Bridged as supplied: 0.8A", "Cut it for 0.4A (small packs)"], c.edge(B["JP4"], "bottom"), 600)
