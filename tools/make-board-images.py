@@ -264,6 +264,11 @@ def jumpers(P, labels, holes, render_png, dst):
     B = {}
     for jp, texts in JUMPER_LABELS.items():   # each jumper with its printed labels
         B[jp] = c.box(union(P[jp]["box"], *(labels[t] for t in texts)), 0.1)
+    # The battery chemistry marker (knockout text) sits under JP2's labels; JP2's footprint box reaches it.
+    # pcbnew gives the marker's ink box, and its white box starts 0.13 mm higher: stop JP2's frame midway.
+    for word in ("LITHIUM", "LIFEPO4"):
+        if word in labels:
+            B["JP2"][3] = min(B["JP2"][3], c.box(labels[word], 0.31)[1])
 
     def wire(r):   # the two 1.6 x 2.0 mm back pads of a solar connector
         ps = [p for p in P[r]["pads"] if abs(p["y"] - P[r]["y"]) > 1.0]
