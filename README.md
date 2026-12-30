@@ -301,20 +301,21 @@ v1.2 has not been built. Before ordering boards:
 - [ ] **Settle the open review findings** in [docs/v1.2-review.md](docs/v1.2-review.md): board versus cell temperature, the load cutoff thresholds against Meshtastic's 3.10V shutdown, the fab script, a spare capacitor footprint and a scope check on the MPPT node, and the L1 part. U1's ground (finding 5) was fixed in the layout on 2026-12-24. Agreed fixes are recorded in [docs/v1.2-fixes.md](docs/v1.2-fixes.md).
 - [ ] **Check L1 at 47µH** on a v1.1 board: stable charging at 4.93V, then at 10.1V with 71.5k across R4 and a 12V panel.
 - [ ] **Check a Meshtastic node at its 3.1V shutdown:** lower its supply slowly past 3.1V, then raise it, to see whether it stays asleep. That behaviour is the reason for the load cutoff's thresholds.
-- [ ] **Prepare the fab package:** pick and verify the LCSC parts (candidates are in [docs/v1.2-proposal.md](docs/v1.2-proposal.md#parts-to-source)), checking the MIC841L's availability first, and add them to `tools/fab-package.js`, which already writes v1.2's name, size and notes.
+- [x] **Prepare the fab package (done 2026-12-30):** every BOM line has an LCSC part, picked on jlcpcb.com with JLCPCB's basic parts where one fits, and the placement file is adjusted for JLCPCB's footprints (see [Fabrication](#fabrication)).
+- [ ] **Before ordering:** check stock for U4 (MIC841LYC5-TR, C144322: 34 left on Dec. 30) and L1 (C2827406: 736), and check every part's rotation and polarity in JLCPCB's placement preview.
 
 ## Fabrication
 
 There is no v1.2 release yet. The [latest release](https://github.com/jaisor/SNAP_Power_Controller/releases/latest) is v1.1, for the v1.1 board on `main`: don't use its Gerbers, BOM or placement file for this board. The [change log](CHANGELOG.md) lists what changes in v1.2.
 
-The commands below generate the package into `output/fab/`, which isn't tracked in git. The BOM has no LCSC numbers yet (see [Pre-production to-do](#pre-production-to-do)).
+The commands below generate the package into `output/fab/`, which isn't tracked in git. Every BOM line has an LCSC part, checked on jlcpcb.com on Dec. 30, 2026. JLCPCB basic parts cover the capacitors, the diodes, the red LED, the MOSFETs and the common resistor values; the ICs, L1, the green LED, the connectors and the odd-value resistors are extended parts, which carry a setup fee each. U4 (MIC841LYC5-TR) was down to 34 in stock and has no drop-in substitute.
 
 | File | Contents |
 |---|---|
 | `*_gerbers.zip` | Upload this to the board house. 9 Gerber X2 layers (copper, mask, paste and silkscreen on both sides, plus the outline), a Gerber job file, plated and non-plated Excellon drill files, and drill maps |
 | `FAB_NOTES.txt` | Order settings and assembly cautions |
-| `*_BOM.csv` | BOM in JLCPCB format (Comment, Designator, Footprint, LCSC Part #), plus a Manufacturer Part column for the specific parts |
-| `*_CPL.csv` | Pick-and-place file for top-side assembly, in the same coordinates as the Gerbers |
+| `*_BOM.csv` | BOM in JLCPCB format (Comment, Designator, Footprint, LCSC Part #), plus a Manufacturer Part column |
+| `*_CPL.csv` | Pick-and-place file for top-side assembly, in the same coordinates as the Gerbers. Rotations and positions are adjusted for JLCPCB's footprints: SOT-23, SC-70-5 and SOT-563 parts turn 180°, U1 270°, the PicoBlade headers 180° and the pin headers 270°, and each header is placed by the middle of its body instead of pin 1 |
 
 All components are on the top side, as JLCPCB's Economic assembly requires. The PicoBlade headers and the J7 and J8 pin headers are through-hole parts. JP2, JP4 and JP5 are bare solder pads on the back and the LED cut mark is a plain trace, so none of them has a part to place.
 
@@ -342,7 +343,7 @@ tools/
   make-board-images.py          renders the board and draws the pinout, jumper and copper layout images in docs/images/v1.2/
   make-dimensions.py            draws docs/images/dimensions.png
   make-picoblade-model.ts       SolidCraft script that builds the models in SolarNode.3dshapes/
-  fab-package.js                JLCPCB-style BOM/CPL, fab notes and Gerber zip from the kicad-cli exports (v1.2; no LCSC numbers verified yet)
+  fab-package.js                JLCPCB BOM/CPL (LCSC parts, rotation fixes), fab notes and Gerber zip from the kicad-cli exports
   gen-schematic.js              generates the earlier 52 × 29mm board's schematic; don't run it on this design
   place-pcb.py, draw-routes.py  place and route the earlier 52 × 29mm board; don't run them on this design
   route-pcb.py                  the earlier auto-router, kept for reference
